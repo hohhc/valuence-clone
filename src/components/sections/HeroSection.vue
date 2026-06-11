@@ -69,7 +69,7 @@ onBeforeUnmount(() => timer && clearInterval(timer))
         role="img"
         :aria-label="slide.alt"
       />
-      <div class="absolute inset-0 z-[3] bg-black/30" />
+      <div class="absolute inset-0 z-[3]" style="background-color: rgba(0, 0, 0, 0.4)" />
     </div>
 
     <!-- copy -->

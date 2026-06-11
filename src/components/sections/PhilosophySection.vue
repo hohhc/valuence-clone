@@ -16,7 +16,7 @@ onMounted(() => {
 <template>
   <section id="philosophy" class="bg-white py-24 md:py-32">
     <div class="container-val grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-      <div ref="textEl" class="opacity-0">
+      <div ref="textEl">
         <p class="section-label mb-5">Philosophy</p>
         <h2 class="font-bold leading-[1.15] tracking-tight text-val-black text-[32px] md:text-[48px]">
           Circular Design<br />for the Earth and Us
@@ -33,9 +33,10 @@ onMounted(() => {
           View More
         </a>
       </div>
-      <div ref="imgEl" class="opacity-0">
+      <div ref="imgEl">
         <div
           class="aspect-[4/3] w-full rounded-sm bg-cover bg-center shadow-xl"
+          style="background-color: #e7e7e2"
           :style="{ backgroundImage: `url(${photo('philosophy', 900, 700)})` }"
         />
       </div>
