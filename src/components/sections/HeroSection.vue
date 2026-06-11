@@ -6,7 +6,7 @@ import { useDateTime } from '../../composables/useDateTime'
 
 const { getHeroSlides } = useContainer()
 const slides = getHeroSlides.execute()
-const { date, time } = useDateTime()
+const { weekday, dateLong, time } = useDateTime()
 
 const active = ref(0)
 const imgRefs = ref<HTMLElement[]>([])
@@ -89,9 +89,13 @@ onBeforeUnmount(() => timer && clearInterval(timer))
     </div>
 
     <!-- datetime bottom-left -->
-    <div class="absolute bottom-8 left-6 z-10 font-mono text-white/80 md:left-10">
-      <p class="text-sm tracking-widest">{{ date }}</p>
-      <p class="text-2xl font-light tracking-wider tabular-nums">{{ time }}</p>
+    <div class="absolute bottom-8 left-6 z-10 text-white md:left-10">
+      <p class="text-[15px] font-medium tracking-wide">{{ weekday }}</p>
+      <div class="mt-1 flex items-center gap-3 text-sm font-light tracking-wider tabular-nums text-white/85">
+        <span>{{ dateLong }}</span>
+        <span class="h-px w-10 bg-white/50" aria-hidden="true" />
+        <span>{{ time }}</span>
+      </div>
     </div>
 
     <!-- slide indicators -->

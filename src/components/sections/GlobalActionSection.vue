@@ -16,6 +16,8 @@ const reducedMotion = () =>
 
 onMounted(() => {
   if (reducedMotion()) return
+  // immediateRender:false → トリガー発火までドットは可視のまま。
+  // ScrollTriggerが何らかの理由で発火しなくてもドットが消えない（フェイルセーフ）。
   gsap.fromTo(
     dotRefs.value,
     { scale: 0, opacity: 0 },
@@ -24,8 +26,9 @@ onMounted(() => {
       opacity: 1,
       duration: 0.4,
       ease: 'back.out(2)',
-      stagger: 0.05,
-      scrollTrigger: { trigger: '#global', start: 'top 70%' },
+      stagger: 0.04,
+      immediateRender: false,
+      scrollTrigger: { trigger: '#global', start: 'top 75%' },
     },
   )
 })
@@ -43,10 +46,9 @@ onMounted(() => {
             <path :d="worldMap" fill="#dcdcd6" />
           </svg>
 
-          <!-- dots -->
+          <!-- dots: 全16ヶ国・地域を表示（店舗ありは脈動アニメ付き） -->
           <template v-for="(country, i) in presence.countries" :key="country.nameEn">
             <button
-              v-if="country.hasStores"
               ref="dotRefs"
               class="absolute -translate-x-1/2 -translate-y-1/2"
               :style="{ left: `${country.svgX}%`, top: `${country.svgY}%` }"
@@ -54,11 +56,15 @@ onMounted(() => {
               @mouseleave="hovered = null"
               :aria-label="`${country.nameJa}: ${country.total}店舗`"
             >
-              <span class="relative flex h-3 w-3">
+              <span class="relative flex" :class="country.hasStores ? 'h-3 w-3' : 'h-2 w-2'">
                 <span
+                  v-if="country.hasStores"
                   class="absolute inline-flex h-full w-full animate-ping rounded-full bg-val-green opacity-60"
                 />
-                <span class="relative inline-flex h-3 w-3 rounded-full bg-val-green ring-2 ring-white" />
+                <span
+                  class="relative inline-flex rounded-full ring-2 ring-white"
+                  :class="country.hasStores ? 'h-3 w-3 bg-val-green' : 'h-2 w-2 bg-val-green/50'"
+                />
               </span>
 
               <!-- tooltip -->

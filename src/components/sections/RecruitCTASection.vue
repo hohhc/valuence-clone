@@ -16,7 +16,7 @@ onMounted(() => parallax(bgEl.value, 100))
       style="background-color: #231815"
       :style="{ backgroundImage: `url(${photo('recruit', 1920, 1200)})` }"
     />
-    <div class="absolute inset-0 bg-val-black/55" />
+    <div class="absolute inset-0" style="background-color: rgba(0, 0, 0, 0.4)" />
     <div class="container-val relative z-10 flex h-full flex-col items-center justify-center text-center">
       <p class="section-label mb-4 !text-white/80">Recruit</p>
       <h2 class="font-bold leading-[1.1] tracking-tight text-white text-[40px] md:text-[64px] lg:text-section-title">
