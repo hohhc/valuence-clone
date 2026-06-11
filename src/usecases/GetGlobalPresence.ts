@@ -1,0 +1,26 @@
+import type { ContentRepository } from '../repositories/ContentRepository'
+import type { GlobalPresenceService } from '../services/GlobalPresenceService'
+import type { GlobalPresenceDTO } from './dto'
+
+export class GetGlobalPresence {
+  constructor(
+    private readonly repo: ContentRepository,
+    private readonly service: GlobalPresenceService,
+  ) {}
+
+  execute(): GlobalPresenceDTO {
+    const countries = this.repo.getCountryPresences()
+    return {
+      countries: countries.map((c) => ({
+        nameEn: c.nameEn,
+        nameJa: c.nameJa,
+        svgX: c.coordinate.toSvgX(),
+        svgY: c.coordinate.toSvgY(),
+        total: c.stores.total,
+        hasStores: c.hasStores(),
+      })),
+      totalLocations: this.service.totalLocations(countries),
+      totalCountries: this.service.totalCountries(countries),
+    }
+  }
+}
