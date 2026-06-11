@@ -18,7 +18,17 @@
       "Bash(pnpm preview *)",
       "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:4173/)",
       "Bash(curl -s http://localhost:4173/)",
-      "Bash(git tag *)"
+      "Bash(git tag *)",
+      "Bash(pnpm dev *)",
+      "Read(//tmp/**)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:5173/)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:5173/src/main.ts)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" \"http://localhost:5173/src/App.vue\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" \"http://localhost:5173/src/components/sections/HeroSection.vue\")",
+      "Bash(pkill -f \"vite --port 5173\")",
+      "Bash(pkill -f \"vite.*5173\")",
+      "Bash(curl -s http://localhost:5173/src/App.vue)",
+      "Bash(curl -s -o /dev/null -w \"picsum: %{http_code}\\\\n\" --max-time 6 \"https://picsum.photos/seed/valuence-hero-1/100/100\")"
     ]
   }
 }

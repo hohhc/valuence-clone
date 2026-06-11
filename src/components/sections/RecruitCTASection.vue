@@ -13,6 +13,7 @@ onMounted(() => parallax(bgEl.value, 100))
     <div
       ref="bgEl"
       class="absolute inset-0 scale-110 bg-cover bg-center"
+      style="background-color: #231815"
       :style="{ backgroundImage: `url(${photo('recruit', 1920, 1200)})` }"
     />
     <div class="absolute inset-0 bg-val-black/55" />
