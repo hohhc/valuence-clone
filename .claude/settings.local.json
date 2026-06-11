@@ -17,7 +17,8 @@
       "Bash(pnpm build *)",
       "Bash(pnpm preview *)",
       "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:4173/)",
-      "Bash(curl -s http://localhost:4173/)"
+      "Bash(curl -s http://localhost:4173/)",
+      "Bash(git tag *)"
     ]
   }
 }
