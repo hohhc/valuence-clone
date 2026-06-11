@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm -v)",
+      "Bash(npm -v)",
+      "Bash(git --version)",
+      "WebFetch(domain:www.valuence.inc)",
+      "Bash(pnpm install *)",
+      "Bash(node -e \"const fs=require\\('fs'\\);const p=JSON.parse\\(fs.readFileSync\\('package.json'\\)\\);p.pnpm={...\\(p.pnpm||{}\\),onlyBuiltDependencies:['esbuild','vue-demi']};fs.writeFileSync\\('package.json',JSON.stringify\\(p,null,2\\)+'\\\\n'\\)\")",
+      "Bash(pnpm rebuild *)",
+      "Bash(pnpm vitest *)",
+      "Bash(git checkout *)",
+      "Bash(git add *)",
+      "Bash(git commit *)"
+    ]
+  }
+}
