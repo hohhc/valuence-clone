@@ -41,24 +41,28 @@ const selectTab = (key: BusinessCategoryKey) => {
 
       <!-- cards -->
       <transition name="fade" mode="out-in">
-        <div :key="activeKey" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <article
-            v-for="item in activeCategory.items"
-            :key="item.nameEn"
-            class="group overflow-hidden rounded-md bg-white shadow-sm ring-1 ring-black/5 transition-shadow duration-300 hover:shadow-xl"
-          >
-            <div class="aspect-[3/2] overflow-hidden">
+        <div :key="activeKey" class="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          <article v-for="item in activeCategory.items" :key="item.nameEn" class="group cursor-pointer">
+            <!-- 縦長画像 + ダークオーバーレイ + 白ロゴ重ね -->
+            <div class="relative aspect-[3/4] overflow-hidden rounded-md" style="background-color: #231815">
               <img
                 :src="item.image"
                 :alt="item.nameEn"
                 loading="lazy"
-                class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                class="absolute inset-0 h-full w-full object-cover transition-transform duration-[800ms] group-hover:scale-105"
               />
+              <div class="absolute inset-0" style="background-color: rgba(0, 0, 0, 0.4)" />
+              <div class="absolute inset-0 flex items-center justify-center p-6">
+                <h3 class="text-center text-2xl font-bold tracking-tight text-white drop-shadow">
+                  {{ item.nameEn }}
+                </h3>
+              </div>
             </div>
-            <div class="p-6">
-              <h3 class="text-lg font-bold text-val-black">{{ item.nameEn }}</h3>
+            <!-- 下にブランド名テキスト -->
+            <div class="mt-5">
+              <h4 class="text-base font-bold text-val-black">{{ item.nameEn }}</h4>
               <p class="mt-1 text-xs text-val-gray">{{ item.nameJa }}</p>
-              <p class="mt-3 text-sm leading-relaxed text-val-muted">{{ item.description }}</p>
+              <p class="mt-2 text-sm leading-relaxed text-val-muted">{{ item.description }}</p>
             </div>
           </article>
         </div>
