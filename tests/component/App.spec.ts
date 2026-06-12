@@ -15,7 +15,7 @@ describe('App — 全セクション描画', () => {
     expect(text).toContain('Company')
     expect(text).toContain('幸せがめぐる、デザインを。')
     expect(text).toContain('地球、そして私たちのために循環をデザインする')
-    expect(text).toContain('Our Business')
+    expect(text).toContain('Business')
     expect(text).toContain('NANBOYA')
     expect(text).toContain('Circular Design Company')
     expect(text).toContain('Global Action')
@@ -32,14 +32,17 @@ describe('App — 全セクション描画', () => {
   it('GlobalAction以降の各セクションがDOMに存在し可視スタイルを持つ', () => {
     const w = mountApp()
 
-    // Numbers: 暗い背景 + 6統計ラベル
+    // Numbers: 白背景 + 6統計ラベル（本家準拠）
     const numbers = w.find('#numbers')
     expect(numbers.exists()).toBe(true)
-    expect(numbers.classes()).toContain('bg-val-black')
+    expect(numbers.classes()).toContain('bg-white')
     const numbersText = numbers.text()
     for (const label of ['Net Sales', 'Store Locations', 'Countries', 'Employees', 'Average Age', 'Female Ratio']) {
       expect(numbersText).toContain(label)
     }
+    // 日本語ユニット
+    expect(numbersText).toContain('億円')
+    expect(numbersText).toContain('拠点')
 
     // News: 5記事 + サムネイル img
     const news = w.find('#news')
@@ -52,15 +55,16 @@ describe('App — 全セクション描画', () => {
     expect(group.exists()).toBe(true)
     expect(group.findAll('article')).toHaveLength(4)
 
-    // Recruit: ダークオーバーレイ + 白テキスト
+    // Recruit: 白テキスト見出し
     const recruit = w.find('#recruit')
     expect(recruit.exists()).toBe(true)
-    expect(recruit.html()).toContain('rgba(0, 0, 0, 0.4)')
+    expect(recruit.text()).toContain('Recruit')
 
-    // Footer: 暗い背景で存在
+    // Footer: 白背景・ダークテキストで存在（本家準拠）
     const footer = w.find('footer')
     expect(footer.exists()).toBe(true)
-    expect(footer.classes()).toContain('bg-val-black')
+    expect(footer.classes()).toContain('bg-white')
+    expect(footer.text()).toContain('© Valuence Holdings Inc.')
   })
 
   it('世界地図に16ヶ国すべてのドットが描画される', () => {
@@ -68,11 +72,11 @@ describe('App — 全セクション描画', () => {
     expect(dots).toHaveLength(16)
   })
 
-  it('Businessカードは画像オーバーレイ(白ロゴ重ね)レイアウトを持つ', () => {
+  it('Businessは全カテゴリ縦積み＋画像オーバーレイカード', () => {
     const business = mountApp().find('#business')
-    // ダークオーバーレイ付きの縦長画像カード
-    expect(business.html()).toContain('rgba(0, 0, 0, 0.4)')
-    expect(business.html()).toContain('aspect-[3/4]')
+    expect(business.find('#business-purchasing').exists()).toBe(true)
+    expect(business.find('#business-sports').exists()).toBe(true)
+    expect(business.html()).toContain('aspect-[4/5]')
   })
 
   it('ローディングオーバーレイは3秒フォールバックで確実に消える', async () => {

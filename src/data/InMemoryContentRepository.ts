@@ -106,17 +106,17 @@ export class InMemoryContentRepository implements ContentRepository {
         groupEn: 'Business',
         groupJa: '事業',
         items: [
-          { labelEn: 'Net Sales', labelJa: '売上高', stat: StatValue.create(84.8, 1, 'B') },
-          { labelEn: 'Store Locations', labelJa: '拠点数', stat: StatValue.create(188) },
-          { labelEn: 'Countries', labelJa: '展開国数', stat: StatValue.create(14) },
+          { labelEn: 'Net Sales', labelJa: '売上高', stat: StatValue.create(848, 0, '億円') },
+          { labelEn: 'Store Locations', labelJa: '拠点数', stat: StatValue.create(188, 0, '拠点') },
+          { labelEn: 'Countries', labelJa: '海外展開国数', stat: StatValue.create(14, 0, 'カ国') },
         ],
       },
       {
         groupEn: 'People',
         groupJa: '人',
         items: [
-          { labelEn: 'Employees', labelJa: '従業員数', stat: StatValue.create(1124) },
-          { labelEn: 'Average Age', labelJa: '平均年齢', stat: StatValue.create(31.5, 1) },
+          { labelEn: 'Employees', labelJa: '従業員数', stat: StatValue.create(1124, 0, '名') },
+          { labelEn: 'Average Age', labelJa: '平均年齢', stat: StatValue.create(31.5, 1, '歳') },
           { labelEn: 'Female Ratio', labelJa: '女性比率', stat: StatValue.create(47.8, 1, '%') },
         ],
       },
