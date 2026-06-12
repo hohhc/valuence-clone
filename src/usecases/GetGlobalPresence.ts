@@ -14,6 +14,8 @@ export class GetGlobalPresence {
       countries: countries.map((c) => ({
         nameEn: c.nameEn,
         nameJa: c.nameJa,
+        lat: c.coordinate.latitude,
+        lng: c.coordinate.longitude,
         svgX: c.coordinate.toSvgX(),
         svgY: c.coordinate.toSvgY(),
         total: c.stores.total,

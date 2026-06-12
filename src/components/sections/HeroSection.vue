@@ -69,15 +69,18 @@ onBeforeUnmount(() => timer && clearInterval(timer))
         role="img"
         :aria-label="slide.alt"
       />
-      <div class="absolute inset-0 z-[3]" style="background-color: rgba(0, 0, 0, 0.4)" />
+      <div
+        class="absolute inset-0 z-[3]"
+        style="background: linear-gradient(180deg, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0.05) 35%, rgba(0,0,0,0.18) 100%)"
+      />
     </div>
 
     <!-- copy -->
     <div class="container-val relative z-10 flex h-full flex-col justify-center">
-      <h1 class="max-w-[14ch] font-bold text-white text-[44px] leading-[1.05] md:text-[72px] lg:text-hero">
-        We are<br />Circular Design<br />Company
+      <h1 class="font-bold text-white text-[40px] leading-[1.05] md:text-[64px] lg:text-[88px]">
+        We are<br />Circular Design Company
       </h1>
-      <p class="mt-6 max-w-xl text-white/90 text-base leading-relaxed md:text-hero-sub">
+      <p class="mt-6 max-w-xl text-white text-base leading-relaxed md:text-hero-sub">
         幸せがめぐる、デザインを。人生に、地球に。
       </p>
       <a

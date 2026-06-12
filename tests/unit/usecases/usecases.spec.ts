@@ -42,11 +42,11 @@ describe('GetCorporateStats', () => {
     const stats = new GetCorporateStats(repo).execute()
     const business = stats.find((s) => s.groupEn === 'Business')!
     const netSales = business.items.find((i) => i.labelEn === 'Net Sales')!
-    expect(netSales.formatted).toBe('84.8B')
-    expect(netSales.target).toBe(84.8)
+    expect(netSales.formatted).toBe('848億円')
+    expect(netSales.target).toBe(848)
     const employees = stats
       .flatMap((s) => s.items)
       .find((i) => i.labelEn === 'Employees')!
-    expect(employees.formatted).toBe('1,124')
+    expect(employees.formatted).toBe('1,124名')
   })
 })

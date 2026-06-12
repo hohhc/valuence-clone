@@ -28,7 +28,21 @@
       "Bash(pkill -f \"vite --port 5173\")",
       "Bash(pkill -f \"vite.*5173\")",
       "Bash(curl -s http://localhost:5173/src/App.vue)",
-      "Bash(curl -s -o /dev/null -w \"picsum: %{http_code}\\\\n\" --max-time 6 \"https://picsum.photos/seed/valuence-hero-1/100/100\")"
+      "Bash(curl -s -o /dev/null -w \"picsum: %{http_code}\\\\n\" --max-time 6 \"https://picsum.photos/seed/valuence-hero-1/100/100\")",
+      "Bash(pnpm add *)",
+      "Bash(npx playwright *)",
+      "Bash(curl -s -o /dev/null -w \"dev: %{http_code}\\\\n\" http://localhost:5173/)",
+      "Bash(node scripts/shoot.mjs)",
+      "Bash(awk '{print $5, $9}')",
+      "Bash(node scripts/bands.mjs orig)",
+      "Bash(rm -f /tmp/shots/orig_b*.png /tmp/shots/clone_b*.png)",
+      "Bash(node scripts/bands.mjs)",
+      "Bash(node -e \"import\\('@svg-maps/world'\\).then\\(m=>{const w=m.default||m.World||m;console.log\\('viewBox:', w.viewBox\\); console.log\\('locations:', \\(w.locations||[]\\).length\\); console.log\\('sample:', JSON.stringify\\(\\(w.locations||[]\\)[0]\\).slice\\(0,120\\)\\)}\\).catch\\(e=>console.log\\('ERR',e.message\\)\\)\")",
+      "Bash(cd *)",
+      "Bash(cp /tmp/calib.mjs ./calib.mjs)",
+      "Bash(node ./calib.mjs)",
+      "Bash(rm -f /tmp/shots/clone_b*.png)",
+      "Bash(node scripts/bands.mjs clone)"
     ]
   }
 }
