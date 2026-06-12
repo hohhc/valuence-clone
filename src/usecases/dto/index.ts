@@ -19,6 +19,8 @@ export interface BusinessCategoryDTO {
 export interface CountryPresenceDTO {
   nameEn: string
   nameJa: string
+  lat: number
+  lng: number
   svgX: number
   svgY: number
   total: number
