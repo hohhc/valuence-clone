@@ -1,26 +1,34 @@
 <script setup lang="ts">
 import { onMounted, onBeforeUnmount, ref } from 'vue'
 import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useContainer } from '../../composables/useContainer'
 import { useDateTime } from '../../composables/useDateTime'
+import { COVER } from '../../data/assets'
+
+gsap.registerPlugin(ScrollTrigger)
 
 const { getHeroSlides } = useContainer()
 const slides = getHeroSlides.execute()
 const { weekday, dateLong, time } = useDateTime()
 
+const reduced =
+  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const pinned = !reduced
+
+const wrap = ref<HTMLElement | null>(null)
+const panel2 = ref<HTMLElement | null>(null)
 const active = ref(0)
 const imgRefs = ref<HTMLElement[]>([])
 let timer: ReturnType<typeof setInterval> | undefined
+let st: ScrollTrigger | undefined
 
-// 本家準拠: Swiper風クロスフェード + ゆるやかな Ken Burns
-const SLIDE_INTERVAL = 6000
+// 背景スライダー: クロスフェード + ゆるやか Ken Burns
+const SLIDE_INTERVAL = 5000
 const FADE = 1.2
 
-const reducedMotion = () =>
-  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
 const kenBurns = (el: HTMLElement) => {
-  if (reducedMotion()) return
+  if (reduced) return
   gsap.fromTo(el, { scale: 1.0 }, { scale: 1.08, duration: SLIDE_INTERVAL / 1000 + FADE, ease: 'none' })
 }
 
@@ -31,11 +39,6 @@ const goTo = (next: number) => {
   const nextEl = imgRefs.value[next]
   active.value = next
   if (!nextEl) return
-  if (reducedMotion()) {
-    gsap.set(imgRefs.value, { opacity: 0 })
-    gsap.set(nextEl, { opacity: 1 })
-    return
-  }
   gsap.to(nextEl, { opacity: 1, duration: FADE, ease: 'power2.inOut' })
   if (prevEl) gsap.to(prevEl, { opacity: 0, duration: FADE, ease: 'power2.inOut' })
   kenBurns(nextEl)
@@ -49,68 +52,101 @@ onMounted(() => {
     kenBurns(first)
   }
   timer = setInterval(() => goTo((active.value + 1) % slides.length), SLIDE_INTERVAL)
+
+  if (!pinned || !wrap.value || !panel2.value) return
+  gsap.set(panel2.value, { opacity: 0 })
+  // ピン留め区間でのスクロール連動クロスフェード（panel1 → philosophy）
+  st = ScrollTrigger.create({
+    trigger: wrap.value,
+    start: 'top top',
+    end: 'bottom bottom',
+    scrub: true,
+    onUpdate: (self) => {
+      const a = gsap.utils.clamp(0, 1, (self.progress - 0.35) / 0.2)
+      gsap.set(panel2.value, { opacity: a })
+    },
+  })
 })
-onBeforeUnmount(() => timer && clearInterval(timer))
+onBeforeUnmount(() => {
+  if (timer) clearInterval(timer)
+  st?.kill()
+})
 </script>
 
 <template>
-  <section id="hero" class="relative h-screen w-full overflow-hidden bg-val-black">
-    <!-- slides -->
-    <div class="absolute inset-0">
-      <div
-        v-for="(slide, i) in slides"
-        :key="i"
-        ref="imgRefs"
-        class="absolute inset-0 bg-cover bg-center"
-        :style="{
-          backgroundImage: `url(${slide.image})`,
-          opacity: i === 0 ? 1 : 0,
-        }"
-        role="img"
-        :aria-label="slide.alt"
-      />
-      <div
-        class="absolute inset-0 z-[3]"
-        style="background: linear-gradient(180deg, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0.05) 35%, rgba(0,0,0,0.18) 100%)"
-      />
-    </div>
+  <!-- 本家準拠: ヒーローをピン留めし、スクロールで Philosophy パネルへクロスフェード -->
+  <section ref="wrap" class="relative bg-val-black" :style="pinned ? { height: '400vh' } : {}">
+    <div :class="pinned ? 'sticky top-0 h-screen overflow-hidden' : ''">
+      <!-- panel 1: hero -->
+      <div id="hero" class="z-10 overflow-hidden bg-val-black" :class="pinned ? 'absolute inset-0' : 'relative h-screen'">
+        <div class="absolute inset-0">
+          <div
+            v-for="(slide, i) in slides"
+            :key="i"
+            ref="imgRefs"
+            class="absolute inset-0 bg-cover bg-center opacity-0"
+            :style="{ backgroundImage: `url(${slide.image})` }"
+            role="img"
+            :aria-label="slide.alt"
+          />
+          <div class="absolute inset-0 z-[3]" style="background: linear-gradient(180deg, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0.05) 35%, rgba(0,0,0,0.18) 100%)" />
+        </div>
 
-    <!-- copy -->
-    <div class="container-bleed relative z-10 flex h-full flex-col justify-center">
-      <h1 class="font-bold text-white text-[44px] leading-[0.95] md:text-[72px] lg:text-[101.25px] lg:leading-[81px]">
-        We are<br />Circular Design Company
-      </h1>
-      <p class="mt-6 max-w-xl text-white text-base leading-relaxed md:text-hero-sub">
-        幸せがめぐる、デザインを。人生に、地球に。
-      </p>
-      <a
-        href="#contact"
-        class="btn-pill mt-10 h-[45px] w-[185px] border border-white text-white hover:bg-white hover:text-val-black"
-      >
-        Contact
-      </a>
-    </div>
+        <div class="container-bleed relative z-10 flex h-full flex-col justify-center">
+          <h1 class="font-bold text-white text-[44px] leading-[0.95] md:text-[72px] lg:text-[101.25px] lg:leading-[81px]">
+            We are<br />Circular Design Company
+          </h1>
+          <p class="mt-6 max-w-xl text-white text-base leading-relaxed md:text-hero-sub">
+            幸せがめぐる、デザインを。人生に、地球に。
+          </p>
+          <a href="#contact" class="btn-pill mt-10 h-[45px] w-[185px] border border-white text-white hover:bg-white hover:text-val-black">
+            Contact
+          </a>
+        </div>
 
-    <!-- datetime bottom-left -->
-    <div class="absolute bottom-8 left-6 z-10 text-white md:left-[70px]">
-      <p class="text-[15px] font-medium tracking-wide">{{ weekday }}</p>
-      <div class="mt-1 flex items-center gap-3 text-sm font-light tracking-wider tabular-nums text-white/85">
-        <span>{{ dateLong }}</span>
-        <span class="h-px w-10 bg-white/50" aria-hidden="true" />
-        <span>{{ time }}</span>
+        <div class="absolute bottom-8 left-6 z-10 text-white md:left-[70px]">
+          <p class="text-[15px] font-medium tracking-wide">{{ weekday }}</p>
+          <div class="mt-1 flex items-center gap-3 text-sm font-light tracking-wider tabular-nums text-white/85">
+            <span>{{ dateLong }}</span>
+            <span class="h-px w-10 bg-white/50" aria-hidden="true" />
+            <span>{{ time }}</span>
+          </div>
+        </div>
+
+        <div class="absolute bottom-8 right-6 z-10 flex gap-2 md:right-10">
+          <button
+            v-for="(_, i) in slides"
+            :key="i"
+            class="h-1.5 rounded-full transition-all duration-300"
+            :class="i === active ? 'w-8 bg-white' : 'w-1.5 bg-white/40'"
+            :aria-label="`スライド${i + 1}`"
+            @click="goTo(i)"
+          />
+        </div>
       </div>
-    </div>
 
-    <!-- slide indicators -->
-    <div class="absolute bottom-8 right-6 z-10 flex gap-2 md:right-10">
-      <button
-        v-for="(_, i) in slides"
-        :key="i"
-        class="h-1.5 rounded-full transition-all duration-300"
-        :class="i === active ? 'w-8 bg-white' : 'w-1.5 bg-white/40'"
-        :aria-label="`スライド${i + 1}`"
-        @click="goTo(i)"
-      />
+      <!-- panel 2: philosophy -->
+      <div
+        id="philosophy"
+        ref="panel2"
+        class="z-20 flex items-center overflow-hidden"
+        :class="pinned ? 'absolute inset-0' : 'relative h-screen'"
+      >
+        <div class="absolute inset-0 bg-cover bg-center" style="background-color: #2b3a44" :style="{ backgroundImage: `url(${COVER})` }" />
+        <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.12) 45%, rgba(0,0,0,0) 100%)" />
+        <div class="container-bleed relative z-10">
+          <h2 class="font-bold text-white text-[40px] leading-[1.0] md:text-[72px] lg:text-[101.25px] lg:leading-[81px]">
+            Circular Design<br />for the Earth and Us
+          </h2>
+          <p class="mt-8 text-[22px] font-medium leading-[1.286] text-white md:text-[28px]">
+            地球、そして私たちのために<br class="md:hidden" />循環をデザインする
+          </p>
+          <a href="#philosophy" class="mt-10 inline-flex items-center gap-3 text-sm font-medium text-white transition-opacity hover:opacity-70">
+            Our Philosophy
+            <span class="h-px w-10 bg-white" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 </template>
