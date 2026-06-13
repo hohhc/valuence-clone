@@ -36,7 +36,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <section id="global" class="bg-white py-24 md:py-28">
+  <section id="global" class="bg-white py-[60px] md:py-[84px]">
     <div class="container-val">
       <h2 class="text-[32px] font-bold leading-none tracking-tight text-val-black">Global Action</h2>
       <div class="mt-8 max-w-3xl text-val-muted">
