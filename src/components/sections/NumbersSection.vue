@@ -9,7 +9,7 @@ const allItems = stats.flatMap((c) => c.items)
 </script>
 
 <template>
-  <section id="numbers" class="bg-white py-24 md:py-28">
+  <section id="numbers" class="bg-white py-[60px] md:py-[84px]">
     <div class="container-val">
       <SectionHeading title-en="Valuence in Numbers" subtitle="数字で見るバリュエンス" />
 

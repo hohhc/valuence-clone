@@ -6,7 +6,7 @@ const categories = getBusinessCategories.execute()
 </script>
 
 <template>
-  <section id="business" class="bg-white py-24 md:py-28">
+  <section id="business" class="bg-white pt-[60px] pb-[84px] md:pt-[84px]">
     <div class="container-val">
       <!-- heading 32px/700 -->
       <h2 class="text-[32px] font-bold leading-none tracking-tight text-val-black">Business</h2>
@@ -27,7 +27,7 @@ const categories = getBusinessCategories.execute()
       </nav>
 
       <!-- stacked categories -->
-      <div v-for="cat in categories" :id="`business-${cat.key}`" :key="cat.key" class="mt-20 scroll-mt-24">
+      <div v-for="cat in categories" :id="`business-${cat.key}`" :key="cat.key" class="mt-[76px] scroll-mt-24 first:mt-14">
         <!-- header: jp label left / watermark center 32px / view all right -->
         <div class="relative flex items-center justify-between">
           <span class="text-[16px] text-val-black">{{ cat.labelJa }}事業</span>
