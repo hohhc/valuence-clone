@@ -8,7 +8,7 @@ const { scroller, progress, onScroll } = useHorizontalProgress()
 </script>
 
 <template>
-  <section id="group" class="bg-white py-24 md:py-28">
+  <section id="group" class="bg-white py-[60px] md:py-[84px]">
     <div class="container-val">
       <div class="flex items-center justify-between">
         <h2 class="text-[32px] font-bold leading-none tracking-tight text-val-black">Group</h2>

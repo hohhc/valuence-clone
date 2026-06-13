@@ -52,7 +52,14 @@
       "Bash(pkill -f \"vite\")",
       "Bash(curl -s -o /dev/null -w \"asset slider: %{http_code}\\\\n\" http://localhost:5173/assets/v/slider-home_01.webp)",
       "Bash(curl -s -o /dev/null -w \"asset worldmap: %{http_code}\\\\n\" http://localhost:5173/assets/v/worldmap.svg)",
-      "Bash(node scripts/measure.mjs clone http://localhost:5173/)"
+      "Bash(node scripts/measure.mjs clone http://localhost:5173/)",
+      "Bash(node scripts/measure_layout.mjs orig https://www.valuence.inc/)",
+      "Bash(node -e 'const d=require\\(\"/tmp/shots/layout_orig.json\"\\); d.sections.forEach\\(s=>console.log\\(\\(\"y\"+s.top\\).padEnd\\(8\\),\\(\"h\"+s.height\\).padEnd\\(7\\),\\(\"pT\"+s.padT\\).padEnd\\(9\\),\\(\"pB\"+s.padB\\).padEnd\\(9\\), s.bg.padEnd\\(20\\), s.cls.padEnd\\(22\\),\"| \"+s.heading\\)\\)')",
+      "Bash(node scripts/measure_layout.mjs clone http://localhost:5173/)",
+      "Bash(node -e 'const d=require\\(\"/tmp/shots/layout_clone.json\"\\); d.sections.forEach\\(s=>console.log\\(\\(\"y\"+s.top\\).padEnd\\(8\\),\\(\"h\"+s.height\\).padEnd\\(7\\),\\(\"pT\"+s.padT\\).padEnd\\(9\\),\\(\"pB\"+s.padB\\).padEnd\\(9\\),\"| \"+s.heading\\)\\)')",
+      "Bash(node -e 'console.log\\(require\\(\"/tmp/shots/layout_orig.json\"\\).pageHeight\\)')",
+      "Bash(node -e 'console.log\\(require\\(\"/tmp/shots/layout_clone.json\"\\).pageHeight\\)')",
+      "Bash(echo \"orig pageHeight: $\\(node -e 'console.log\\(require\\(\"/tmp/shots/layout_orig.json\"\\).pageHeight\\)'\\)  clone pageHeight: $\\(node -e 'console.log\\(require\\(\"/tmp/shots/layout_clone.json\"\\).pageHeight\\)'\\)\")"
     ]
   }
 }

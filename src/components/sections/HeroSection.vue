@@ -12,39 +12,40 @@ const active = ref(0)
 const imgRefs = ref<HTMLElement[]>([])
 let timer: ReturnType<typeof setInterval> | undefined
 
+// 本家準拠: Swiper風クロスフェード + ゆるやかな Ken Burns
 const SLIDE_INTERVAL = 6000
+const FADE = 1.2
 
 const reducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 const kenBurns = (el: HTMLElement) => {
   if (reducedMotion()) return
-  gsap.fromTo(el, { scale: 1 }, { scale: 1.08, duration: 8, ease: 'none' })
+  gsap.fromTo(el, { scale: 1.0 }, { scale: 1.08, duration: SLIDE_INTERVAL / 1000 + FADE, ease: 'none' })
 }
 
 const goTo = (next: number) => {
   const prev = active.value
   if (next === prev) return
+  const prevEl = imgRefs.value[prev]
+  const nextEl = imgRefs.value[next]
   active.value = next
-  const el = imgRefs.value[next]
-  if (!el) return
+  if (!nextEl) return
   if (reducedMotion()) {
-    gsap.set(el, { clipPath: 'ellipse(150% 150% at 50% 50%)' })
-    kenBurns(el)
+    gsap.set(imgRefs.value, { opacity: 0 })
+    gsap.set(nextEl, { opacity: 1 })
     return
   }
-  gsap.fromTo(
-    el,
-    { clipPath: 'ellipse(0% 0% at 50% 50%)' },
-    { clipPath: 'ellipse(150% 150% at 50% 50%)', duration: 1.5, ease: 'power2.inOut' },
-  )
-  kenBurns(el)
+  gsap.to(nextEl, { opacity: 1, duration: FADE, ease: 'power2.inOut' })
+  if (prevEl) gsap.to(prevEl, { opacity: 0, duration: FADE, ease: 'power2.inOut' })
+  kenBurns(nextEl)
 }
 
 onMounted(() => {
+  gsap.set(imgRefs.value, { opacity: 0 })
   const first = imgRefs.value[0]
   if (first) {
-    gsap.set(first, { clipPath: 'ellipse(150% 150% at 50% 50%)' })
+    gsap.set(first, { opacity: 1 })
     kenBurns(first)
   }
   timer = setInterval(() => goTo((active.value + 1) % slides.length), SLIDE_INTERVAL)
@@ -63,8 +64,7 @@ onBeforeUnmount(() => timer && clearInterval(timer))
         class="absolute inset-0 bg-cover bg-center"
         :style="{
           backgroundImage: `url(${slide.image})`,
-          clipPath: i === 0 ? 'ellipse(150% 150% at 50% 50%)' : 'ellipse(0% 0% at 50% 50%)',
-          zIndex: i === active ? 2 : 1,
+          opacity: i === 0 ? 1 : 0,
         }"
         role="img"
         :aria-label="slide.alt"
