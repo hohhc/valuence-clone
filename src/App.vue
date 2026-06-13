@@ -3,7 +3,6 @@ import TheHeader from './components/layout/TheHeader.vue'
 import TheFooter from './components/layout/TheFooter.vue'
 import PageLoader from './components/ui/PageLoader.vue'
 import HeroSection from './components/sections/HeroSection.vue'
-import PhilosophySection from './components/sections/PhilosophySection.vue'
 import BusinessSection from './components/sections/BusinessSection.vue'
 import CompanySection from './components/sections/CompanySection.vue'
 import GlobalActionSection from './components/sections/GlobalActionSection.vue'
@@ -19,8 +18,8 @@ import RecruitCTASection from './components/sections/RecruitCTASection.vue'
     <PageLoader />
     <TheHeader />
     <main>
+      <!-- HeroSection には Philosophy パネル(#philosophy)がピン留めで内包される -->
       <HeroSection />
-      <PhilosophySection />
       <BusinessSection />
       <CompanySection />
       <GlobalActionSection />
