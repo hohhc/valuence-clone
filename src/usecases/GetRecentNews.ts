@@ -10,6 +10,7 @@ export class GetRecentNews {
       date: a.date.format(),
       title: a.title,
       company: a.company,
+      image: a.image,
       isRecent: a.date.isRecent(now),
       url: a.url,
     }))

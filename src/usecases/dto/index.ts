@@ -5,6 +5,7 @@ export interface BusinessItemDTO {
   nameJa: string
   description: string
   image: string
+  logo?: string
   url?: string
 }
 
@@ -38,6 +39,7 @@ export interface NewsArticleDTO {
   date: string
   title: string
   company: string
+  image: string
   isRecent: boolean
   url?: string
 }
@@ -64,6 +66,7 @@ export interface GroupCompanyDTO {
   nameJa: string
   description: string
   image: string
+  logo?: string
   url?: string
 }
 

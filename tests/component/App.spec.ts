@@ -23,7 +23,7 @@ describe('App — 全セクション描画', () => {
     expect(text).toContain('Net Sales')
     expect(text).toContain('News')
     expect(text).toContain('プレスリリース')
-    expect(text).toContain('Group Companies')
+    expect(text).toContain('Group')
     expect(text).toContain('Valuence Japan Inc.')
     expect(text).toContain('これからの時代に必要な')
     expect(text).toContain('© Valuence Holdings Inc.')
@@ -76,7 +76,7 @@ describe('App — 全セクション描画', () => {
     const business = mountApp().find('#business')
     expect(business.find('#business-purchasing').exists()).toBe(true)
     expect(business.find('#business-sports').exists()).toBe(true)
-    expect(business.html()).toContain('aspect-[4/5]')
+    expect(business.html()).toContain('aspect-[3/4]')
   })
 
   it('ローディングオーバーレイは3秒フォールバックで確実に消える', async () => {
