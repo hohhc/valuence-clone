@@ -21,6 +21,7 @@ export interface BusinessItem {
   brand: BrandName
   description: string
   image: string
+  logo?: string
   url?: string
 }
 
@@ -44,6 +45,7 @@ export interface NewsArticle {
   date: ArticleDate
   title: string
   company: string
+  image: string
   url?: string
 }
 
@@ -81,8 +83,11 @@ export interface GroupCompany {
   nameJa: string
   description: string
   image: string
+  logo?: string
   url?: string
 }
+
+/** ニュース記事に画像を持たせるための拡張用（NewsArticleはvalue-objectで定義） */
 
 /** ヒーロースライド */
 export interface HeroSlide {
