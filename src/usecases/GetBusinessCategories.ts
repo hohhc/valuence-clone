@@ -15,6 +15,7 @@ export class GetBusinessCategories {
         nameJa: it.brand.nameJa,
         description: it.description,
         image: it.image,
+        logo: it.logo,
         url: it.url,
       })),
     }))

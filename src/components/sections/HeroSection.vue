@@ -76,8 +76,8 @@ onBeforeUnmount(() => timer && clearInterval(timer))
     </div>
 
     <!-- copy -->
-    <div class="container-val relative z-10 flex h-full flex-col justify-center">
-      <h1 class="font-bold text-white text-[40px] leading-[1.05] md:text-[64px] lg:text-[88px]">
+    <div class="container-bleed relative z-10 flex h-full flex-col justify-center">
+      <h1 class="font-bold text-white text-[44px] leading-[0.95] md:text-[72px] lg:text-[101.25px] lg:leading-[81px]">
         We are<br />Circular Design Company
       </h1>
       <p class="mt-6 max-w-xl text-white text-base leading-relaxed md:text-hero-sub">
@@ -92,7 +92,7 @@ onBeforeUnmount(() => timer && clearInterval(timer))
     </div>
 
     <!-- datetime bottom-left -->
-    <div class="absolute bottom-8 left-6 z-10 text-white md:left-10">
+    <div class="absolute bottom-8 left-6 z-10 text-white md:left-[70px]">
       <p class="text-[15px] font-medium tracking-wide">{{ weekday }}</p>
       <div class="mt-1 flex items-center gap-3 text-sm font-light tracking-wider tabular-nums text-white/85">
         <span>{{ dateLong }}</span>

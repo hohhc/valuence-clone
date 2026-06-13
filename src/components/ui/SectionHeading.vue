@@ -1,22 +1,18 @@
 <script setup lang="ts">
-defineProps<{ label?: string; titleEn: string; titleJa?: string; light?: boolean }>()
+defineProps<{ titleEn: string; subtitle?: string; light?: boolean }>()
 </script>
 
 <template>
-  <div class="mb-12 md:mb-16">
-    <p v-if="label" class="section-label mb-4">{{ label }}</p>
+  <div class="mb-10">
+    <!-- 本家実測: 32px / weight700 / line-height32 -->
     <h2
-      class="font-bold leading-[1.1] tracking-tight text-[40px] md:text-[56px] lg:text-section-title"
+      class="text-[32px] font-bold leading-none tracking-tight"
       :class="light ? 'text-white' : 'text-val-black'"
     >
       {{ titleEn }}
     </h2>
-    <p
-      v-if="titleJa"
-      class="mt-4 text-base font-medium md:text-lg"
-      :class="light ? 'text-white/70' : 'text-val-gray'"
-    >
-      {{ titleJa }}
+    <p v-if="subtitle" class="mt-5 max-w-2xl leading-[2]" :class="light ? 'text-white/80' : 'text-val-muted'">
+      {{ subtitle }}
     </p>
   </div>
 </template>

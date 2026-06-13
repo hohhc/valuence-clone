@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import { useContainer } from '../../composables/useContainer'
 import { useHorizontalProgress } from '../../composables/useHorizontalProgress'
-import SectionHeading from '../ui/SectionHeading.vue'
-import { photo } from '../../data/images'
 
 const { getRecentNews } = useContainer()
 const news = getRecentNews.execute(new Date())
@@ -10,33 +8,25 @@ const { scroller, progress, onScroll } = useHorizontalProgress()
 </script>
 
 <template>
-  <section id="news" class="bg-white py-24 md:py-32">
+  <section id="news" class="bg-white py-24 md:py-28">
     <div class="container-val">
-      <div class="flex items-end justify-between">
-        <SectionHeading label="News" title-en="News" title-ja="新着情報" />
-        <a href="#news" class="mb-12 hidden text-sm font-medium text-val-green hover:underline md:mb-16 md:block">
-          View All →
-        </a>
+      <div class="flex items-center justify-between">
+        <h2 class="text-[32px] font-bold leading-none tracking-tight text-val-black">News</h2>
+        <a href="#news" class="text-[13px] font-medium text-val-gray hover:text-val-green">View All</a>
       </div>
 
-      <div ref="scroller" class="no-scrollbar -mx-6 flex gap-6 overflow-x-auto px-6 pb-4" @scroll="onScroll">
-        <article
-          v-for="(article, i) in news"
-          :key="i"
-          class="group w-[300px] shrink-0 md:w-[340px]"
-        >
-          <div class="aspect-[16/10] overflow-hidden rounded-md" style="background-color: #e7e7e2">
+      <div ref="scroller" class="no-scrollbar mt-10 flex gap-6 overflow-x-auto pb-4" @scroll="onScroll">
+        <article v-for="(article, i) in news" :key="i" class="group w-[300px] shrink-0 md:w-[340px]">
+          <div class="aspect-[3/2] overflow-hidden rounded-sm" style="background-color: #e7e7e2">
             <img
-              :src="photo(`news-${i}`, 720, 450)"
+              :src="article.image"
               :alt="article.title"
               loading="lazy"
               class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
           </div>
           <div class="mt-4 flex items-center gap-3">
-            <span class="rounded-sm bg-val-black px-2.5 py-1 text-[11px] font-medium text-white">
-              {{ article.categoryLabel }}
-            </span>
+            <span class="bg-val-black px-2.5 py-1 text-[11px] font-medium text-white">{{ article.categoryLabel }}</span>
             <time class="text-sm text-val-gray tabular-nums">{{ article.date }}</time>
           </div>
           <h3 class="mt-3 line-clamp-3 text-[15px] font-medium leading-relaxed text-val-black transition-colors group-hover:text-val-green">
@@ -46,7 +36,6 @@ const { scroller, progress, onScroll } = useHorizontalProgress()
         </article>
       </div>
 
-      <!-- progress bar -->
       <div class="mt-8 h-[2px] w-full bg-black/10">
         <div class="h-full bg-val-green transition-[width] duration-150" :style="{ width: `${progress}%` }" />
       </div>

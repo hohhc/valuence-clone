@@ -42,7 +42,17 @@
       "Bash(cp /tmp/calib.mjs ./calib.mjs)",
       "Bash(node ./calib.mjs)",
       "Bash(rm -f /tmp/shots/clone_b*.png)",
-      "Bash(node scripts/bands.mjs clone)"
+      "Bash(node scripts/bands.mjs clone)",
+      "Bash(node scripts/measure.mjs orig https://www.valuence.inc/)",
+      "Bash(node -e \"const d=require\\('/tmp/shots/measure_orig.json'\\); console.log\\(JSON.stringify\\(d.body,null,1\\)\\)\")",
+      "Bash(node -e \"const d=require\\('/tmp/shots/measure_orig.json'\\); d.headings.forEach\\(h=>console.log\\(h.tag.padEnd\\(3\\), String\\(h.fontSize\\).padEnd\\(8\\), 'w'+String\\(h.fontWeight\\).padEnd\\(4\\), 'lh'+String\\(h.lineHeight\\).padEnd\\(8\\), 'ls'+String\\(h.letterSpacing\\).padEnd\\(8\\), h.color.padEnd\\(18\\), \\('@'+h.x+','+h.y\\).padEnd\\(12\\), '| '+h.text\\)\\)\")",
+      "Bash(node -e \"const d=require\\('/tmp/shots/measure_orig.json'\\); for\\(const[k,v]of Object.entries\\(d.probes\\)\\){console.log\\(k.padEnd\\(36\\), String\\(v.fontSize\\).padEnd\\(8\\),'w'+String\\(v.fontWeight\\).padEnd\\(4\\),'lh'+String\\(v.lineHeight\\).padEnd\\(9\\), v.color.padEnd\\(18\\), '@'+v.x+','+v.y\\)}\")",
+      "Bash(node -e \"const d=require\\('/tmp/shots/measure_orig.json'\\); d.images.forEach\\(i=>console.log\\(i.type.padEnd\\(4\\), \\(i.w+'x'+i.h\\).padEnd\\(11\\), \\('y'+i.y\\).padEnd\\(8\\), \\(i.src||''\\).slice\\(0,90\\)\\)\\)\")",
+      "Bash(node -e \"const d=require\\('/tmp/shots/measure_orig.json'\\); d.images.forEach\\(i=>{if\\(i.type==='img'\\)console.log\\(i.src\\)}\\)\")",
+      "Bash(pkill -f \"vite\")",
+      "Bash(curl -s -o /dev/null -w \"asset slider: %{http_code}\\\\n\" http://localhost:5173/assets/v/slider-home_01.webp)",
+      "Bash(curl -s -o /dev/null -w \"asset worldmap: %{http_code}\\\\n\" http://localhost:5173/assets/v/worldmap.svg)",
+      "Bash(node scripts/measure.mjs clone http://localhost:5173/)"
     ]
   }
 }

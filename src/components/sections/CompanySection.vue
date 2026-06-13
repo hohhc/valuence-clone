@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import { useScrollReveal } from '../../composables/useScrollReveal'
-import { photo } from '../../data/images'
+import { COMPANY_KV } from '../../data/assets'
 
 const { parallax } = useScrollReveal()
 const bgEl = ref<HTMLElement | null>(null)
@@ -10,23 +10,20 @@ onMounted(() => parallax(bgEl.value, 100))
 </script>
 
 <template>
-  <section id="company" class="relative flex h-[80vh] min-h-[520px] items-end overflow-hidden">
+  <section id="company" class="relative flex h-[645px] items-center overflow-hidden">
     <div
       ref="bgEl"
       class="absolute inset-0 scale-110 bg-cover bg-center"
       style="background-color: #2b2b2b"
-      :style="{ backgroundImage: `url(${photo('company', 1920, 1080)})` }"
+      :style="{ backgroundImage: `url(${COMPANY_KV})` }"
     />
-    <div class="absolute inset-0" style="background: linear-gradient(0deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.1) 60%, rgba(0,0,0,0.1) 100%)" />
-    <div class="container-val relative z-10 pb-20">
-      <h2 class="font-bold leading-[1.05] tracking-tight text-white text-[44px] md:text-[64px] lg:text-[88px]">
+    <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.15) 50%, rgba(0,0,0,0.05) 100%)" />
+    <div class="container-bleed relative z-10">
+      <h2 class="font-bold leading-[0.92] tracking-tight text-white text-[56px] md:text-[88px] lg:text-[116px] lg:leading-[92.8px]">
         Circular Design<br />Company
       </h2>
-      <p class="mt-6 text-white/85 md:text-lg">価値をデザインする、企業であること。</p>
-      <a
-        href="#company"
-        class="mt-8 inline-flex items-center gap-3 text-sm font-medium text-white transition-opacity hover:opacity-70"
-      >
+      <p class="mt-6 text-[18px] text-white/90 md:text-[22px]">循環をデザインする、企業であること。</p>
+      <a href="#company" class="mt-8 inline-flex items-center gap-3 text-sm font-medium text-white transition-opacity hover:opacity-70">
         Company
         <span class="h-px w-10 bg-white" aria-hidden="true" />
       </a>

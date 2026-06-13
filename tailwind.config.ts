@@ -7,6 +7,7 @@ export default {
       colors: {
         'val-black': '#231815',
         'val-green': '#00883f',
+        'val-green-num': '#3ca96c',
         'val-gray': '#595757',
         'val-muted': '#333333',
       },
@@ -22,7 +23,7 @@ export default {
         pill: '100px',
       },
       maxWidth: {
-        container: '1280px',
+        container: '1140px',
       },
       transitionTimingFunction: {
         'power2-inout': 'cubic-bezier(0.645, 0.045, 0.355, 1)',

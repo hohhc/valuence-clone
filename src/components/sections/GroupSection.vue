@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { useContainer } from '../../composables/useContainer'
 import { useHorizontalProgress } from '../../composables/useHorizontalProgress'
-import SectionHeading from '../ui/SectionHeading.vue'
 
 const { getGroupCompanies } = useContainer()
 const companies = getGroupCompanies.execute()
@@ -9,29 +8,33 @@ const { scroller, progress, onScroll } = useHorizontalProgress()
 </script>
 
 <template>
-  <section id="group" class="bg-[#f7f7f5] py-24 md:py-32">
+  <section id="group" class="bg-white py-24 md:py-28">
     <div class="container-val">
-      <SectionHeading label="Group" title-en="Group Companies" title-ja="グループ会社" />
+      <div class="flex items-center justify-between">
+        <h2 class="text-[32px] font-bold leading-none tracking-tight text-val-black">Group</h2>
+        <a href="#group" class="text-[13px] font-medium text-val-gray hover:text-val-green">View All</a>
+      </div>
 
-      <div ref="scroller" class="no-scrollbar -mx-6 flex gap-6 overflow-x-auto px-6 pb-4" @scroll="onScroll">
-        <article
-          v-for="company in companies"
-          :key="company.nameEn"
-          class="group w-[300px] shrink-0 overflow-hidden rounded-md bg-white shadow-sm ring-1 ring-black/5 md:w-[380px]"
-        >
-          <div class="aspect-[16/9] overflow-hidden" style="background-color: #e7e7e2">
+      <div ref="scroller" class="no-scrollbar mt-10 flex gap-6 overflow-x-auto pb-4" @scroll="onScroll">
+        <article v-for="company in companies" :key="company.nameEn" class="group w-[300px] shrink-0 md:w-[360px]">
+          <div class="relative aspect-[16/10] overflow-hidden rounded-sm bg-[#231815]">
             <img
               :src="company.image"
               :alt="company.nameEn"
               loading="lazy"
               class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
+            <img
+              v-if="company.logo"
+              :src="company.logo"
+              :alt="`${company.nameEn} logo`"
+              loading="lazy"
+              class="absolute left-1/2 top-1/2 max-h-[56px] max-w-[60%] -translate-x-1/2 -translate-y-1/2 object-contain"
+            />
           </div>
-          <div class="p-7">
-            <h3 class="text-xl font-bold text-val-black">{{ company.nameEn }}</h3>
-            <p class="mt-1 text-xs text-val-gray">{{ company.nameJa }}</p>
-            <p class="mt-4 text-sm leading-[1.9] text-val-muted">{{ company.description }}</p>
-          </div>
+          <h3 class="mt-5 text-[18px] font-bold text-val-black">{{ company.nameEn }}</h3>
+          <p class="mt-1 text-xs text-val-gray">{{ company.nameJa }}</p>
+          <p class="mt-3 text-sm leading-[1.9] text-val-muted">{{ company.description }}</p>
         </article>
       </div>
 
