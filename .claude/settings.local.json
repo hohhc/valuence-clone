@@ -59,7 +59,8 @@
       "Bash(node -e 'const d=require\\(\"/tmp/shots/layout_clone.json\"\\); d.sections.forEach\\(s=>console.log\\(\\(\"y\"+s.top\\).padEnd\\(8\\),\\(\"h\"+s.height\\).padEnd\\(7\\),\\(\"pT\"+s.padT\\).padEnd\\(9\\),\\(\"pB\"+s.padB\\).padEnd\\(9\\),\"| \"+s.heading\\)\\)')",
       "Bash(node -e 'console.log\\(require\\(\"/tmp/shots/layout_orig.json\"\\).pageHeight\\)')",
       "Bash(node -e 'console.log\\(require\\(\"/tmp/shots/layout_clone.json\"\\).pageHeight\\)')",
-      "Bash(echo \"orig pageHeight: $\\(node -e 'console.log\\(require\\(\"/tmp/shots/layout_orig.json\"\\).pageHeight\\)'\\)  clone pageHeight: $\\(node -e 'console.log\\(require\\(\"/tmp/shots/layout_clone.json\"\\).pageHeight\\)'\\)\")"
+      "Bash(echo \"orig pageHeight: $\\(node -e 'console.log\\(require\\(\"/tmp/shots/layout_orig.json\"\\).pageHeight\\)'\\)  clone pageHeight: $\\(node -e 'console.log\\(require\\(\"/tmp/shots/layout_clone.json\"\\).pageHeight\\)'\\)\")",
+      "Bash(node -e ' *)"
     ]
   }
 }

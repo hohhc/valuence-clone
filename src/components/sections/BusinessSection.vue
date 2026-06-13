@@ -1,34 +1,40 @@
 <script setup lang="ts">
 import { useContainer } from '../../composables/useContainer'
+import type { BusinessCategoryKey } from '../../models/entities'
 
 const { getBusinessCategories } = useContainer()
 const categories = getBusinessCategories.execute()
+
+// 本家実測の事業別レイアウト（content幅1210基準のw%/aspect(w/h)/上オフセット%）
+interface CardSpec { w: number; a: number; mt: number }
+interface CatLayout { mode: 'grid' | 'imgLeft' | 'imgRight'; cards?: CardSpec[]; a?: number; imgClass?: string }
+
+// imgClass の md:max-w-[..] / md:basis-[..] は Tailwind が拾えるよう文字列リテラルで保持
+const LAYOUTS: Record<BusinessCategoryKey, CatLayout> = {
+  purchasing: { mode: 'grid', cards: [{ w: 35.9, a: 0.714, mt: 0 }, { w: 30.1, a: 1.314, mt: 27.4 }, { w: 30.1, a: 0.888, mt: 16.4 }] },
+  auction: { mode: 'grid', cards: [{ w: 35.9, a: 0.802, mt: 0 }, { w: 30.1, a: 0.867, mt: 10 }, { w: 30.1, a: 0.734, mt: 3.7 }] },
+  technologies: { mode: 'grid', cards: [{ w: 51.9, a: 1.359, mt: 0 }, { w: 46.1, a: 1.661, mt: 10.4 }] },
+  sports: { mode: 'grid', cards: [{ w: 51.9, a: 1.396, mt: 7.5 }, { w: 46.1, a: 1.031, mt: 0 }] },
+  retail: { mode: 'imgLeft', a: 1.21, imgClass: 'md:basis-[49%] md:max-w-[49%]' },
+  repair: { mode: 'imgRight', a: 1.222, imgClass: 'md:basis-[66%] md:max-w-[66%]' },
+  realEstate: { mode: 'imgRight', a: 1.222, imgClass: 'md:basis-[66%] md:max-w-[66%]' },
+  cars: { mode: 'imgRight', a: 1.222, imgClass: 'md:basis-[66%] md:max-w-[66%]' },
+}
 </script>
 
 <template>
   <section id="business" class="bg-white pt-[60px] pb-[84px] md:pt-[84px]">
     <div class="container-val">
-      <!-- heading 32px/700 -->
       <h2 class="text-[32px] font-bold leading-none tracking-tight text-val-black">Business</h2>
       <p class="mt-6 max-w-2xl leading-[2] text-val-muted">
         「リユース」という言葉を、当たり前にする。そして、一人ひとりが大切なことにフォーカスできる社会へ。バリュエンスは8つの事業領域で価値の循環をデザインします。
       </p>
 
-      <!-- quick nav -->
       <nav class="no-scrollbar mt-10 flex gap-x-6 gap-y-2 overflow-x-auto border-b border-black/10 pb-4">
-        <a
-          v-for="cat in categories"
-          :key="cat.key"
-          :href="`#business-${cat.key}`"
-          class="shrink-0 text-[13px] font-medium text-val-gray transition-colors hover:text-val-green"
-        >
-          {{ cat.labelEn }}
-        </a>
+        <a v-for="cat in categories" :key="cat.key" :href="`#business-${cat.key}`" class="shrink-0 text-[13px] font-medium text-val-gray transition-colors hover:text-val-green">{{ cat.labelEn }}</a>
       </nav>
 
-      <!-- stacked categories -->
       <div v-for="cat in categories" :id="`business-${cat.key}`" :key="cat.key" class="mt-[76px] scroll-mt-24 first:mt-14">
-        <!-- header: jp label left / watermark center 32px / view all right -->
         <div class="relative flex items-center justify-between">
           <span class="text-[16px] text-val-black">{{ cat.labelJa }}事業</span>
           <span class="pointer-events-none absolute left-1/2 -translate-x-1/2 text-[32px] font-bold leading-none tracking-tight text-val-black">
@@ -37,33 +43,38 @@ const categories = getBusinessCategories.execute()
           <a href="#business" class="text-[13px] font-medium text-val-gray hover:text-val-green">View All</a>
         </div>
 
-        <!-- cards -->
-        <div class="mt-8 grid gap-6" :class="cat.count === 1 ? 'mx-auto max-w-[560px] grid-cols-1' : 'sm:grid-cols-2 lg:grid-cols-3'">
-          <article v-for="item in cat.items" :key="item.nameEn" class="group cursor-pointer">
-            <div
-              class="relative overflow-hidden rounded-sm bg-[#231815]"
-              :class="cat.count === 1 ? 'aspect-[16/11]' : 'aspect-[3/4]'"
-            >
-              <img
-                :src="item.image"
-                :alt="item.nameEn"
-                loading="lazy"
-                class="absolute inset-0 h-full w-full object-cover transition-transform duration-[800ms] group-hover:scale-105"
-              />
-              <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(0,0,0,0.05) 40%, rgba(0,0,0,0.5) 100%)" />
-              <!-- 本家同様: 写真の上にブランドの実ロゴを重ねる -->
-              <img
-                v-if="item.logo"
-                :src="item.logo"
-                :alt="`${item.nameEn} logo`"
-                loading="lazy"
-                class="absolute bottom-6 left-6 max-h-[44px] max-w-[58%] object-contain object-left drop-shadow"
-              />
-              <h3 v-else class="absolute bottom-6 left-6 text-xl font-bold text-white drop-shadow">{{ item.nameEn }}</h3>
+        <!-- grid (3-col asymmetric / 2-col staggered) -->
+        <div v-if="LAYOUTS[cat.key].mode === 'grid'" class="mt-10 flex items-start justify-between">
+          <article
+            v-for="(item, idx) in cat.items"
+            :key="item.nameEn"
+            class="group cursor-pointer"
+            :style="{ width: LAYOUTS[cat.key].cards![idx].w + '%', marginTop: LAYOUTS[cat.key].cards![idx].mt + '%' }"
+          >
+            <div class="relative overflow-hidden rounded-sm bg-[#231815]" :style="{ aspectRatio: String(LAYOUTS[cat.key].cards![idx].a) }">
+              <img :src="item.image" :alt="item.nameEn" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition-transform duration-[800ms] group-hover:scale-105" />
+              <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(0,0,0,0.05) 45%, rgba(0,0,0,0.5) 100%)" />
+              <img v-if="item.logo" :src="item.logo" :alt="`${item.nameEn} logo`" loading="lazy" class="absolute bottom-5 left-5 max-h-[40px] max-w-[60%] object-contain object-left drop-shadow" />
+              <h3 v-else class="absolute bottom-5 left-5 text-xl font-bold text-white drop-shadow">{{ item.nameEn }}</h3>
             </div>
-            <div class="mt-4">
-              <h4 class="text-[18px] font-bold leading-[1.8] text-val-black">{{ item.nameEn }}</h4>
-              <p class="mt-1 text-sm leading-relaxed text-val-muted">{{ item.description }}</p>
+            <h4 class="mt-4 text-[18px] font-bold leading-[1.8] text-val-black">{{ item.nameEn }}</h4>
+            <p class="mt-1 text-sm leading-relaxed text-val-muted">{{ item.description }}</p>
+          </article>
+        </div>
+
+        <!-- single brand: text + big image (left/right per category) -->
+        <div v-else class="mt-10 flex flex-col items-center gap-10 md:flex-row md:gap-16" :class="LAYOUTS[cat.key].mode === 'imgLeft' ? 'md:flex-row-reverse' : ''">
+          <div class="md:flex-1">
+            <h3 class="text-2xl font-bold text-val-black">{{ cat.items[0].nameEn }}</h3>
+            <p class="mt-1 text-xs text-val-gray">{{ cat.items[0].nameJa }}</p>
+            <p class="mt-5 leading-[1.9] text-val-muted">{{ cat.items[0].description }}</p>
+            <a href="#business" class="mt-6 inline-flex items-center gap-2 text-sm font-medium text-val-green hover:underline">View More →</a>
+          </div>
+          <article class="group w-full cursor-pointer" :class="LAYOUTS[cat.key].imgClass">
+            <div class="relative overflow-hidden rounded-sm bg-[#231815]" :style="{ aspectRatio: String(LAYOUTS[cat.key].a) }">
+              <img :src="cat.items[0].image" :alt="cat.items[0].nameEn" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition-transform duration-[800ms] group-hover:scale-105" />
+              <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(0,0,0,0.05) 45%, rgba(0,0,0,0.5) 100%)" />
+              <img v-if="cat.items[0].logo" :src="cat.items[0].logo" :alt="`${cat.items[0].nameEn} logo`" loading="lazy" class="absolute bottom-6 left-6 max-h-[48px] max-w-[55%] object-contain object-left drop-shadow" />
             </div>
           </article>
         </div>

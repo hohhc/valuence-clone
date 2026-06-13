@@ -1,58 +1,72 @@
 <script setup lang="ts">
 import BaseLogo from '../ui/BaseLogo.vue'
+import { asset } from '../../data/assets'
 
-const columns: { title: string; links: string[] }[] = [
-  { title: 'Company', links: ['会社概要', 'CEOメッセージ', '役員紹介', 'グループ会社', '沿革'] },
-  { title: 'Philosophy', links: ['パーパス', 'バリュー', 'ブランドストーリー'] },
-  { title: 'Business', links: ['Purchasing', 'Retail', 'Auction', 'Technologies', 'Sports'] },
-  { title: 'News', links: ['プレスリリース', 'お知らせ', 'IR情報'] },
-  { title: 'Sustainability', links: ['サステナビリティ方針', '環境への取り組み', 'ガバナンス'] },
-  { title: 'Recruit', links: ['新卒採用', '中途採用', 'アスリート採用', 'バリューデザイナー採用'] },
+// 本家実測の4カラム構成（各カラムにブロックを縦積み）
+const columns: { title: string; links: string[] }[][] = [
+  [
+    { title: 'Company', links: ['会社概要', 'CEO', '役員紹介', '沿革', 'Global Action', 'Valuence in Numbers', 'Group'] },
+    { title: 'IR', links: ['経営方針', '財務・業績情報', '投資家の皆さまへ', 'IR Topics', 'IRライブラリ', '株式・株主情報', 'IRカレンダー', '株価情報', '免責事項', 'FAQ'] },
+  ],
+  [
+    { title: 'Philosophy', links: ['Our Philosophy', 'Purpose', 'Mission', 'Core Value', 'Value Design Map', 'Value Mind'] },
+    { title: 'Sustainability', links: ['サステナビリティ', 'Environment', 'Social', 'Governance', '価値創造ストーリー', 'ESGデータ', 'コミュニティとの共存共栄'] },
+  ],
+  [
+    { title: 'Business', links: ['買取事業', '小売事業', 'オークション事業', '不動産事業', '自動車事業', 'テクノロジー事業', 'スポーツ事業'] },
+    { title: 'Recruit', links: ['新卒採用', '中途採用', 'アスリート採用', 'バリューデザイナー採用', 'Valuence Records'] },
+  ],
+  [{ title: 'News', links: ['All', 'プレスリリース', 'お知らせ', 'メディア掲載'] }],
 ]
 
-const legal = [
-  'お問い合わせ',
-  'プライバシーポリシー',
-  '個人情報の取扱いについて',
-  '反社会的勢力排除宣言',
-  '外部通報制度',
-]
+const legal = ['お問い合わせ', 'プライバシーポリシー', '個人情報の取扱いについて', '反社会的勢力排除宣言', '外部通報制度']
 </script>
 
 <template>
-  <footer class="border-t border-black/10 bg-white text-val-black">
-    <div class="container-val py-16 md:py-20">
-      <div class="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-3 lg:grid-cols-6">
-        <div v-for="col in columns" :key="col.title">
-          <h3 class="mb-4 text-sm font-bold tracking-wide">{{ col.title }}</h3>
-          <ul class="space-y-2.5">
-            <li v-for="link in col.links" :key="link">
-              <a href="#" class="text-[13px] text-val-gray transition-colors hover:text-val-green">{{ link }}</a>
-            </li>
-          </ul>
+  <footer class="bg-white text-val-black">
+    <div class="container-val pt-20 pb-10">
+      <div class="flex flex-col gap-12 lg:flex-row lg:gap-8">
+        <!-- logo -->
+        <div class="lg:w-[33%]">
+          <BaseLogo dark />
+        </div>
+
+        <!-- 4-column nav -->
+        <div class="grid flex-1 grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4">
+          <div v-for="(col, ci) in columns" :key="ci" class="space-y-10">
+            <div v-for="block in col" :key="block.title">
+              <h3 class="mb-4 text-[15px] font-medium text-val-black">{{ block.title }}</h3>
+              <ul class="space-y-2.5">
+                <li v-for="link in block.links" :key="link">
+                  <a href="#" class="text-[13px] text-val-gray transition-colors hover:text-val-green">{{ link }}</a>
+                </li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="mt-16 flex flex-col gap-8 border-t border-black/10 pt-8 md:flex-row md:items-center md:justify-between">
-        <BaseLogo dark />
-        <div class="flex flex-wrap gap-x-6 gap-y-2">
-          <a
-            v-for="l in legal"
-            :key="l"
-            href="#"
-            class="text-[12px] text-val-gray transition-colors hover:text-val-green"
-          >
-            {{ l }}
+      <!-- bottom row: marks / legal / copyright -->
+      <div class="mt-16 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+        <!-- 3 marks -->
+        <div class="flex items-center gap-4">
+          <img :src="asset('foot-mark_01.svg')" alt="mark" class="h-8 w-8 object-contain" />
+          <img :src="asset('foot-mark_03.svg')" alt="mark" class="h-8 w-8 object-contain" />
+          <a href="#" aria-label="X" class="text-val-black transition-opacity hover:opacity-60">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+            </svg>
           </a>
         </div>
-        <a href="#" aria-label="X" class="text-val-gray transition-colors hover:text-val-black">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-          </svg>
-        </a>
-      </div>
 
-      <p class="mt-8 text-[12px] text-val-gray">© Valuence Holdings Inc.</p>
+        <!-- legal links -->
+        <div class="flex flex-wrap gap-x-6 gap-y-2">
+          <a v-for="l in legal" :key="l" href="#" class="text-[12px] text-val-gray transition-colors hover:text-val-green">{{ l }}</a>
+        </div>
+
+        <!-- copyright -->
+        <p class="text-[12px] text-val-gray">© Valuence Holdings Inc.</p>
+      </div>
     </div>
   </footer>
 </template>
