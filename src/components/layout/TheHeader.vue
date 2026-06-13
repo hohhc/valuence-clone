@@ -34,7 +34,7 @@ const toggleLang = () => (lang.value = lang.value === 'JP' ? 'EN' : 'JP')
         >
           <a
             :href="item.href"
-            class="text-sm font-medium tracking-wide transition-colors duration-300"
+            class="text-[12px] font-medium tracking-wide transition-colors duration-300"
             :class="scrolled ? 'text-val-black hover:text-val-green' : 'text-white/90 hover:text-white'"
           >
             {{ item.label }}
@@ -55,7 +55,7 @@ const toggleLang = () => (lang.value = lang.value === 'JP' ? 'EN' : 'JP')
                   v-for="child in item.children"
                   :key="child.label"
                   :href="child.href"
-                  class="block rounded px-3 py-2 text-sm text-val-black transition-colors hover:bg-val-green/5 hover:text-val-green"
+                  class="block whitespace-nowrap rounded px-3 py-2 text-[13px] text-val-black transition-colors hover:bg-val-green/5 hover:text-val-green"
                 >
                   {{ child.label }}
                 </a>
@@ -69,7 +69,7 @@ const toggleLang = () => (lang.value = lang.value === 'JP' ? 'EN' : 'JP')
       <div class="flex items-center gap-3 md:gap-4">
         <a
           href="#contact"
-          class="btn-pill hidden h-[45px] w-[160px] border md:inline-flex"
+          class="btn-pill hidden h-[45px] w-[150px] border text-[12px] md:inline-flex"
           :class="scrolled
             ? 'border-val-black text-val-black hover:bg-val-black hover:text-white'
             : 'border-white text-white hover:bg-white hover:text-val-black'"

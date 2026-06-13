@@ -76,7 +76,9 @@ describe('App — 全セクション描画', () => {
     const business = mountApp().find('#business')
     expect(business.find('#business-purchasing').exists()).toBe(true)
     expect(business.find('#business-sports').exists()).toBe(true)
-    expect(business.html()).toContain('aspect-[3/4]')
+    // 事業別の可変レイアウト（インライン aspect-ratio）
+    expect(business.html()).toContain('aspect-ratio')
+    expect(business.findAll('img').length).toBeGreaterThanOrEqual(8)
   })
 
   it('ローディングオーバーレイは3秒フォールバックで確実に消える', async () => {
