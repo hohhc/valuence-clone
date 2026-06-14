@@ -60,7 +60,17 @@
       "Bash(node -e 'console.log\\(require\\(\"/tmp/shots/layout_orig.json\"\\).pageHeight\\)')",
       "Bash(node -e 'console.log\\(require\\(\"/tmp/shots/layout_clone.json\"\\).pageHeight\\)')",
       "Bash(echo \"orig pageHeight: $\\(node -e 'console.log\\(require\\(\"/tmp/shots/layout_orig.json\"\\).pageHeight\\)'\\)  clone pageHeight: $\\(node -e 'console.log\\(require\\(\"/tmp/shots/layout_clone.json\"\\).pageHeight\\)'\\)\")",
-      "Bash(node -e ' *)"
+      "Bash(node -e ' *)",
+      "Bash(perl -0pi -e \"s{import \\\\{ WORLD_MAP \\\\} from '../../data/assets'}{import { WORLD_MAP } from '../../data/assets'\\\\nimport SplitReveal from '../ui/SplitReveal.vue'}\" src/components/sections/GlobalActionSection.vue)",
+      "Bash(perl -0pi -e 's{<h2 class=\"text-\\\\[32px\\\\] font-bold leading-none tracking-tight text-val-black\">Global Action</h2>}{<h2 class=\"text-[32px] font-bold leading-none tracking-tight text-val-black\"><SplitReveal text=\"Global Action\" /></h2>}' src/components/sections/GlobalActionSection.vue)",
+      "Bash(perl -0pi -e \"s{import \\\\{ useHorizontalProgress \\\\} from '../../composables/useHorizontalProgress'}{import { useHorizontalProgress } from '../../composables/useHorizontalProgress'\\\\nimport SplitReveal from '../ui/SplitReveal.vue'}\" src/components/sections/NewsSection.vue)",
+      "Bash(perl -0pi -e 's{<h2 class=\"text-\\\\[32px\\\\] font-bold leading-none tracking-tight text-val-black\">News</h2>}{<h2 class=\"text-[32px] font-bold leading-none tracking-tight text-val-black\"><SplitReveal text=\"News\" /></h2>}' src/components/sections/NewsSection.vue)",
+      "Bash(perl -0pi -e \"s{import \\\\{ useHorizontalProgress \\\\} from '../../composables/useHorizontalProgress'}{import { useHorizontalProgress } from '../../composables/useHorizontalProgress'\\\\nimport SplitReveal from '../ui/SplitReveal.vue'}\" src/components/sections/GroupSection.vue)",
+      "Bash(perl -0pi -e \"s{    label: 'Philosophy',\\\\n    href:}{    label: 'Philosophy',\\\\n    ja: '企業理念',\\\\n    href:}\" src/components/layout/navItems.ts)",
+      "Bash(perl -0pi -e \"s{    label: 'Business',\\\\n    href:}{    label: 'Business',\\\\n    ja: '事業紹介',\\\\n    href:}\" src/components/layout/navItems.ts)",
+      "Bash(perl -0pi -e \"s{\\\\{ label: 'News', href: '#news',}{{ label: 'News', ja: 'ニュース', href: '#news',}\" src/components/layout/navItems.ts)",
+      "Bash(perl -0pi -e \"s{    label: 'IR',\\\\n    href:}{    label: 'IR',\\\\n    ja: 'IR・投資家情報',\\\\n    href:}\" src/components/layout/navItems.ts)",
+      "Bash(perl -0pi -e \"s{    label: 'Sustainability',\\\\n    href:}{    label: 'Sustainability',\\\\n    ja: 'サステナビリティ',\\\\n    href:}\" src/components/layout/navItems.ts)"
     ]
   }
 }

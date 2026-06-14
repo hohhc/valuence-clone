@@ -40,34 +40,34 @@ export class InMemoryContentRepository implements ContentRepository {
   getBusinessCategories(): BusinessCategory[] {
     return [
       new BusinessCategory('purchasing', 'Purchasing', '買取', [
-        item('NANBOYA', 'なんぼや', 'ブランド品・宝飾品・時計などの買取サービス', 'img_03.webp', 'logo-nanboya_01.svg'),
-        item('BRAND CONCIER', 'ブランドコンシェル', '百貨店を中心に展開する買取サービス', 'img_02.webp', 'logo-brandconcier_01.svg'),
-        item('古美術八光堂', '古美術八光堂', '美術品・骨董品の買取サービス', 'img_04.webp', 'logo-hakkoudou_01.webp'),
+        item('NANBOYA', 'なんぼや', '不要になったモノを捨てるのではなく、次に必要な方へとつなげる。日本、そして世界各国で、リユースによるサステナブルなライフスタイルを提案します。', 'img_03.webp', 'logo-nanboya_01.svg'),
+        item('BRAND CONCIER', 'ブランドコンシェル', '日本国内の百貨店を中心に展開する「なんぼや」の姉妹ブランド。「なんぼや」の大切にするスタンスはそのままに、お客さま一人ひとりの細やかなニーズに対応しています。', 'img_02.webp', 'logo-brandconcier_01.svg'),
+        item('古美術八光堂', '古美術八光堂', '伝統美術やアートの素晴らしさを現在、そして未来へと継承する。人から人へ、お客さまの想いとともに、大切なお品物を次の方へとつなぐ骨董・美術品の買取専門店です。', 'img_04.webp', 'logo-hakkoudou_01.webp'),
       ]),
       new BusinessCategory('retail', 'Retail', '小売', [
-        item('ALLU', 'アリュー', 'ブランド品リユースの販売ストア', 'img_05.webp', 'logo-allu_01.svg'),
+        item('ALLU', 'アリュー', 'ハイブランドの希少アイテムや、タイムレスな価値を持つ一点物のプレオウンド（リユース）品を豊富に取り揃え、国内5店舗を展開しています。オンラインストアでは「使いながら売れる」新しい仕組みを提供し、より自由で循環型のショッピング体験を実現しています。', 'img_05.webp', 'logo-allu_01.svg'),
       ]),
       new BusinessCategory('auction', 'Auction', 'オークション', [
-        item('STAR BUYERS AUCTION', 'スターバイヤーズオークション', 'リユース品の法人向けオークション', 'img_06.webp', 'logo-sba_01.svg'),
-        item('THE EIGHT AUCTION', 'ジエイトオークション', '美術品オークション', 'img_07.webp', 'logo-tea_01.svg'),
-        item('ALLU AUCTION', 'アリューオークション', 'グローバルオークションプラットフォーム', 'img_40.webp', 'logo-allu-auction_01.svg'),
+        item('STAR BUYERS AUCTION', 'スターバイヤーズオークション', '国内外のバイヤーの方々へ、最高の品質と品数をお届けするラグジュアリーブランドオークション。完全オンライン開催で全商品において国内外からの入札を可能とする環境を整備しています。', 'img_06.webp', 'logo-sba_01.svg'),
+        item('THE EIGHT AUCTION', 'ジエイトオークション', '骨董・美術品のオンラインオークション。なんぼやと古美術八光堂の買取を活かし、日本全国から集めた魅力あふれる商品を出品。お客さまへ「一期一宝」を提供します。', 'img_07.webp', 'logo-tea_01.svg'),
+        item('ALLU AUCTION', 'アリューオークション', '世界的にも質が高いといわれる、日本のコレクターの高級時計を中心に集めたオークション。上質な空間でオークションを楽しむ、プレミアムな体験を提供しています。', 'img_40.webp', 'logo-allu-auction_01.svg'),
       ]),
       new BusinessCategory('repair', 'Repair', 'リペアサービス', [
-        item('修理工房なんぼや', '修理工房なんぼや', 'ブランド品・時計の修理サービス', 'img_41.webp', 'logo-nanboya-repair_01.svg'),
+        item('修理工房なんぼや', '修理工房なんぼや', '時計やバッグ、靴などの修理サービスをご提供。国内トップレベルの修理設備にて、熟練の時計技師や修理師が対応します。', 'img_41.webp', 'logo-nanboya-repair_01.svg'),
       ]),
       new BusinessCategory('realEstate', 'Real Estate', '不動産', [
-        item('なんぼや不動産', 'なんぼや不動産', '不動産の買取・売買サービス', 'img_19.webp', 'logo-nanboya-hudousan_01.svg'),
+        item('なんぼや不動産', 'なんぼや不動産', 'マンション、戸建、土地、アパートなど、お客さまの大切な不動産資産に関するお悩みをワンストップでサポート。グループの強みを生かし、さまざまな実物資産のご相談もお受けします。', 'img_19.webp', 'logo-nanboya-hudousan_01.svg'),
       ]),
       new BusinessCategory('cars', 'Cars', '自動車', [
-        item('Valuence AUTOMOTIVE', 'バリュエンスオートモーティブ', '自動車の買取・販売サービス', 'img_18.webp', 'logo-valuence-automotive_01.svg'),
+        item('Valuence AUTOMOTIVE', 'バリュエンスオートモーティブ', '輸入車をメインとした高級車のリユース事業として、購入前の相談から、メンテナンス、車検、保険、資産としての運用、ご売却時のお乗り換えまで。オールインワンでサービスを提供。', 'img_18.webp', 'logo-valuence-automotive_01.svg'),
       ]),
       new BusinessCategory('technologies', 'Technologies', 'テクノロジー', [
-        item('helpmeee! 情シス!!', 'ヘルプミー情シス', '情報システム支援サービス', 'img_09.webp', 'logo-helpmeee_01.svg'),
-        item('helpmeee! KEIKO', 'ヘルプミーケイコ', '経理・バックオフィス支援サービス', 'img_10.webp', 'logo-keiko_01.svg'),
+        item('helpmeee! 情シス!!', 'ヘルプミー情シス', 'サーバー死活監視やルーターセキュリティー管理など、情報システムに関する業務をクラウド上でワンストップで行える環境を提供。上場企業水準のセキュアなリモートワーク環境を実現します。', 'img_09.webp', 'logo-helpmeee_01.svg'),
+        item('helpmeee! KEIKO', 'ヘルプミーケイコ', 'AIチャットボット社員KEIKOは、バックオフィスのDXに貢献する、社内問い合わせやヘルプデスク対応の効率化ソリューションです。自動応答や自動チケット起票、有人チャット機能を通して、バックオフィスのデジタル化を推進します。', 'img_10.webp', 'logo-keiko_01.svg'),
       ]),
       new BusinessCategory('sports', 'Sports', 'スポーツ', [
-        item('HATTRICK', 'ハットトリック', 'スポーツ事業・アスリート支援', 'img_11.webp', 'logo-hattrick_01.svg'),
-        item('Valuence INFINITIES', 'バリュエンスインフィニティーズ', 'プロダンスチーム', 'img_12.webp'),
+        item('HATTRICK', 'ハットトリック', '日本トップクラスのスポーツチーム公認オークションの運営を中心に、アスリートやチームと伴走しながら、ファンづくり、そして収益の可能性を高めるさまざまな取り組みを展開しています。', 'img_11.webp', 'logo-hattrick_01.svg'),
+        item('Valuence INFINITIES', 'バリュエンスインフィニティーズ', '日本発のプロダンスリーグ「D.LEAGUE」に所属するプロダンスチーム。BREAKIN\'、HIPHOP、HOUSEの精鋭メンバーを招集し、新たな可能性に挑戦しています。', 'img_12.webp'),
       ]),
     ]
   }
