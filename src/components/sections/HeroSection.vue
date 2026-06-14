@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useContainer } from '../../composables/useContainer'
 import { useDateTime } from '../../composables/useDateTime'
 import { COVER } from '../../data/assets'
+import SplitReveal from '../ui/SplitReveal.vue'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -18,6 +19,8 @@ const pinned = !reduced
 
 const wrap = ref<HTMLElement | null>(null)
 const panel2 = ref<HTMLElement | null>(null)
+const philoReveal = ref<InstanceType<typeof SplitReveal> | null>(null)
+let philoPlayed = false
 const active = ref(0)
 const imgRefs = ref<HTMLElement[]>([])
 let timer: ReturnType<typeof setInterval> | undefined
@@ -64,6 +67,11 @@ onMounted(() => {
     onUpdate: (self) => {
       const a = gsap.utils.clamp(0, 1, (self.progress - 0.35) / 0.2)
       gsap.set(panel2.value, { opacity: a })
+      // クロスフェードがほぼ進んだら philosophy 見出しを1文字ずつ発火（1回）
+      if (!philoPlayed && self.progress >= 0.45) {
+        philoPlayed = true
+        philoReveal.value?.play()
+      }
     },
   })
 })
@@ -136,7 +144,7 @@ onBeforeUnmount(() => {
         <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.12) 45%, rgba(0,0,0,0) 100%)" />
         <div class="container-bleed relative z-10">
           <h2 class="font-bold text-white text-[40px] leading-[1.0] md:text-[72px] lg:text-[101.25px] lg:leading-[81px]">
-            Circular Design<br />for the Earth and Us
+            <SplitReveal ref="philoReveal" manual text="Circular Design&#10;for the Earth and Us" />
           </h2>
           <p class="mt-8 text-[22px] font-medium leading-[1.286] text-white md:text-[28px]">
             地球、そして私たちのために<br class="md:hidden" />循環をデザインする

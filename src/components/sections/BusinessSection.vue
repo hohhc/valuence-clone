@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useContainer } from '../../composables/useContainer'
 import type { BusinessCategoryKey } from '../../models/entities'
+import SplitReveal from '../ui/SplitReveal.vue'
 
 const { getBusinessCategories } = useContainer()
 const categories = getBusinessCategories.execute()
@@ -25,7 +26,7 @@ const LAYOUTS: Record<BusinessCategoryKey, CatLayout> = {
 <template>
   <section id="business" class="bg-white pt-[60px] pb-[84px] md:pt-[84px]">
     <div class="container-val">
-      <h2 class="text-[32px] font-bold leading-none tracking-tight text-val-black">Business</h2>
+      <h2 class="text-[32px] font-bold leading-none tracking-tight text-val-black"><SplitReveal text="Business" /></h2>
       <p class="mt-6 max-w-2xl leading-[2] text-val-muted">
         「リユース」という言葉を、当たり前にする。そして、一人ひとりが大切なことにフォーカスできる社会へ。バリュエンスは8つの事業領域で価値の循環をデザインします。
       </p>
@@ -58,7 +59,10 @@ const LAYOUTS: Record<BusinessCategoryKey, CatLayout> = {
               <h3 v-else class="absolute bottom-5 left-5 text-xl font-bold text-white drop-shadow">{{ item.nameEn }}</h3>
             </div>
             <h4 class="mt-4 text-[18px] font-bold leading-[1.8] text-val-black">{{ item.nameEn }}</h4>
-            <p class="mt-1 text-sm leading-relaxed text-val-muted">{{ item.description }}</p>
+            <p class="mt-2 text-[13px] leading-[1.9] text-val-muted">{{ item.description }}</p>
+            <a href="#business" class="mt-4 inline-flex h-[40px] w-[150px] items-center justify-center rounded-pill border border-val-black/60 text-[13px] font-medium text-val-black transition-all hover:bg-val-black hover:text-white">
+              View More
+            </a>
           </article>
         </div>
 
@@ -67,8 +71,10 @@ const LAYOUTS: Record<BusinessCategoryKey, CatLayout> = {
           <div class="md:flex-1">
             <h3 class="text-2xl font-bold text-val-black">{{ cat.items[0].nameEn }}</h3>
             <p class="mt-1 text-xs text-val-gray">{{ cat.items[0].nameJa }}</p>
-            <p class="mt-5 leading-[1.9] text-val-muted">{{ cat.items[0].description }}</p>
-            <a href="#business" class="mt-6 inline-flex items-center gap-2 text-sm font-medium text-val-green hover:underline">View More →</a>
+            <p class="mt-5 text-[13px] leading-[1.9] text-val-muted">{{ cat.items[0].description }}</p>
+            <a href="#business" class="mt-6 inline-flex h-[40px] w-[150px] items-center justify-center rounded-pill border border-val-black/60 text-[13px] font-medium text-val-black transition-all hover:bg-val-black hover:text-white">
+              View More
+            </a>
           </div>
           <article class="group w-full cursor-pointer" :class="LAYOUTS[cat.key].imgClass">
             <div class="relative overflow-hidden rounded-sm bg-[#231815]" :style="{ aspectRatio: String(LAYOUTS[cat.key].a) }">
