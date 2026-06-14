@@ -3,6 +3,7 @@ import { onMounted, ref } from 'vue'
 import { useScrollReveal } from '../../composables/useScrollReveal'
 import { COMPANY_KV } from '../../data/assets'
 import SplitReveal from '../ui/SplitReveal.vue'
+import ArrowLink from '../ui/ArrowLink.vue'
 
 const { parallax } = useScrollReveal()
 const bgEl = ref<HTMLElement | null>(null)
@@ -26,10 +27,7 @@ onMounted(() => parallax(bgEl.value, 100))
           <SplitReveal text="Circular Design&#10;Company" start="top 80%" />
         </h2>
         <p class="mt-6 text-[18px] text-white/90 md:text-[22px]">循環をデザインする、企業であること。</p>
-        <a href="#company" class="mt-8 inline-flex items-center gap-3 text-sm font-medium text-white transition-opacity hover:opacity-70">
-          Company
-          <span class="h-px w-10 bg-white" aria-hidden="true" />
-        </a>
+        <ArrowLink label="Company" href="#company" light class="mt-8" />
       </div>
     </div>
   </section>

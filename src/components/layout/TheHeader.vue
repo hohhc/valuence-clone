@@ -19,10 +19,10 @@ const darkText = computed(() => scrolled.value || menuOpen.value)
 
 <template>
   <header
-    class="fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-out"
+    class="fixed inset-x-0 top-0 z-50 border-b transition-all duration-500 ease-out"
     :class="[
       scrolled || menuOpen ? 'bg-white' : 'bg-transparent',
-      scrolled && !menuOpen ? 'shadow-[0_1px_0_rgba(0,0,0,0.06)]' : '',
+      darkText ? 'border-black/10' : 'border-white/50',
       hidden && !mobileOpen && !menuOpen ? '-translate-y-full' : 'translate-y-0',
     ]"
     @mouseleave="openMenu = null"
@@ -31,7 +31,7 @@ const darkText = computed(() => scrolled.value || menuOpen.value)
       <BaseLogo :dark="darkText" />
 
       <!-- PC nav -->
-      <nav class="hidden items-center gap-6 lg:flex">
+      <nav class="hidden items-center lg:flex">
         <div
           v-for="item in NAV_ITEMS"
           :key="item.label"
@@ -39,7 +39,7 @@ const darkText = computed(() => scrolled.value || menuOpen.value)
         >
           <a
             :href="item.href"
-            class="text-[12px] font-medium tracking-wide transition-colors duration-300"
+            class="px-3 text-[12px] font-medium tracking-wide transition-colors duration-300"
             :class="darkText ? 'text-val-black hover:text-val-green' : 'text-white/90 hover:text-white'"
           >
             {{ item.label }}
@@ -50,7 +50,7 @@ const darkText = computed(() => scrolled.value || menuOpen.value)
       <div class="flex items-center gap-3 md:gap-4">
         <a
           href="#contact"
-          class="btn-pill hidden h-[45px] w-[150px] border text-[12px] md:inline-flex"
+          class="btn-pill ml-3 hidden h-[34px] w-[150px] border text-[12px] md:inline-flex"
           :class="darkText ? 'border-val-black text-val-black hover:bg-val-black hover:text-white' : 'border-white text-white hover:bg-white hover:text-val-black'"
         >
           Contact

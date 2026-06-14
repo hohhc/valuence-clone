@@ -3,6 +3,7 @@ import { onMounted, ref } from 'vue'
 import { useScrollReveal } from '../../composables/useScrollReveal'
 import { RECRUIT_KV } from '../../data/assets'
 import SplitReveal from '../ui/SplitReveal.vue'
+import ArrowLink from '../ui/ArrowLink.vue'
 
 const { parallax } = useScrollReveal()
 const bgEl = ref<HTMLElement | null>(null)
@@ -23,10 +24,7 @@ onMounted(() => parallax(bgEl.value, 100))
       <p class="mt-6 max-w-xl leading-relaxed text-white/90 md:text-lg">
         これからの時代に必要な“豊かさ”を共に創る仲間を探しています。
       </p>
-      <a href="#recruit" class="mt-8 inline-flex items-center gap-3 text-sm font-medium text-white transition-opacity hover:opacity-70">
-        Recruit
-        <span class="h-px w-10 bg-white" aria-hidden="true" />
-      </a>
+      <ArrowLink label="Recruit" href="#recruit" light class="mt-8" />
     </div>
   </section>
 </template>
