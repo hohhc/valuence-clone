@@ -1,20 +1,22 @@
 <script setup lang="ts">
+import { LOGO_INNER } from './logoPaths'
 defineProps<{ dark?: boolean }>()
 </script>
 
 <template>
   <a
     href="#top"
-    class="inline-flex flex-col justify-center leading-none transition-colors duration-300"
+    class="inline-flex items-center transition-colors duration-300"
     :class="dark ? 'text-val-black' : 'text-white'"
-    aria-label="Valuence Holdings"
+    aria-label="Valuence Circular Design Company"
   >
-    <span class="text-[22px] font-bold tracking-tight leading-none">Valuence</span>
-    <span
-      class="mt-1 text-[9px] font-medium uppercase tracking-[0.18em]"
-      :class="dark ? 'text-val-gray' : 'text-white/70'"
-    >
-      Circular Design Company
-    </span>
+    <!-- 本家の実ロゴ(145.8x42.3)。fill=currentColorで白/濃色を切替 -->
+    <svg
+      viewBox="0 0 145.8 42.3"
+      class="h-[34px] w-[117px] md:h-[42px] md:w-[145px]"
+      fill="currentColor"
+      role="img"
+      v-html="LOGO_INNER"
+    />
   </a>
 </template>

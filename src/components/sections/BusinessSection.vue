@@ -8,7 +8,7 @@ const categories = getBusinessCategories.execute()
 
 // 本家実測の事業別レイアウト（content幅1210基準のw%/aspect(w/h)/上オフセット%）
 interface CardSpec { w: number; a: number; mt: number }
-interface CatLayout { mode: 'grid' | 'imgLeft' | 'imgRight'; cards?: CardSpec[]; a?: number; imgClass?: string }
+interface CatLayout { mode: 'grid' | 'stacked' | 'imgRight'; cards?: CardSpec[]; a?: number; imgClass?: string }
 
 // imgClass の md:max-w-[..] / md:basis-[..] は Tailwind が拾えるよう文字列リテラルで保持
 const LAYOUTS: Record<BusinessCategoryKey, CatLayout> = {
@@ -16,7 +16,7 @@ const LAYOUTS: Record<BusinessCategoryKey, CatLayout> = {
   auction: { mode: 'grid', cards: [{ w: 35.9, a: 0.802, mt: 0 }, { w: 30.1, a: 0.867, mt: 10 }, { w: 30.1, a: 0.734, mt: 3.7 }] },
   technologies: { mode: 'grid', cards: [{ w: 51.9, a: 1.359, mt: 0 }, { w: 46.1, a: 1.661, mt: 10.4 }] },
   sports: { mode: 'grid', cards: [{ w: 51.9, a: 1.396, mt: 7.5 }, { w: 46.1, a: 1.031, mt: 0 }] },
-  retail: { mode: 'imgLeft', a: 1.21, imgClass: 'md:basis-[49%] md:max-w-[49%]' },
+  retail: { mode: 'stacked', a: 1.21, imgClass: 'md:max-w-[49%]' },
   repair: { mode: 'imgRight', a: 1.222, imgClass: 'md:basis-[66%] md:max-w-[66%]' },
   realEstate: { mode: 'imgRight', a: 1.222, imgClass: 'md:basis-[66%] md:max-w-[66%]' },
   cars: { mode: 'imgRight', a: 1.222, imgClass: 'md:basis-[66%] md:max-w-[66%]' },
@@ -41,7 +41,9 @@ const LAYOUTS: Record<BusinessCategoryKey, CatLayout> = {
           <span class="pointer-events-none absolute left-1/2 -translate-x-1/2 text-[32px] font-bold leading-none tracking-tight text-val-black">
             {{ cat.labelEn }}<span class="text-val-gray">({{ cat.count }})</span>
           </span>
-          <a href="#business" class="text-[13px] font-medium text-val-gray hover:text-val-green">View All</a>
+          <a href="#business" class="group/vm inline-block text-[12px] font-medium text-val-black">
+            <span class="border-b border-val-black/70 pb-1 transition-colors group-hover/vm:border-val-green group-hover/vm:text-val-green">View More</span>
+          </a>
         </div>
 
         <!-- grid (3-col asymmetric / 2-col staggered) -->
@@ -58,25 +60,33 @@ const LAYOUTS: Record<BusinessCategoryKey, CatLayout> = {
               <img v-if="item.logo" :src="item.logo" :alt="`${item.nameEn} logo`" loading="lazy" class="absolute bottom-5 left-5 max-h-[40px] max-w-[60%] object-contain object-left drop-shadow" />
               <h3 v-else class="absolute bottom-5 left-5 text-xl font-bold text-white drop-shadow">{{ item.nameEn }}</h3>
             </div>
-            <h4 class="mt-4 text-[18px] font-bold leading-[1.8] text-val-black">{{ item.nameEn }}</h4>
+            <h4 class="mt-4 text-[18px] font-bold leading-[1.8] text-val-black transition-colors group-hover:text-val-green">{{ item.nameEn }}</h4>
             <p class="mt-2 text-[13px] leading-[1.9] text-val-muted">{{ item.description }}</p>
-            <a href="#business" class="mt-4 inline-flex h-[40px] w-[150px] items-center justify-center rounded-pill border border-val-black/60 text-[13px] font-medium text-val-black transition-all hover:bg-val-black hover:text-white">
-              View More
-            </a>
           </article>
         </div>
 
-        <!-- single brand: text + big image (left/right per category) -->
-        <div v-else class="mt-10 flex flex-col items-center gap-10 md:flex-row md:gap-16" :class="LAYOUTS[cat.key].mode === 'imgLeft' ? 'md:flex-row-reverse' : ''">
+        <!-- stacked (retail): 画像 → サマリーは画像の下 -->
+        <div v-else-if="LAYOUTS[cat.key].mode === 'stacked'" class="group mt-10 cursor-pointer">
+          <div class="relative overflow-hidden rounded-sm bg-[#231815]" :class="LAYOUTS[cat.key].imgClass" :style="{ aspectRatio: String(LAYOUTS[cat.key].a) }">
+            <img :src="cat.items[0].image" :alt="cat.items[0].nameEn" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition-transform duration-[800ms] group-hover:scale-105" />
+            <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(0,0,0,0.05) 45%, rgba(0,0,0,0.5) 100%)" />
+            <img v-if="cat.items[0].logo" :src="cat.items[0].logo" :alt="`${cat.items[0].nameEn} logo`" loading="lazy" class="absolute bottom-6 left-6 max-h-[48px] max-w-[55%] object-contain object-left drop-shadow" />
+          </div>
+          <div class="mt-6 max-w-2xl">
+            <h3 class="text-[18px] font-bold text-val-black transition-colors group-hover:text-val-green">{{ cat.items[0].nameEn }}</h3>
+            <p class="mt-1 text-xs text-val-gray">{{ cat.items[0].nameJa }}</p>
+            <p class="mt-3 text-[13px] leading-[1.9] text-val-muted">{{ cat.items[0].description }}</p>
+          </div>
+        </div>
+
+        <!-- imgRight (repair/realestate/cars): テキスト左 + 大画像右 -->
+        <div v-else class="group mt-10 flex cursor-pointer flex-col gap-10 md:flex-row md:items-center md:gap-16">
           <div class="md:flex-1">
-            <h3 class="text-2xl font-bold text-val-black">{{ cat.items[0].nameEn }}</h3>
+            <h3 class="text-2xl font-bold text-val-black transition-colors group-hover:text-val-green">{{ cat.items[0].nameEn }}</h3>
             <p class="mt-1 text-xs text-val-gray">{{ cat.items[0].nameJa }}</p>
             <p class="mt-5 text-[13px] leading-[1.9] text-val-muted">{{ cat.items[0].description }}</p>
-            <a href="#business" class="mt-6 inline-flex h-[40px] w-[150px] items-center justify-center rounded-pill border border-val-black/60 text-[13px] font-medium text-val-black transition-all hover:bg-val-black hover:text-white">
-              View More
-            </a>
           </div>
-          <article class="group w-full cursor-pointer" :class="LAYOUTS[cat.key].imgClass">
+          <article class="w-full" :class="LAYOUTS[cat.key].imgClass">
             <div class="relative overflow-hidden rounded-sm bg-[#231815]" :style="{ aspectRatio: String(LAYOUTS[cat.key].a) }">
               <img :src="cat.items[0].image" :alt="cat.items[0].nameEn" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition-transform duration-[800ms] group-hover:scale-105" />
               <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(0,0,0,0.05) 45%, rgba(0,0,0,0.5) 100%)" />
