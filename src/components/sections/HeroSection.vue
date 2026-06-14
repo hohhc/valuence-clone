@@ -6,6 +6,7 @@ import { useContainer } from '../../composables/useContainer'
 import { useDateTime } from '../../composables/useDateTime'
 import { COVER } from '../../data/assets'
 import SplitReveal from '../ui/SplitReveal.vue'
+import ArrowLink from '../ui/ArrowLink.vue'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -149,10 +150,7 @@ onBeforeUnmount(() => {
           <p class="mt-8 text-[22px] font-medium leading-[1.286] text-white md:text-[28px]">
             地球、そして私たちのために<br class="md:hidden" />循環をデザインする
           </p>
-          <a href="#philosophy" class="mt-10 inline-flex items-center gap-3 text-sm font-medium text-white transition-opacity hover:opacity-70">
-            Our Philosophy
-            <span class="h-px w-10 bg-white" aria-hidden="true" />
-          </a>
+          <ArrowLink label="Our Philosophy" href="#philosophy" light class="mt-10" />
         </div>
       </div>
     </div>
