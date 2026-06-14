@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useContainer } from '../../composables/useContainer'
 import { useHorizontalProgress } from '../../composables/useHorizontalProgress'
+import SplitReveal from '../ui/SplitReveal.vue'
 
 const { getGroupCompanies } = useContainer()
 const companies = getGroupCompanies.execute()
@@ -11,7 +12,7 @@ const { scroller, progress, onScroll } = useHorizontalProgress()
   <section id="group" class="bg-white py-[60px] md:py-[84px]">
     <div class="container-val">
       <div class="flex items-center justify-between">
-        <h2 class="text-[32px] font-bold leading-none tracking-tight text-val-black">Group</h2>
+        <h2 class="text-[32px] font-bold leading-none tracking-tight text-val-black"><SplitReveal text="Group" /></h2>
         <a href="#group" class="text-[13px] font-medium text-val-gray hover:text-val-green">View All</a>
       </div>
 

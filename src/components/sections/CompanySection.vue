@@ -2,6 +2,7 @@
 import { onMounted, ref } from 'vue'
 import { useScrollReveal } from '../../composables/useScrollReveal'
 import { COMPANY_KV } from '../../data/assets'
+import SplitReveal from '../ui/SplitReveal.vue'
 
 const { parallax } = useScrollReveal()
 const bgEl = ref<HTMLElement | null>(null)
@@ -22,7 +23,7 @@ onMounted(() => parallax(bgEl.value, 100))
       <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.15) 50%, rgba(0,0,0,0.05) 100%)" />
       <div class="container-bleed relative z-10">
         <h2 class="font-bold leading-[0.92] tracking-tight text-white text-[56px] md:text-[88px] lg:text-[116px] lg:leading-[92.8px]">
-          Circular Design<br />Company
+          <SplitReveal text="Circular Design&#10;Company" start="top 80%" />
         </h2>
         <p class="mt-6 text-[18px] text-white/90 md:text-[22px]">循環をデザインする、企業であること。</p>
         <a href="#company" class="mt-8 inline-flex items-center gap-3 text-sm font-medium text-white transition-opacity hover:opacity-70">
