@@ -4,8 +4,8 @@ defineProps<{ dark?: boolean }>()
 </script>
 
 <template>
-  <a
-    href="#top"
+  <router-link
+    to="/"
     class="inline-flex items-center transition-colors duration-300"
     :class="dark ? 'text-val-black' : 'text-white'"
     aria-label="Valuence Circular Design Company"
@@ -18,5 +18,5 @@ defineProps<{ dark?: boolean }>()
       role="img"
       v-html="LOGO_INNER"
     />
-  </a>
+  </router-link>
 </template>
