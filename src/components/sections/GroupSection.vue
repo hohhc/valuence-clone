@@ -13,7 +13,9 @@ const { scroller, progress, onScroll } = useHorizontalProgress()
     <div class="container-val">
       <div class="flex items-center justify-between">
         <h2 class="text-[32px] font-bold leading-none tracking-tight text-val-black"><SplitReveal text="Group" /></h2>
-        <a href="#group" class="text-[13px] font-medium text-val-gray hover:text-val-green">View All</a>
+        <a href="#group" class="group/vm inline-block text-[12px] font-medium text-val-black">
+          <span class="border-b border-val-black/70 pb-1 transition-colors group-hover/vm:border-val-green group-hover/vm:text-val-green">View More</span>
+        </a>
       </div>
 
       <div ref="scroller" class="no-scrollbar mt-10 flex gap-6 overflow-x-auto pb-4" @scroll="onScroll">
