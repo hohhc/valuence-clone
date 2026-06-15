@@ -87,23 +87,29 @@ const darkText = computed(() => scrolled.value || menuOpen.value)
         class="absolute inset-x-0 top-full hidden border-t border-black/5 bg-white/95 backdrop-blur-sm lg:block"
         @mouseenter="openMenu = activeItem!.label"
       >
-        <div class="container-bleed flex gap-12 pb-12 pt-10">
-          <!-- title -->
-          <div class="w-[180px] shrink-0">
-            <p class="text-[20px] font-bold tracking-tight text-val-black">{{ activeItem!.label }}</p>
-            <p class="mt-1 text-[11px] tracking-wide text-val-gray">{{ activeItem!.ja }}</p>
-          </div>
-          <!-- link grid -->
+        <div class="container-bleed flex gap-10 pb-[60px] pt-[60px]">
+          <!-- title (本家実測: en 18px/600, ja 10px/500 + 矢印アイコン) -->
+          <a :href="activeItem!.href" class="group/t w-[180px] shrink-0" @click="openMenu = null">
+            <p class="text-[18px] font-semibold tracking-tight text-val-black">{{ activeItem!.label }}</p>
+            <p class="mt-1 flex items-center gap-1.5 text-[10px] font-medium tracking-wide text-val-gray">
+              {{ activeItem!.ja }}
+              <svg class="transition-transform group-hover/t:translate-x-0.5" width="14" height="8" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="1">
+                <path d="M0 4h13M10 1l3 3-3 3" />
+              </svg>
+            </p>
+          </a>
+          <!-- item grid: main link(罫線付) + 入れ子サブリンク -->
           <div class="grid flex-1 grid-cols-2 gap-x-10 gap-y-0 sm:grid-cols-3 lg:grid-cols-5">
-            <a
-              v-for="child in activeItem!.children"
-              :key="child.label"
-              :href="child.href"
-              class="border-t border-black/10 py-4 text-[13px] text-val-black transition-colors hover:text-val-green"
-              @click="openMenu = null"
-            >
-              {{ child.label }}
-            </a>
+            <div v-for="child in activeItem!.children" :key="child.label" class="border-t border-black/10 pt-3.5">
+              <a :href="child.href" class="block pb-3.5 text-[12px] leading-[1.8] text-val-black transition-colors hover:text-val-green" @click="openMenu = null">
+                {{ child.label }}
+              </a>
+              <ul v-if="child.subs && child.subs.length" class="-mt-1 space-y-1.5 pb-3">
+                <li v-for="s in child.subs" :key="s">
+                  <a href="#" class="text-[12px] leading-[1.5] text-val-gray transition-colors hover:text-val-green" @click="openMenu = null">{{ s }}</a>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
