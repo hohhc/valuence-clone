@@ -6,7 +6,6 @@ import GlobalActionSection from '../components/sections/GlobalActionSection.vue'
 import NumbersSection from '../components/sections/NumbersSection.vue'
 import NewsSection from '../components/sections/NewsSection.vue'
 import GroupSection from '../components/sections/GroupSection.vue'
-import RecruitCTASection from '../components/sections/RecruitCTASection.vue'
 </script>
 
 <template>
@@ -18,5 +17,4 @@ import RecruitCTASection from '../components/sections/RecruitCTASection.vue'
   <NumbersSection />
   <NewsSection />
   <GroupSection />
-  <RecruitCTASection />
 </template>
