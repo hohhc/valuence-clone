@@ -89,7 +89,12 @@
       "Bash(node scripts/compare.mjs company http://localhost:5173/company)",
       "Bash(node scripts/pixeldiff.mjs company http://localhost:5173/company)",
       "Bash(perl -0pi -e 's/<h2 class=\"mt-3 text-\\\\[14px\\\\] font-medium text-val-gray\">\\(会社情報|役員紹介|沿革\\)<\\\\/h2>/<h2 class=\"mt-3 text-[14px] font-medium text-val-black\">$1<\\\\/h2>/g' src/pages/CompanyPage.vue)",
-      "Bash(perl -0pi -e 's/<h2 class=\"text-\\\\[14px\\\\] font-medium text-val-gray\">\\\\{\\\\{ g.name \\\\}\\\\}<\\\\/h2>/<h2 class=\"text-[14px] font-medium text-val-black\">{{ g.name }}<\\\\/h2>/' src/pages/CompanyPage.vue)"
+      "Bash(perl -0pi -e 's/<h2 class=\"text-\\\\[14px\\\\] font-medium text-val-gray\">\\\\{\\\\{ g.name \\\\}\\\\}<\\\\/h2>/<h2 class=\"text-[14px] font-medium text-val-black\">{{ g.name }}<\\\\/h2>/' src/pages/CompanyPage.vue)",
+      "Bash(node -e 'const d=require\\(\"./specs/business/diff.json\"\\); d.diffs.forEach\\(x=>console.log\\(\"  \"+x\\)\\)')",
+      "Bash(node -e 'const d=require\\(\"./specs/recruit/diff.json\"\\); d.diffs.forEach\\(x=>console.log\\(\"  \"+x\\)\\)')",
+      "Bash(node scripts/compare.mjs sustainability http://localhost:5173/sustainability)",
+      "Bash(node scripts/compare.mjs news http://localhost:5173/news)",
+      "Bash(node scripts/compare.mjs ir http://localhost:5173/ir)"
     ]
   }
 }
