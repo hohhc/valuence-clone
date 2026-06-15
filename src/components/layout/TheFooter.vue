@@ -61,7 +61,14 @@ const legal = ['お問い合わせ', 'プライバシーポリシー', '個人�
 
         <!-- legal links -->
         <div class="flex flex-wrap gap-x-6 gap-y-2">
-          <a v-for="l in legal" :key="l" href="#" class="text-[12px] text-val-gray transition-colors hover:text-val-green">{{ l }}</a>
+          <router-link
+            v-for="l in legal"
+            :key="l"
+            :to="l === 'お問い合わせ' ? '/contact' : '#'"
+            class="text-[12px] text-val-gray transition-colors hover:text-val-green"
+          >
+            {{ l }}
+          </router-link>
         </div>
 
         <!-- copyright -->

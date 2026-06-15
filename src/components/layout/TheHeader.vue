@@ -55,13 +55,11 @@ const darkText = computed(() => solid.value)
       </nav>
 
       <div class="flex items-center gap-3 md:gap-4">
-        <a
-          href="#contact"
-          class="btn-pill ml-3 hidden h-[34px] w-[150px] border text-[12px] md:inline-flex"
+        <router-link to="/contact" class="btn-pill ml-3 hidden h-[34px] w-[150px] border text-[12px] md:inline-flex"
           :class="darkText ? 'border-val-black text-val-black hover:bg-val-black hover:text-white' : 'border-white text-white hover:bg-white hover:text-val-black'"
         >
           Contact
-        </a>
+        </router-link>
         <button class="hidden text-[12px] font-semibold tracking-widest md:block" :class="darkText ? 'text-val-black' : 'text-white'" @click="toggleLang">
           {{ lang === 'JP' ? 'JP' : 'EN' }} <span class="opacity-40">|</span>
           <span class="opacity-40">{{ lang === 'JP' ? 'EN' : 'JP' }}</span>
@@ -127,7 +125,7 @@ const darkText = computed(() => solid.value)
           <router-link v-for="item in NAV_ITEMS" :key="item.label" :to="item.href" class="border-b border-black/5 py-4 text-lg font-medium text-val-black" @click="mobileOpen = false">
             {{ item.label }}
           </router-link>
-          <a href="#contact" class="btn-pill mt-8 h-[50px] w-full bg-val-black text-white" @click="mobileOpen = false">Contact</a>
+          <router-link to="/contact" class="btn-pill mt-8 h-[50px] w-full bg-val-black text-white" @click="mobileOpen = false">Contact</router-link>
         </nav>
       </div>
     </transition>

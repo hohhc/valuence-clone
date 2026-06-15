@@ -1,11 +1,43 @@
 <script setup lang="ts">
+import { ref, computed, onMounted } from 'vue'
 import PageHero from '../components/ui/PageHero.vue'
 import { useContainer } from '../composables/useContainer'
+import { fetchJson } from '../composables/useLive'
 import { asset } from '../data/assets'
 
+interface NewsView { categoryLabel: string; date: string; title: string; company: string; image: string; link?: string }
 const { getRecentNews } = useContainer()
-const news = getRecentNews.execute(new Date())
+const staticNews: NewsView[] = getRecentNews.execute(new Date())
 const categories = ['All', 'プレスリリース', 'お知らせ', 'メディア掲載']
+const activeCat = ref('All')
+
+// ライブRSS(/api/news)。失敗時は記録済みデータ。
+const thumbs = ['news_1.jpg', 'news_2.jpg', 'news_3.jpeg', 'news_5.png']
+const live = ref<NewsView[]>([])
+const isLive = ref(false)
+const fmtDate = (s: string) => {
+  const d = new Date(s)
+  if (Number.isNaN(d.getTime())) return s
+  const p = (n: number) => String(n).padStart(2, '0')
+  return `${d.getFullYear()}.${p(d.getMonth() + 1)}.${p(d.getDate())}`
+}
+onMounted(async () => {
+  const d = await fetchJson<{ items: { title: string; link: string; date: string; category: string }[] }>('/api/news', { items: [] })
+  if (d.items.length) {
+    isLive.value = true
+    live.value = d.items.map((it, i) => ({
+      categoryLabel: it.category || 'プレスリリース',
+      date: fmtDate(it.date),
+      title: it.title,
+      company: 'Valuence',
+      image: asset(thumbs[i % thumbs.length]),
+      link: it.link,
+    }))
+  }
+})
+
+const source = computed<NewsView[]>(() => (live.value.length ? live.value : staticNews))
+const news = computed(() => (activeCat.value === 'All' ? source.value : source.value.filter((n) => n.categoryLabel === activeCat.value)))
 </script>
 
 <template>
@@ -19,8 +51,8 @@ const categories = ['All', 'プレスリリース', 'お知らせ', 'メディ�
           <div>
             <p class="mb-4 text-[12px] font-bold tracking-[0.2em] text-val-gray">CATEGORY</p>
             <ul class="space-y-3">
-              <li v-for="(c, i) in categories" :key="c">
-                <a href="#" class="text-[13px] transition-colors hover:text-val-green" :class="i === 0 ? 'font-bold text-val-green' : 'text-val-black'">{{ c }}</a>
+              <li v-for="c in categories" :key="c">
+                <button class="text-[13px] transition-colors hover:text-val-green" :class="activeCat === c ? 'font-bold text-val-green' : 'text-val-black'" @click="activeCat = c">{{ c }}</button>
               </li>
             </ul>
           </div>
@@ -36,7 +68,7 @@ const categories = ['All', 'プレスリリース', 'お知らせ', 'メディ�
 
         <!-- list -->
         <div class="divide-y divide-black/10 border-t border-black/10">
-          <a v-for="(a, i) in news" :key="i" href="#" class="group flex flex-col gap-3 py-6 sm:flex-row sm:items-center sm:gap-6">
+          <a v-for="(a, i) in news" :key="i" :href="a.link || '#'" :target="a.link ? '_blank' : undefined" rel="noopener" class="group flex flex-col gap-3 py-6 sm:flex-row sm:items-center sm:gap-6">
             <div class="aspect-[16/10] w-full shrink-0 overflow-hidden rounded-sm sm:w-[200px]" style="background-color: #e7e7e2">
               <img :src="a.image" :alt="a.title" loading="lazy" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
             </div>

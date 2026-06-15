@@ -83,7 +83,9 @@
       "Bash(node scripts/record.mjs news https://www.valuence.inc/news/news-pickup/)",
       "Bash(node scripts/record.mjs ir https://www.valuence.inc/ir/)",
       "Bash(node scripts/record.mjs recruit https://www.valuence.inc/recruit/)",
-      "Bash(node scripts/record.mjs sustainability https://www.valuence.inc/sustainability/)"
+      "Bash(node scripts/record.mjs sustainability https://www.valuence.inc/sustainability/)",
+      "Bash(node -e \"fetch\\('https://stooq.com/q/l/?s=9270.jp&f=sd2t2ohlcv&h&e=csv'\\).then\\(r=>r.text\\(\\)\\).then\\(t=>console.log\\('STOOQ:',t.trim\\(\\)\\)\\).catch\\(e=>console.log\\('ERR',e.message\\)\\)\")",
+      "Bash(perl -0pi -e 's{<a\\\\s+href=\"#contact\"\\\\s+class=\"btn-pill ml-3 hidden h-\\\\[34px\\\\] w-\\\\[150px\\\\] border text-\\\\[12px\\\\] md:inline-flex\"}{<router-link to=\"/contact\" class=\"btn-pill ml-3 hidden h-[34px] w-[150px] border text-[12px] md:inline-flex\"}' src/components/layout/TheHeader.vue)"
     ]
   }
 }
