@@ -10,6 +10,7 @@ const routes: RouteRecordRaw[] = [
   { path: '/ir', name: 'ir', component: () => import('../pages/IrPage.vue') },
   { path: '/sustainability', name: 'sustainability', component: () => import('../pages/SustainabilityPage.vue') },
   { path: '/recruit', name: 'recruit', component: () => import('../pages/RecruitPage.vue') },
+  { path: '/contact', name: 'contact', component: () => import('../pages/ContactPage.vue') },
 ]
 
 export const router = createRouter({
