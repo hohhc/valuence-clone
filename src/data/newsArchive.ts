@@ -1,0 +1,31 @@
+// 本家 /news/news-pickup/ から実抽出した記事一覧（ローカル/オフライン時のフォールバック）。
+// デプロイ時は /api/news のライブRSSが優先される。
+export interface NewsItem { categoryLabel: string; date: string; title: string; company: string; image: string; link?: string }
+export const NEWS_ARCHIVE: NewsItem[] = [
+  { categoryLabel: "プレスリリース", date: "2026.06.08", title: "【6月】「HATTRICK」プレスリリース配信情報", company: "HATTRICKバリュエンスジャパン", image: "/assets/v/news_1.jpg" },
+  { categoryLabel: "プレスリリース", date: "2026.06.05", title: "Valuence INFINITIES、ダンスバトルイベント「BATTLE INFINITIES」をマルイファミリー溝口にて開催！", company: "Valuence INFINITIESバリュエンスジャパン", image: "/assets/v/news_2.jpg" },
+  { categoryLabel: "プレスリリース", date: "2026.06.05", title: "バリュエンス、シンガポールで ブランド買取「ALLU Raffles Place」をオープン！", company: "ALLU Hong Kong Limitedブランド買取「ALLU」", image: "/assets/v/news_3.jpeg" },
+  { categoryLabel: "プレスリリース", date: "2026.05.29", title: "【5月】「HATTRICK」プレスリリース配信情報", company: "HATTRICKバリュエンスジャパン", image: "/assets/v/news_5.png" },
+  { categoryLabel: "プレスリリース", date: "2026.05.26", title: "バリュエンス、フランスにてブランド買取「ALLU Boulogne-Billancourt」をオープン！", company: "ALLU Europe S.A.S.ALLU Hong Kong Limited", image: "/assets/v/news_1.jpg" },
+  { categoryLabel: "プレスリリース", date: "2026.05.22", title: "バリュエンス、『キャプテン翼』IPを活用した、MLSカップ6度の優勝を誇る「LA Galaxy」とコラボレーションが決定！", company: "バリュエンスジャパン", image: "/assets/v/news_2.jpg" },
+  { categoryLabel: "プレスリリース", date: "2026.05.18", title: "バリュエンス、「ＪリーグオールスターDAZNカップ」のシルバーパートナーに就任！", company: "バリュエンスジャパン", image: "/assets/v/news_3.jpeg" },
+  { categoryLabel: "プレスリリース", date: "2026.05.12", title: "バリュエンス、BtoBオークション向け決済サービス「Auction Pay」をペンギントレードへ提供開始", company: "STAR BUYERS AUCTIONバリュエンスジャパン", image: "/assets/v/news_5.png" },
+  { categoryLabel: "プレスリリース", date: "2026.05.01", title: "明石家さんまさんが出演する新CMを5月4日より全国放映 「さんまさん初ご来店」篇・「笑顔の査定室」篇を公開", company: "なんぼやバリュエンスジャパン", image: "/assets/v/news_1.jpg" },
+  { categoryLabel: "お知らせ", date: "2026.05.29", title: "インドネシアでブランド買取 「ALLU Surabaya Telkom Merr Landmark」をオープン！", company: "ALLU Hong Kong Limitedブランド買取「ALLU」", image: "/assets/v/news_2.jpg" },
+  { categoryLabel: "お知らせ", date: "2026.05.20", title: "なんぼや 中央林間東急スクエア店が5月27日（水）にオープン！", company: "なんぼやバリュエンスジャパン", image: "/assets/v/news_3.jpeg" },
+  { categoryLabel: "お知らせ", date: "2026.05.18", title: "フィリピンにブランド買取「ALLU Cebucity」をオープン！", company: "ALLU Hong Kong Limitedブランド買取「ALLU」", image: "/assets/v/news_5.png" },
+  { categoryLabel: "お知らせ", date: "2026.04.15", title: "なんぼや 名古屋サカエチカ店が4月20日（月）にオープン！", company: "なんぼやバリュエンスジャパン", image: "/assets/v/news_1.jpg" },
+  { categoryLabel: "お知らせ", date: "2026.04.03", title: "「スポーツチーム・アスリート向け総合展 -Japan Sports Week-」に代表・嵜本晋輔が登壇します", company: "バリュエンスホールディングス", image: "/assets/v/news_2.jpg" },
+  { categoryLabel: "お知らせ", date: "2026.03.19", title: "「ALLU AUCTION」第8回大会を2026年7月26日に開催決定！", company: "ALLU AUCTIONバリュエンスジャパン", image: "/assets/v/news_3.jpeg" },
+  { categoryLabel: "お知らせ", date: "2026.03.18", title: "なんぼや 東急プラザ戸塚店が3月25日（水）にオープン！", company: "なんぼやバリュエンスジャパン", image: "/assets/v/news_5.png" },
+  { categoryLabel: "お知らせ", date: "2026.02.27", title: "トルコにブランド買取「ALLU Ankara Store」をオープン！", company: "ALLU Hong Kong Limitedブランド買取「ALLU」", image: "/assets/v/news_1.jpg" },
+  { categoryLabel: "お知らせ", date: "2026.02.20", title: "フィリピンにてブランド買取「ALLU（アリュー）」の買取ポップアップイベントを開催！", company: "ALLU Hong Kong Limitedブランド買取「ALLU」", image: "/assets/v/news_2.jpg" },
+  { categoryLabel: "メディア掲載", date: "2025.08.01", title: "代表・嵜本晋輔がフジテレビ「明石家さんまと日本の社長」に出演します", company: "バリュエンスホールディングス", image: "/assets/v/news_3.jpeg" },
+  { categoryLabel: "メディア掲載", date: "2025.06.26", title: "NEXT STORIESにデュアルキャリア社員 川瀬のインタビューが掲載されました", company: "バリュエンスジャパン", image: "/assets/v/news_5.png" },
+  { categoryLabel: "メディア掲載", date: "2025.02.04", title: "KOSÉ SPORTS BEAUTYにValuence INFINITIESのメンバー・HIRO10の対談インタビューが掲載されました", company: "Valuence INFINITIESバリュエンスジャパン", image: "/assets/v/news_1.jpg" },
+  { categoryLabel: "メディア掲載", date: "2024.12.24", title: "「NHK NEWS おはよう日本」にValuence INFINITIESのHIRO10が出演！", company: "Valuence INFINITIESバリュエンスジャパン", image: "/assets/v/news_2.jpg" },
+  { categoryLabel: "メディア掲載", date: "2024.11.19", title: "フジテレビ「R4 STREET DANCE」のシーズン2にValuence INFINITIESのMAKOがレギュラー出演！", company: "Valuence INFINITIESバリュエンスジャパン", image: "/assets/v/news_3.jpeg" },
+  { categoryLabel: "メディア掲載", date: "2024.11.08", title: "メディア掲載｜TBSテレビ「櫻井・有吉THE夜会」に、なんぼやが査定で協力しました", company: "なんぼやバリュエンスジャパン", image: "/assets/v/news_5.png" },
+  { categoryLabel: "メディア掲載", date: "2024.10.07", title: "TBS「その道のプロが選ぶ本当のNo.1プロフェッショナルランキング」にValuence INFINITIESの HIRO10が生出演！", company: "Valuence INFINITIESバリュエンスジャパン", image: "/assets/v/news_1.jpg" },
+  { categoryLabel: "メディア掲載", date: "2024.09.17", title: "メディア掲載｜テレビ東京「所さんの学校では教えてくれないそこんトコロ！」に、なんぼやが査定で協力しました", company: "バリュエンス", image: "/assets/v/news_2.jpg" },
+]
