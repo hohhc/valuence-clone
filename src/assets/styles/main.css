@@ -48,6 +48,20 @@
   }
 }
 
+/* 本家 articleStyle_01 の画像リユース演出: before opacity0/scale1.07 → after opacity1/scale1 (0.8s) */
+.reveal-img {
+  opacity: 0;
+  transform: scale(1.07);
+  transform-origin: 50% 50%;
+  transition:
+    opacity 0.8s cubic-bezier(0.645, 0.045, 0.355, 1),
+    transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+.reveal-img.in {
+  opacity: 1;
+  transform: scale(1);
+}
+
 /* 本家 pinZoom: 拠点ドットのパルス（scale1→3, opacity→0, 2s） */
 @keyframes pinZoom {
   0% {
@@ -64,6 +78,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .reveal-img {
+    opacity: 1;
+    transform: none;
+  }
   *,
   *::before,
   *::after {
