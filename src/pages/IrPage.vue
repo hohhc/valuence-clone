@@ -57,7 +57,7 @@ const topics = [
       <div class="container-val">
         <div class="grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">
           <a v-for="q in quick" :key="q" href="#" class="group flex items-center justify-between border border-black/10 px-6 py-7 transition-colors hover:border-val-green">
-            <span class="text-[15px] font-medium text-val-black transition-colors group-hover:text-val-green">{{ q }}</span>
+            <h2 class="text-[14px] font-medium text-val-black transition-colors group-hover:text-val-green">{{ q }}</h2>
             <span class="text-val-green">→</span>
           </a>
         </div>
