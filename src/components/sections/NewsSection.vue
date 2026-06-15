@@ -1,11 +1,12 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 import { useContainer } from '../../composables/useContainer'
-import { useHorizontalProgress } from '../../composables/useHorizontalProgress'
 import SplitReveal from '../ui/SplitReveal.vue'
+import DragScrollbar from '../ui/DragScrollbar.vue'
 
 const { getRecentNews } = useContainer()
 const news = getRecentNews.execute(new Date())
-const { scroller, progress, onScroll } = useHorizontalProgress()
+const scroller = ref<HTMLElement | null>(null)
 </script>
 
 <template>
@@ -18,7 +19,7 @@ const { scroller, progress, onScroll } = useHorizontalProgress()
         </a>
       </div>
 
-      <div ref="scroller" class="no-scrollbar mt-10 flex gap-6 overflow-x-auto pb-4" @scroll="onScroll">
+      <div ref="scroller" class="no-scrollbar mt-10 flex gap-6 overflow-x-auto pb-4">
         <article v-for="(article, i) in news" :key="i" class="group w-[300px] shrink-0 md:w-[340px]">
           <div class="aspect-[3/2] overflow-hidden rounded-sm" style="background-color: #e7e7e2">
             <img
@@ -39,9 +40,7 @@ const { scroller, progress, onScroll } = useHorizontalProgress()
         </article>
       </div>
 
-      <div class="mt-8 h-[2px] w-full bg-black/10">
-        <div class="h-full bg-val-green transition-[width] duration-150" :style="{ width: `${progress}%` }" />
-      </div>
+      <DragScrollbar :target="scroller" />
     </div>
   </section>
 </template>

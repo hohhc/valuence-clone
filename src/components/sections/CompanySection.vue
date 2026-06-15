@@ -21,8 +21,8 @@ onMounted(() => parallax(bgEl.value, 100))
         style="background-color: #2b2b2b"
         :style="{ backgroundImage: `url(${COMPANY_KV})` }"
       />
-      <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.15) 50%, rgba(0,0,0,0.05) 100%)" />
-      <div class="container-bleed relative z-10">
+      <div class="absolute inset-0" style="background-color: rgba(0, 0, 0, 0.4)" />
+      <div class="container-val relative z-10 flex flex-col items-center text-center">
         <h2 class="font-bold leading-[0.92] tracking-tight text-white text-[56px] md:text-[88px] lg:text-[116px] lg:leading-[92.8px]">
           <SplitReveal text="Circular Design&#10;Company" start="top 80%" />
         </h2>
