@@ -17,7 +17,7 @@ export const NAV_ITEMS: NavItem[] = [
   {
     label: 'Company',
     ja: '企業情報',
-    href: '#company',
+    href: '/company',
     children: [
       c('会社概要'),
       c('CEO'),
@@ -31,13 +31,13 @@ export const NAV_ITEMS: NavItem[] = [
   {
     label: 'Philosophy',
     ja: '企業理念',
-    href: '#philosophy',
+    href: '/philosophy',
     children: [c('Our Philosophy', '#philosophy'), c('Purpose'), c('Mission'), c('Core Value'), c('Value Design Map'), c('Value Mind')],
   },
   {
     label: 'Business',
     ja: '事業紹介',
-    href: '#business',
+    href: '/business',
     children: [
       c('買取事業', '#business-purchasing'),
       c('小売事業', '#business-retail'),
@@ -51,13 +51,13 @@ export const NAV_ITEMS: NavItem[] = [
   {
     label: 'News',
     ja: 'ニュース',
-    href: '#news',
+    href: '/news',
     children: [c('All', '#news'), c('プレスリリース'), c('お知らせ'), c('メディア掲載')],
   },
   {
     label: 'IR',
     ja: 'IR・投資家情報',
-    href: '#numbers',
+    href: '/ir',
     children: [
       c('経営方針', '#', ['トップメッセージ', 'コーポレート・ガバナンス', 'ディスクロージャー・ポリシー', 'リスク情報']),
       c('財務・業績情報', '#', ['財務サマリ', '経営成績', '財務状況', 'キャッシュ・フローの状況']),
@@ -74,7 +74,7 @@ export const NAV_ITEMS: NavItem[] = [
   {
     label: 'Sustainability',
     ja: 'サステナビリティ',
-    href: '#philosophy',
+    href: '/sustainability',
     children: [
       c('サステナビリティ', '#', ['Sustainability News', 'Message', '重点テーマとめざす姿', 'マテリアリティ特定のプロセス', '指標と目標と進捗状況', 'FY25 進捗状況と取り組み', '価値創造ストーリー', 'ステークホルダーエンゲージメント', 'コラボレーションネットワークと外部評価', '基本方針']),
       c('Environment', '#', ['Resale Impact', '気候変動対策', 'TCFD提言に沿った情報開示', 'アップサイクル', '環境に配慮した店舗デザイン']),
@@ -88,7 +88,7 @@ export const NAV_ITEMS: NavItem[] = [
   {
     label: 'Recruit',
     ja: '採用情報',
-    href: '#recruit',
+    href: '/recruit',
     children: [c('新卒採用'), c('中途採用'), c('アスリート採用'), c('バリューデザイナー採用'), c('Valuence Records')],
   },
 ]

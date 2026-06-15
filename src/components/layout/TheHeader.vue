@@ -1,27 +1,31 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
+import { useRoute } from 'vue-router'
 import { useHeaderScroll } from '../../composables/useHeaderScroll'
 import BaseLogo from '../ui/BaseLogo.vue'
 import { NAV_ITEMS } from './navItems'
 
 const { scrolled, hidden } = useHeaderScroll()
+const route = useRoute()
 const lang = ref<'JP' | 'EN'>('JP')
 const mobileOpen = ref(false)
 const openMenu = ref<string | null>(null)
 
 const toggleLang = () => (lang.value = lang.value === 'JP' ? 'EN' : 'JP')
 
+// トップページのみヒーロー上で透過。下層ページは常にソリッド(可読性のため)。
+const isHome = computed(() => route.path === '/')
 const activeItem = computed(() => NAV_ITEMS.find((i) => i.label === openMenu.value) ?? null)
 const menuOpen = computed(() => activeItem.value !== null && !!activeItem.value.children)
-// メガメニュー展開中は背景パネルがあるためヘッダーは濃色テキスト
-const darkText = computed(() => scrolled.value || menuOpen.value)
+const solid = computed(() => scrolled.value || menuOpen.value || !isHome.value)
+const darkText = computed(() => solid.value)
 </script>
 
 <template>
   <header
     class="fixed inset-x-0 top-0 z-50 border-b transition-all duration-500 ease-out"
     :class="[
-      scrolled || menuOpen ? 'bg-white' : 'bg-transparent',
+      solid ? 'bg-white' : 'bg-transparent',
       darkText ? 'border-black/10' : 'border-white/50',
       hidden && !mobileOpen && !menuOpen ? '-translate-y-full' : 'translate-y-0',
     ]"
@@ -39,13 +43,14 @@ const darkText = computed(() => scrolled.value || menuOpen.value)
           :key="item.label"
           @mouseenter="openMenu = item.label"
         >
-          <a
-            :href="item.href"
+          <router-link
+            :to="item.href"
             class="px-3 text-[12px] font-medium tracking-wide transition-colors duration-300"
             :class="darkText ? 'text-val-black hover:text-val-green' : 'text-white/90 hover:text-white'"
+            @click="openMenu = null"
           >
             {{ item.label }}
-          </a>
+          </router-link>
         </div>
       </nav>
 
@@ -89,7 +94,7 @@ const darkText = computed(() => scrolled.value || menuOpen.value)
       >
         <div class="container-bleed flex gap-10 pb-[60px] pt-[60px]">
           <!-- title (本家実測: en 18px/600, ja 10px/500 + 矢印アイコン) -->
-          <a :href="activeItem!.href" class="group/t w-[180px] shrink-0" @click="openMenu = null">
+          <router-link :to="activeItem!.href" class="group/t w-[180px] shrink-0" @click="openMenu = null">
             <p class="text-[18px] font-semibold tracking-tight text-val-black">{{ activeItem!.label }}</p>
             <p class="mt-1 flex items-center gap-1.5 text-[10px] font-medium tracking-wide text-val-gray">
               {{ activeItem!.ja }}
@@ -97,7 +102,7 @@ const darkText = computed(() => scrolled.value || menuOpen.value)
                 <path d="M0 4h13M10 1l3 3-3 3" />
               </svg>
             </p>
-          </a>
+          </router-link>
           <!-- item grid: main link(罫線付) + 入れ子サブリンク -->
           <div class="grid flex-1 grid-cols-2 gap-x-10 gap-y-0 sm:grid-cols-3 lg:grid-cols-5">
             <div v-for="child in activeItem!.children" :key="child.label" class="border-t border-black/10 pt-3.5">
@@ -119,9 +124,9 @@ const darkText = computed(() => scrolled.value || menuOpen.value)
     <transition enter-active-class="transition duration-300 ease-out" enter-from-class="opacity-0" leave-active-class="transition duration-200 ease-in" leave-to-class="opacity-0">
       <div v-if="mobileOpen" class="fixed inset-0 top-[72px] z-40 overflow-y-auto bg-white lg:hidden">
         <nav class="container-val flex flex-col py-6">
-          <a v-for="item in NAV_ITEMS" :key="item.label" :href="item.href" class="border-b border-black/5 py-4 text-lg font-medium text-val-black" @click="mobileOpen = false">
+          <router-link v-for="item in NAV_ITEMS" :key="item.label" :to="item.href" class="border-b border-black/5 py-4 text-lg font-medium text-val-black" @click="mobileOpen = false">
             {{ item.label }}
-          </a>
+          </router-link>
           <a href="#contact" class="btn-pill mt-8 h-[50px] w-full bg-val-black text-white" @click="mobileOpen = false">Contact</a>
         </nav>
       </div>
