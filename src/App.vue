@@ -2,6 +2,7 @@
 import TheHeader from './components/layout/TheHeader.vue'
 import TheFooter from './components/layout/TheFooter.vue'
 import PageLoader from './components/ui/PageLoader.vue'
+import RecruitCTASection from './components/sections/RecruitCTASection.vue'
 </script>
 
 <template>
@@ -11,6 +12,8 @@ import PageLoader from './components/ui/PageLoader.vue'
     <main>
       <router-view />
     </main>
+    <!-- 本家どおり、全ページ共通でフッター直前に Recruit CTA -->
+    <RecruitCTASection />
     <TheFooter />
   </div>
 </template>

@@ -26,7 +26,6 @@ describe('HomePage — 全セクション描画', () => {
     expect(text).toContain('News')
     expect(text).toContain('Group')
     expect(text).toContain('Valuence Japan Inc.')
-    expect(text).toContain('これからの時代に必要な')
   })
 
   it('GlobalAction以降の各セクションがDOMに存在し可視スタイルを持つ', () => {
@@ -48,10 +47,6 @@ describe('HomePage — 全セクション描画', () => {
     const group = w.find('#group')
     expect(group.exists()).toBe(true)
     expect(group.findAll('article')).toHaveLength(4)
-
-    const recruit = w.find('#recruit')
-    expect(recruit.exists()).toBe(true)
-    expect(recruit.text()).toContain('Recruit')
   })
 
   it('世界地図に16ヶ国すべてのドットが描画される', () => {

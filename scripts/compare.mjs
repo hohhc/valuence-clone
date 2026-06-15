@@ -40,8 +40,14 @@ for (const o of orig.headings) {
   if (o.color !== c.color) probs.push(`color ${o.color}→${c.color}`)
   if (probs.length) diffs.push(`"${o.text.slice(0, 24)}": ${probs.join(', ')}`)
 }
-const report = { name, heightOrig: orig.pageHeight, heightClone: clone.pageHeight, matchedHeadings: matched, missingHeadings: missing, diffCount: diffs.length, diffs: diffs.slice(0, 50) }
+// EXTRA: クローンにあるが原本に無い見出し(＝勝手な追加の検知)
+const origKeys = new Set(orig.headings.map((h) => norm(h.text)).filter(Boolean))
+const extras = []
+for (const c of clone.headings) { const k = norm(c.text); if (k && !origKeys.has(k)) extras.push(`EXTRA heading: "${c.text}"`) }
+
+const report = { name, heightOrig: orig.pageHeight, heightClone: clone.pageHeight, matchedHeadings: matched, missingHeadings: missing, extraHeadings: extras.length, diffCount: diffs.length, diffs: diffs.slice(0, 50), extras: extras.slice(0, 30) }
 mkdirSync(OUT, { recursive: true })
 writeFileSync(`${OUT}/diff.json`, JSON.stringify(report, null, 2))
-console.log(`[${name}] matched=${matched} missing=${missing} diffs=${diffs.length} | height orig=${orig.pageHeight} clone=${clone.pageHeight}`)
-diffs.slice(0, 25).forEach((d) => console.log('  - ' + d))
+console.log(`[${name}] matched=${matched} missing=${missing} extra=${extras.length} diffs=${diffs.length} | height orig=${orig.pageHeight} clone=${clone.pageHeight}`)
+diffs.slice(0, 30).forEach((d) => console.log('  - ' + d))
+extras.slice(0, 15).forEach((d) => console.log('  + ' + d))
