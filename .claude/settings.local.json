@@ -76,7 +76,16 @@
       "Bash(perl -0pi -e \"s/\\(label: 'Philosophy',\\\\n    ja: '企業理念',\\\\n    href: \\)'#philosophy'/\\\\$1'\\\\/philosophy'/\" src/components/layout/navItems.ts)",
       "Bash(perl -0pi -e \"s/\\(label: 'Business',\\\\n    ja: '事業紹介',\\\\n    href: \\)'#business'/\\\\$1'\\\\/business'/\" src/components/layout/navItems.ts)",
       "Bash(perl -0pi -e \"s/\\(label: 'News',\\\\n    ja: 'ニュース',\\\\n    href: \\)'#news'/\\\\$1'\\\\/news'/\" src/components/layout/navItems.ts)",
-      "Bash(perl -0pi -e \"s/\\(label: 'IR',\\\\n    ja: 'IR・投資家情報',\\\\n    href: \\)'#numbers'/\\\\$1'\\\\/ir'/\" src/components/layout/navItems.ts)"
+      "Bash(perl -0pi -e \"s/\\(label: 'IR',\\\\n    ja: 'IR・投資家情報',\\\\n    href: \\)'#numbers'/\\\\$1'\\\\/ir'/\" src/components/layout/navItems.ts)",
+      "Bash(node scripts/record.mjs company https://www.valuence.inc/company/)",
+      "Bash(node scripts/record.mjs philosophy https://www.valuence.inc/philosophy/)",
+      "Bash(node scripts/record.mjs business https://www.valuence.inc/business/)",
+      "Bash(node scripts/record.mjs news https://www.valuence.inc/news/news-pickup/)",
+      "Bash(node scripts/record.mjs ir https://www.valuence.inc/ir/)",
+      "Bash(node scripts/record.mjs recruit https://www.valuence.inc/recruit/)",
+      "Bash(node scripts/record.mjs sustainability https://www.valuence.inc/sustainability/)",
+      "Bash(node -e \"fetch\\('https://stooq.com/q/l/?s=9270.jp&f=sd2t2ohlcv&h&e=csv'\\).then\\(r=>r.text\\(\\)\\).then\\(t=>console.log\\('STOOQ:',t.trim\\(\\)\\)\\).catch\\(e=>console.log\\('ERR',e.message\\)\\)\")",
+      "Bash(perl -0pi -e 's{<a\\\\s+href=\"#contact\"\\\\s+class=\"btn-pill ml-3 hidden h-\\\\[34px\\\\] w-\\\\[150px\\\\] border text-\\\\[12px\\\\] md:inline-flex\"}{<router-link to=\"/contact\" class=\"btn-pill ml-3 hidden h-[34px] w-[150px] border text-[12px] md:inline-flex\"}' src/components/layout/TheHeader.vue)"
     ]
   }
 }
