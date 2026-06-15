@@ -56,15 +56,16 @@ onMounted(() => {
           v-for="(country, i) in presence.countries"
           :key="country.nameEn"
           ref="dotRefs"
-          class="absolute -translate-x-1/2 -translate-y-1/2"
+          class="absolute -translate-x-1/2 -translate-y-1/2 transition-transform duration-200 hover:scale-125"
           :style="{ left: `${projX(country.lng)}%`, top: `${projY(country.lat)}%` }"
           @mouseenter="hovered = i"
           @mouseleave="hovered = null"
           :aria-label="`${country.nameJa}: ${country.total}店舗`"
         >
-          <span class="relative flex h-2.5 w-2.5">
-            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-val-green-num opacity-50" />
-            <span class="relative inline-flex h-2.5 w-2.5 rounded-full" style="background-color: rgba(60,169,108,0.85)" />
+          <!-- 本家実測: 14px ドット + pinZoom(scale1→3, opacity→0, 2s)パルス -->
+          <span class="relative flex h-3.5 w-3.5">
+            <span class="pin-zoom absolute inline-flex h-full w-full rounded-full" style="background-color: rgba(60,169,108,0.8)" />
+            <span class="relative inline-flex h-3.5 w-3.5 rounded-full" style="background-color: rgba(60,169,108,0.85)" />
           </span>
           <span
             v-if="hovered === i"
