@@ -7,7 +7,7 @@ defineProps<{ label: string; href?: string; light?: boolean }>()
 </script>
 
 <template>
-  <a :href="href ?? '#'" class="arrow-link group inline-flex flex-col gap-2">
+  <a :href="href ?? '#'" class="arrow-link group inline-flex flex-row items-center gap-2">
     <span class="text-sm font-medium" :class="light ? 'text-white' : 'text-val-black'">{{ label }}</span>
     <span class="arrow relative block h-1 w-[60px]">
       <span class="arrow-line absolute left-0 top-[3px] block h-px w-full origin-left transition-transform duration-[600ms]" :class="light ? 'bg-white' : 'bg-val-black'" />

@@ -30,8 +30,10 @@ const darkText = computed(() => scrolled.value || menuOpen.value)
     <div class="container-bleed flex h-[72px] items-center justify-between">
       <BaseLogo :dark="darkText" />
 
-      <!-- PC nav -->
-      <nav class="hidden items-center lg:flex">
+      <!-- 右寄せグループ: ナビ + Contact/言語/検索（本家どおり右に寄せる） -->
+      <div class="flex items-center gap-5 lg:gap-7">
+        <!-- PC nav -->
+        <nav class="hidden items-center lg:flex">
         <div
           v-for="item in NAV_ITEMS"
           :key="item.label"
@@ -69,6 +71,7 @@ const darkText = computed(() => scrolled.value || menuOpen.value)
           <span class="block h-[2px] w-6 transition-all duration-300" :class="[darkText || mobileOpen ? 'bg-val-black' : 'bg-white', mobileOpen ? 'opacity-0' : '']" />
           <span class="block h-[2px] w-6 transition-all duration-300" :class="[darkText || mobileOpen ? 'bg-val-black' : 'bg-white', mobileOpen ? '-translate-y-[7px] -rotate-45' : '']" />
         </button>
+        </div>
       </div>
     </div>
 
