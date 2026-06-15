@@ -148,7 +148,10 @@ const onHeroScroll = () => {
           <p class="mt-8 text-[22px] font-medium leading-[1.286] text-white md:text-[28px]">
             地球、そして私たちのために<br class="md:hidden" />循環をデザインする
           </p>
-          <ArrowLink label="Our Philosophy" href="#philosophy" light class="mt-10" />
+          <p class="mt-6 max-w-xl text-[14px] leading-[1.6] text-white/90">
+            私たちは、循環型社会における重要な取組みの一つであるリユースを事業の中核に据え、持続可能な世界の実現を目指しております。
+          </p>
+          <ArrowLink label="Our Philosophy" href="#philosophy" light class="mt-8" />
         </div>
       </div>
     </div>
