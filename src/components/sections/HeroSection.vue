@@ -1,14 +1,11 @@
 <script setup lang="ts">
 import { onMounted, onBeforeUnmount, ref } from 'vue'
 import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useContainer } from '../../composables/useContainer'
 import { useDateTime } from '../../composables/useDateTime'
 import { COVER } from '../../data/assets'
 import SplitReveal from '../ui/SplitReveal.vue'
 import ArrowLink from '../ui/ArrowLink.vue'
-
-gsap.registerPlugin(ScrollTrigger)
 
 const { getHeroSlides } = useContainer()
 const slides = getHeroSlides.execute()
@@ -25,7 +22,6 @@ let philoPlayed = false
 const active = ref(0)
 const imgRefs = ref<HTMLElement[]>([])
 let timer: ReturnType<typeof setInterval> | undefined
-let st: ScrollTrigger | undefined
 
 // 背景スライダー: クロスフェード + ゆるやか Ken Burns
 const SLIDE_INTERVAL = 5000
@@ -59,27 +55,29 @@ onMounted(() => {
 
   if (!pinned || !wrap.value || !panel2.value) return
   gsap.set(panel2.value, { opacity: 0 })
-  // ピン留め区間でのスクロール連動クロスフェード（panel1 → philosophy）
-  st = ScrollTrigger.create({
-    trigger: wrap.value,
-    start: 'top top',
-    end: 'bottom bottom',
-    scrub: true,
-    onUpdate: (self) => {
-      const a = gsap.utils.clamp(0, 1, (self.progress - 0.35) / 0.2)
-      gsap.set(panel2.value, { opacity: a })
-      // クロスフェードがほぼ進んだら philosophy 見出しを1文字ずつ発火（1回）
-      if (!philoPlayed && self.progress >= 0.45) {
-        philoPlayed = true
-        philoReveal.value?.play()
-      }
-    },
-  })
+  // ピン(=CSS sticky)区間のスクロール連動クロスフェード。
+  // ScrollTriggerに依存せず素のscrollで算出（未発火でPhilosophyが消える不具合を回避）。
+  window.addEventListener('scroll', onHeroScroll, { passive: true })
+  window.addEventListener('resize', onHeroScroll)
+  onHeroScroll()
 })
 onBeforeUnmount(() => {
   if (timer) clearInterval(timer)
-  st?.kill()
+  window.removeEventListener('scroll', onHeroScroll)
+  window.removeEventListener('resize', onHeroScroll)
 })
+
+const onHeroScroll = () => {
+  const el = wrap.value
+  if (!el || !panel2.value) return
+  const total = el.offsetHeight - window.innerHeight
+  const progress = total <= 0 ? 0 : gsap.utils.clamp(0, 1, -el.getBoundingClientRect().top / total)
+  gsap.set(panel2.value, { opacity: gsap.utils.clamp(0, 1, (progress - 0.35) / 0.2) })
+  if (!philoPlayed && progress >= 0.45) {
+    philoPlayed = true
+    philoReveal.value?.play()
+  }
+}
 </script>
 
 <template>
