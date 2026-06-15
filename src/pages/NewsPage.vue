@@ -1,13 +1,12 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import PageHero from '../components/ui/PageHero.vue'
-import { useContainer } from '../composables/useContainer'
 import { fetchJson } from '../composables/useLive'
 import { asset } from '../data/assets'
+import { NEWS_ARCHIVE, type NewsItem as NewsView } from '../data/newsArchive'
 
-interface NewsView { categoryLabel: string; date: string; title: string; company: string; image: string; link?: string }
-const { getRecentNews } = useContainer()
-const staticNews: NewsView[] = getRecentNews.execute(new Date())
+// フォールバック=本家から実抽出した記事一覧26件（デプロイ時は /api/news のライブRSS優先）
+const staticNews: NewsView[] = NEWS_ARCHIVE
 const categories = ['All', 'プレスリリース', 'お知らせ', 'メディア掲載']
 const activeCat = ref('All')
 
