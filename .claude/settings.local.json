@@ -70,7 +70,8 @@
       "Bash(perl -0pi -e \"s{    label: 'Business',\\\\n    href:}{    label: 'Business',\\\\n    ja: '事業紹介',\\\\n    href:}\" src/components/layout/navItems.ts)",
       "Bash(perl -0pi -e \"s{\\\\{ label: 'News', href: '#news',}{{ label: 'News', ja: 'ニュース', href: '#news',}\" src/components/layout/navItems.ts)",
       "Bash(perl -0pi -e \"s{    label: 'IR',\\\\n    href:}{    label: 'IR',\\\\n    ja: 'IR・投資家情報',\\\\n    href:}\" src/components/layout/navItems.ts)",
-      "Bash(perl -0pi -e \"s{    label: 'Sustainability',\\\\n    href:}{    label: 'Sustainability',\\\\n    ja: 'サステナビリティ',\\\\n    href:}\" src/components/layout/navItems.ts)"
+      "Bash(perl -0pi -e \"s{    label: 'Sustainability',\\\\n    href:}{    label: 'Sustainability',\\\\n    ja: 'サステナビリティ',\\\\n    href:}\" src/components/layout/navItems.ts)",
+      "Bash(perl -0pi -e 's/text-\\\\[13px\\\\] leading-\\\\[1\\\\.9\\\\]/text-[14px] leading-[1.8]/g' src/components/sections/BusinessSection.vue)"
     ]
   }
 }

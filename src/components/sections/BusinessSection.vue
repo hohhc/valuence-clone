@@ -61,7 +61,7 @@ const LAYOUTS: Record<BusinessCategoryKey, CatLayout> = {
               <h3 v-else class="absolute bottom-5 left-5 text-xl font-bold text-white drop-shadow">{{ item.nameEn }}</h3>
             </div>
             <h4 class="mt-4 text-[18px] font-bold leading-[1.8] text-val-black transition-colors group-hover:text-val-green">{{ item.nameEn }}</h4>
-            <p class="mt-2 text-[13px] leading-[1.9] text-val-muted">{{ item.description }}</p>
+            <p class="mt-2 text-[14px] leading-[1.8] text-val-muted">{{ item.description }}</p>
           </article>
         </div>
 
@@ -75,7 +75,7 @@ const LAYOUTS: Record<BusinessCategoryKey, CatLayout> = {
           <div class="mt-6 max-w-2xl">
             <h3 class="text-[18px] font-bold text-val-black transition-colors group-hover:text-val-green">{{ cat.items[0].nameEn }}</h3>
             <p class="mt-1 text-xs text-val-gray">{{ cat.items[0].nameJa }}</p>
-            <p class="mt-3 text-[13px] leading-[1.9] text-val-muted">{{ cat.items[0].description }}</p>
+            <p class="mt-3 text-[14px] leading-[1.8] text-val-muted">{{ cat.items[0].description }}</p>
           </div>
         </div>
 
@@ -84,7 +84,7 @@ const LAYOUTS: Record<BusinessCategoryKey, CatLayout> = {
           <div class="md:flex-1">
             <h3 class="text-2xl font-bold text-val-black transition-colors group-hover:text-val-green">{{ cat.items[0].nameEn }}</h3>
             <p class="mt-1 text-xs text-val-gray">{{ cat.items[0].nameJa }}</p>
-            <p class="mt-5 text-[13px] leading-[1.9] text-val-muted">{{ cat.items[0].description }}</p>
+            <p class="mt-5 text-[14px] leading-[1.8] text-val-muted">{{ cat.items[0].description }}</p>
           </div>
           <article class="w-full" :class="LAYOUTS[cat.key].imgClass">
             <div class="relative overflow-hidden rounded-sm bg-[#231815]" :style="{ aspectRatio: String(LAYOUTS[cat.key].a) }">
