@@ -1,20 +1,22 @@
 <script setup lang="ts">
 import SplitReveal from './SplitReveal.vue'
-defineProps<{ titleEn: string; subtitle?: string; kv: string; compact?: boolean }>()
+// 本家の下層ページ共通ヒーロー: 白地・黒見出し(56.25px) → 直下にフル幅バナー画像。
+// （旧実装の「黒KV全面＋白文字72px」は本家と不一致だったため是正。例: IR は実測 56.25px・暗色）
+defineProps<{ titleEn: string; subtitle?: string; kv?: string }>()
 </script>
 
 <template>
-  <section
-    class="relative flex items-center overflow-hidden bg-val-black pt-[72px]"
-    :class="compact ? 'h-[34vh] min-h-[260px]' : 'h-[56vh] min-h-[380px]'"
-  >
-    <div class="absolute inset-0 scale-105 bg-cover bg-center" :style="{ backgroundImage: `url(${kv})` }" />
-    <div class="absolute inset-0" style="background-color: rgba(0, 0, 0, 0.4)" />
-    <div class="container-bleed relative z-10">
-      <h1 class="font-bold leading-[1.05] tracking-tight text-white text-[44px] md:text-[56px] lg:text-[72px]">
+  <section class="bg-white pt-[140px]">
+    <div class="container-val">
+      <h1 class="font-bold leading-none tracking-tight text-val-black text-[44px] md:text-[56.25px]">
         <SplitReveal :text="titleEn" />
       </h1>
-      <p v-if="subtitle" class="mt-5 max-w-2xl text-[15px] leading-relaxed text-white/90 md:text-lg">{{ subtitle }}</p>
+      <p v-if="subtitle" class="mt-4 text-[13px] font-medium tracking-[0.15em] text-val-gray">{{ subtitle }}</p>
+      <div
+        v-if="kv"
+        class="mt-10 aspect-[1290/509] w-full overflow-hidden rounded-sm bg-cover bg-center"
+        :style="{ backgroundImage: `url(${kv})` }"
+      />
     </div>
   </section>
 </template>
