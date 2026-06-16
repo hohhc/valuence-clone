@@ -72,7 +72,7 @@ const groups = [
     </section>
 
     <!-- Corporate Information -->
-    <section id="corporate" class="bg-white py-[60px] md:py-[100px]">
+    <section id="corporate" class="bg-white py-[88px] md:py-[140px]">
       <div class="container-val">
         <h3 class="text-[32px] font-bold leading-none tracking-tight text-val-black"><SplitReveal text="Corporate Information" /></h3>
         <h2 class="mt-3 text-[14px] font-medium text-val-black">会社情報</h2>
@@ -86,7 +86,7 @@ const groups = [
     </section>
 
     <!-- CEO -->
-    <section id="ceo" class="bg-[#f7f7f5] py-[60px] md:py-[100px]">
+    <section id="ceo" class="bg-[#f7f7f5] py-[88px] md:py-[140px]">
       <div class="container-val grid items-center gap-12 lg:grid-cols-[440px_1fr]">
         <div class="aspect-[725/826] overflow-hidden rounded-sm bg-cover bg-center" :style="{ backgroundImage: `url(${asset('kv_19.webp')})` }" />
         <div>
@@ -103,7 +103,7 @@ const groups = [
     </section>
 
     <!-- Directors -->
-    <section id="directors" class="bg-white py-[60px] md:py-[100px]">
+    <section id="directors" class="bg-white py-[88px] md:py-[140px]">
       <div class="container-val">
         <h3 class="text-[32px] font-bold leading-none tracking-tight text-val-black"><SplitReveal text="Directors" /></h3>
         <h2 class="mt-3 text-[14px] font-medium text-val-black">役員紹介</h2>
@@ -118,7 +118,7 @@ const groups = [
     </section>
 
     <!-- History -->
-    <section id="history" class="bg-[#f7f7f5] py-[60px] md:py-[100px]">
+    <section id="history" class="bg-[#f7f7f5] py-[88px] md:py-[140px]">
       <div class="container-val">
         <h3 class="text-[32px] font-bold leading-none tracking-tight text-val-black"><SplitReveal text="History" /></h3>
         <h2 class="mt-3 text-[14px] font-medium text-val-black">沿革</h2>
@@ -135,7 +135,7 @@ const groups = [
     <NumbersSection />
 
     <!-- Group (with offices) -->
-    <section id="group" class="bg-white py-[60px] md:py-[100px]">
+    <section id="group" class="bg-white py-[88px] md:py-[140px]">
       <div class="container-val">
         <h2 class="text-[32px] font-bold leading-none tracking-tight text-val-black"><SplitReveal text="Group" /></h2>
         <p class="mt-3 text-sm font-medium text-val-gray">グループ会社</p>

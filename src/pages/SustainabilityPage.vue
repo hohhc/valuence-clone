@@ -420,7 +420,7 @@ const community = [
     </section>
 
     <!-- ESG DATA -->
-    <section class="esgDataSec bg-white py-[100px]">
+    <section class="esgDataSec bg-white py-[150px]">
       <div class="container-val">
         <h2 class="text-[32px] font-bold leading-none text-val-black"><SplitReveal text="ESG Data" /></h2>
         <p class="mt-6 leading-[2] text-val-muted">

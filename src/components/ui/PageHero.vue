@@ -1,10 +1,13 @@
 <script setup lang="ts">
 import SplitReveal from './SplitReveal.vue'
-defineProps<{ titleEn: string; subtitle?: string; kv: string }>()
+defineProps<{ titleEn: string; subtitle?: string; kv: string; compact?: boolean }>()
 </script>
 
 <template>
-  <section class="relative flex h-[56vh] min-h-[380px] items-center overflow-hidden bg-val-black pt-[72px]">
+  <section
+    class="relative flex items-center overflow-hidden bg-val-black pt-[72px]"
+    :class="compact ? 'h-[34vh] min-h-[260px]' : 'h-[56vh] min-h-[380px]'"
+  >
     <div class="absolute inset-0 scale-105 bg-cover bg-center" :style="{ backgroundImage: `url(${kv})` }" />
     <div class="absolute inset-0" style="background-color: rgba(0, 0, 0, 0.4)" />
     <div class="container-bleed relative z-10">

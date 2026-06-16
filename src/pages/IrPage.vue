@@ -53,7 +53,7 @@ const topics = [
       </div>
     </section>
 
-    <section class="bg-white py-[60px] md:py-[84px]">
+    <section class="bg-white py-[88px] md:py-[130px]">
       <div class="container-val">
         <div class="grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">
           <a v-for="q in quick" :key="q" href="#" class="group flex items-center justify-between border border-black/10 px-6 py-7 transition-colors hover:border-val-green">
@@ -64,7 +64,7 @@ const topics = [
       </div>
     </section>
 
-    <section class="bg-[#f7f7f5] py-[60px] md:py-[84px]">
+    <section class="bg-[#f7f7f5] py-[88px] md:py-[130px]">
       <div class="container-val">
         <SectionHeading title-en="IR Topics" />
         <div class="divide-y divide-black/10 border-t border-black/10">
