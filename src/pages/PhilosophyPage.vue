@@ -103,7 +103,7 @@ const valueMind = [
     </section>
 
     <!-- Circular Design for the Earth and Us -->
-    <section class="relative flex min-h-[80vh] flex-col justify-center overflow-hidden bg-white py-[120px] md:py-[180px]">
+    <section class="relative flex min-h-screen flex-col justify-center overflow-hidden bg-white py-[120px] md:py-[180px]">
       <div class="philo-orb philo-orb--cd" aria-hidden="true" />
       <div class="container-val relative z-10">
         <h2 class="font-bold leading-[0.91] tracking-tight text-val-black text-[44px] md:text-[64px] lg:text-[90px]">
@@ -150,12 +150,12 @@ const valueMind = [
         <div
           v-for="p in pillars"
           :key="p.en"
-          class="grid items-center gap-10 md:min-h-[72vh] md:grid-cols-2 md:gap-16"
+          class="grid items-center gap-10 md:min-h-screen md:grid-cols-2 md:gap-16"
         >
           <div :class="p.layout === 'imgRight' ? 'md:order-2' : ''">
             <div
               v-reveal
-              class="w-full overflow-hidden rounded-sm bg-[#e7e7e2] bg-cover bg-center"
+              class="mx-auto w-full max-w-[560px] overflow-hidden rounded-sm bg-[#e7e7e2] bg-cover bg-center"
               :style="{ aspectRatio: p.aspect, backgroundImage: `url(${asset(p.img)})` }"
             />
           </div>
@@ -171,7 +171,7 @@ const valueMind = [
     </section>
 
     <!-- Value Design Map -->
-    <section class="relative flex min-h-[80vh] flex-col justify-center overflow-hidden bg-white py-[120px] md:py-[180px]">
+    <section class="relative flex min-h-screen flex-col justify-center overflow-hidden bg-white py-[120px] md:py-[180px]">
       <div class="container-val relative z-10 grid gap-12 lg:grid-cols-[480px_1fr]">
         <div>
           <h2 class="text-[16px] font-bold text-[#3ca96c]"><SplitReveal text="Value Design Map" /></h2>
@@ -216,7 +216,7 @@ const valueMind = [
     </section>
 
     <!-- 私たちの、行動指針（Value Mind 見出し） -->
-    <section class="relative flex min-h-[80vh] flex-col justify-center overflow-hidden bg-white py-[120px] md:py-[180px]">
+    <section class="relative flex min-h-screen flex-col justify-center overflow-hidden bg-white py-[120px] md:py-[180px]">
       <div class="philo-orb philo-orb--vm" aria-hidden="true" />
       <div class="container-val relative z-10 text-center">
         <h2 class="text-[44px] font-bold leading-none tracking-tight text-val-black md:text-[64px] lg:text-[80px]">
