@@ -60,10 +60,13 @@ describe('サブページ レンダリング(スモーク)', () => {
     expect(t).toContain('Recruit')
     expect(t).toContain('Valuence Records')
   })
-  it('Contact — フォーム', () => {
+  it('Contact — 本格フォーム(種類/企業select + 同意 + 確認ボタン無効)', () => {
     const w = mount(ContactPage, opts)
     expect(w.text()).toContain('Contact')
-    expect(w.findAll('input').length).toBeGreaterThanOrEqual(2)
+    expect(w.findAll('select').length).toBe(2) // お問い合わせの種類 + 企業
     expect(w.find('textarea').exists()).toBe(true)
+    expect(w.find('input[type="checkbox"]').exists()).toBe(true)
+    // 未入力時は確認ボタンが無効
+    expect(w.find('button[type="submit"]').attributes('disabled')).toBeDefined()
   })
 })
