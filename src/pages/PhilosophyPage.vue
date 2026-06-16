@@ -3,28 +3,6 @@ import SplitReveal from '../components/ui/SplitReveal.vue'
 import ArrowLink from '../components/ui/ArrowLink.vue'
 import { asset } from '../data/assets'
 
-// 本家 articleStyle_01 の画像リユース演出をスクロールインで付与（CompanyPage/BusinessSection と同パターン）
-const vReveal = {
-  mounted(el: HTMLElement) {
-    el.classList.add('reveal-img')
-    if (typeof IntersectionObserver === 'undefined') {
-      el.classList.add('in')
-      return
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          el.classList.add('in')
-          io.disconnect()
-        }
-      },
-      { threshold: 0.15 },
-    )
-    io.observe(el)
-    setTimeout(() => el.classList.add('in'), 3000)
-  },
-}
-
 // パーパス / ミッション / コアバリュー（本家実測の見出し・サブ・画像）
 const pillars = [
   {

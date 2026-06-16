@@ -3,28 +3,6 @@ import SplitReveal from '../components/ui/SplitReveal.vue'
 import ArrowLink from '../components/ui/ArrowLink.vue'
 import { asset } from '../data/assets'
 
-// 画像リユース演出: スクロールイン時に reveal-img.in を付与（BusinessPage と同パターン）
-const vReveal = {
-  mounted(el: HTMLElement) {
-    el.classList.add('reveal-img')
-    if (typeof IntersectionObserver === 'undefined') {
-      el.classList.add('in')
-      return
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          el.classList.add('in')
-          io.disconnect()
-        }
-      },
-      { threshold: 0.15 },
-    )
-    io.observe(el)
-    setTimeout(() => el.classList.add('in'), 3000)
-  },
-}
-
 // 本家準拠: ヒーロー直下のサブナビ
 const subNav = [
   ['Sustainability News', '#news'],
