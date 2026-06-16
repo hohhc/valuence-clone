@@ -17,7 +17,7 @@ const scroller = ref<HTMLElement | null>(null)
 
       <div ref="scroller" class="no-scrollbar flex gap-x-16 overflow-x-auto pb-2">
         <div v-for="g in stats" :key="g.groupEn" class="shrink-0">
-          <h3 class="mb-6 text-[18px] font-normal text-val-gray">{{ g.groupEn }}</h3>
+          <h3 class="mb-6 text-[18px] font-normal text-val-black">{{ g.groupEn }}</h3>
           <div class="flex gap-x-10">
             <div v-for="it in g.items" :key="it.labelEn" class="w-[180px] shrink-0 md:w-[220px]">
               <p class="flex items-baseline font-medium leading-none" style="color: #3ca96c">

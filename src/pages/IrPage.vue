@@ -1,10 +1,8 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import PageHero from '../components/ui/PageHero.vue'
-import SectionHeading from '../components/ui/SectionHeading.vue'
-import ArrowLink from '../components/ui/ArrowLink.vue'
 import { fetchJson } from '../composables/useLive'
-import { COMPANY_KV } from '../data/assets'
+import { asset } from '../data/assets'
 
 interface Stock { name: string; price: number; prevClose: number; change: number; changePct: number; currency: string; time?: number }
 // ローカルdev用フォールバック(直近スナップショット)。デプロイ後は /api/stock がライブ値を返す。
@@ -21,7 +19,27 @@ onMounted(async () => {
 
 const fmtTime = (t?: number) => (t ? new Date(t * 1000).toLocaleString('ja-JP', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }) : '')
 
-const quick = ['トップメッセージ', '中期経営企画', 'データ一括ダウンロード', 'IRカレンダー']
+// 左サイドバー（本家IR構成・実測）
+const sidebar: { title: string; links: string[] }[] = [
+  { title: '経営方針', links: ['トップメッセージ', 'コーポレート・ガバナンス', 'ディスクロージャー・ポリシー', 'リスク情報'] },
+  { title: '財務・業績情報', links: ['財務サマリ', '経営成績', '財務状況', 'キャッシュ・フローの状況'] },
+  { title: '投資家の皆さまへ', links: ['バリュエンスのあゆみ', 'バリュエンスの事業', '中期経営計画', '数字で見るバリュエンス'] },
+  { title: 'IR Topics', links: [] },
+  { title: 'IRライブラリ', links: ['決算短信・決算説明資料', '有価証券報告書・四半期報告書', '適時開示情報'] },
+  { title: '株式・株主情報', links: ['銘柄基本情報', '株価情報', '株主総会関連情報', '配当情報', '株式手続き', '定款・株式取扱規則', '電子公告'] },
+  { title: '株価情報', links: [] },
+  { title: '免責事項', links: [] },
+  { title: 'FAQ', links: [] },
+]
+
+// 右カラム 大型画像カード（本家: 大きい英字 + 小さい和文 14px/600 白）
+const cards: { en: string; ja: string; img: string }[] = [
+  { en: 'Top Message', ja: 'トップメッセージ', img: 'ir-img_04.webp' },
+  { en: 'Management Plan', ja: '中期経営企画', img: 'ir-img_05.webp' },
+  { en: 'Data Download', ja: 'データ一括ダウンロード', img: 'ir-img_06.webp' },
+  { en: 'IR Calendar', ja: 'IRカレンダー', img: 'img_58.webp' },
+]
+
 const topics = [
   { date: '2026.05.29', title: '2026年8月期 第2四半期決算短信を公開しました' },
   { date: '2026.04.15', title: '統合報告書2025を公開しました' },
@@ -31,49 +49,80 @@ const topics = [
 
 <template>
   <div>
-    <PageHero title-en="Investor Relations" subtitle="IR・投資家情報" :kv="COMPANY_KV" />
+    <PageHero title-en="Investor Relations" subtitle="IR・投資家情報" :kv="asset('kv_29.webp')" />
 
-    <!-- ライブ株価 (東証プライム 9270) -->
-    <section class="border-b border-black/10 bg-white">
-      <div class="container-val flex flex-wrap items-center justify-between gap-4 py-5">
-        <div class="flex items-baseline gap-3">
-          <span class="text-xs font-medium tracking-wide text-val-gray">株価情報</span>
-          <span class="text-[11px] text-val-gray">東証プライム 9270</span>
-          <span v-if="live" class="flex items-center gap-1 text-[10px] font-medium text-val-green">
-            <span class="inline-block h-1.5 w-1.5 rounded-full bg-val-green" />LIVE
-          </span>
-        </div>
-        <div class="flex items-baseline gap-4">
-          <span class="text-[28px] font-bold tabular-nums text-val-black">{{ stock.price.toLocaleString() }}<span class="ml-1 text-sm font-normal text-val-gray">円</span></span>
-          <span class="text-sm font-medium tabular-nums" :class="stock.change >= 0 ? 'text-[#c0392b]' : 'text-[#2d7a46]'">
-            {{ stock.change >= 0 ? '+' : '' }}{{ stock.change }} ({{ stock.changePct >= 0 ? '+' : '' }}{{ stock.changePct }}%)
-          </span>
-          <span v-if="fmtTime(stock.time)" class="text-[11px] text-val-gray">{{ fmtTime(stock.time) }} 現在</span>
-        </div>
-      </div>
-    </section>
+    <section class="bg-white py-[64px] md:py-[96px]">
+      <div class="container-val grid gap-12 lg:grid-cols-[260px_1fr]">
+        <!-- 左サイドバー（見出しは見出しタグにせず段落で。本家のナビ構成） -->
+        <aside class="space-y-7">
+          <div v-for="s in sidebar" :key="s.title">
+            <p class="text-[14px] font-bold text-val-black">{{ s.title }}</p>
+            <ul v-if="s.links.length" class="mt-2.5 space-y-1.5">
+              <li v-for="l in s.links" :key="l">
+                <a href="#" class="text-[13px] text-val-gray transition-colors hover:text-val-green">{{ l }}</a>
+              </li>
+            </ul>
+          </div>
+          <div class="space-y-3 pt-2">
+            <a href="/contact" class="btn-pill h-[44px] w-full border border-val-black text-[13px] text-val-black transition-colors hover:bg-val-black hover:text-white">お問い合わせ</a>
+            <a href="#" class="btn-pill h-[44px] w-full border border-val-black text-[13px] text-val-black transition-colors hover:bg-val-black hover:text-white">メール配信登録</a>
+          </div>
+        </aside>
 
-    <section class="bg-white py-[88px] md:py-[130px]">
-      <div class="container-val">
-        <div class="grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">
-          <a v-for="q in quick" :key="q" href="#" class="group flex items-center justify-between border border-black/10 px-6 py-7 transition-colors hover:border-val-green">
-            <h2 class="text-[14px] font-medium text-val-black transition-colors group-hover:text-val-green">{{ q }}</h2>
-            <span class="text-val-green">→</span>
+        <!-- 右カラム: 株価カード + 大型画像カード + IR Topics -->
+        <div class="space-y-6">
+          <!-- Stock Price Information（ライブ株価 / 東証プライム 9270） -->
+          <div class="relative block aspect-[1290/300] w-full overflow-hidden rounded-sm">
+            <div class="absolute inset-0 bg-cover bg-center" :style="{ backgroundImage: `url(${asset('ir-img_03.webp')})` }" />
+            <div class="absolute inset-0 bg-black/55" />
+            <div class="absolute inset-0 flex flex-col justify-center gap-2 px-8 md:px-12">
+              <div class="flex items-baseline gap-3">
+                <p class="text-[20px] font-semibold text-white md:text-[24px]">Stock Price Information</p>
+                <span v-if="live" class="flex items-center gap-1 text-[10px] font-medium text-val-green">
+                  <span class="inline-block h-1.5 w-1.5 rounded-full bg-val-green" />LIVE
+                </span>
+              </div>
+              <p class="text-[12px] tracking-wide text-white/70">株価情報 ｜ 東証プライム 9270</p>
+              <div class="mt-1 flex items-baseline gap-4">
+                <span class="text-[40px] font-bold tabular-nums leading-none text-white md:text-[52px]">{{ stock.price.toLocaleString() }}<span class="ml-1 text-[16px] font-normal text-white/80">円</span></span>
+                <span class="text-[14px] font-medium tabular-nums" :class="stock.change >= 0 ? 'text-[#ff6b6b]' : 'text-[#7fd6a0]'">
+                  {{ stock.change >= 0 ? '+' : '' }}{{ stock.change }} ({{ stock.changePct >= 0 ? '+' : '' }}{{ stock.changePct }}%)
+                </span>
+              </div>
+              <span v-if="fmtTime(stock.time)" class="text-[11px] text-white/60">{{ fmtTime(stock.time) }} 現在</span>
+            </div>
+          </div>
+
+          <!-- 大型画像カード（英字大 + 和文 14px/600 白） -->
+          <a
+            v-for="c in cards"
+            :key="c.ja"
+            href="#"
+            class="group relative block aspect-[1290/300] w-full overflow-hidden rounded-sm"
+          >
+            <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" :style="{ backgroundImage: `url(${asset(c.img)})` }" />
+            <div class="absolute inset-0 bg-black/40 transition-colors group-hover:bg-black/50" />
+            <div class="absolute inset-0 flex flex-col justify-center px-8 md:px-12">
+              <p class="text-[34px] font-bold leading-none text-white/95 md:text-[44px]">{{ c.en }}</p>
+              <h2 class="mt-3 text-[14px] font-semibold text-white">{{ c.ja }}</h2>
+            </div>
+            <span class="absolute bottom-6 right-8 flex items-center gap-1.5 text-[12px] text-white/90">
+              View More
+              <svg width="14" height="8" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 4h13M10 1l3 3-3 3" /></svg>
+            </span>
           </a>
-        </div>
-      </div>
-    </section>
 
-    <section class="bg-[#f7f7f5] py-[88px] md:py-[130px]">
-      <div class="container-val">
-        <SectionHeading title-en="IR Topics" />
-        <div class="divide-y divide-black/10 border-t border-black/10">
-          <a v-for="t in topics" :key="t.title" href="#" class="group flex flex-col gap-1 py-5 sm:flex-row sm:items-center sm:gap-8">
-            <time class="text-sm text-val-gray tabular-nums">{{ t.date }}</time>
-            <span class="text-[15px] text-val-black transition-colors group-hover:text-val-green">{{ t.title }}</span>
-          </a>
+          <!-- IR Topics -->
+          <div class="pt-8">
+            <h2 class="text-[32px] font-bold leading-none tracking-tight text-val-black">IR Topics</h2>
+            <div class="mt-6 divide-y divide-black/10 border-t border-black/10">
+              <a v-for="t in topics" :key="t.title" href="#" class="group flex flex-col gap-1 py-5 sm:flex-row sm:items-center sm:gap-8">
+                <time class="shrink-0 text-sm text-val-gray tabular-nums">{{ t.date }}</time>
+                <span class="text-[15px] text-val-black transition-colors group-hover:text-val-green">{{ t.title }}</span>
+              </a>
+            </div>
+          </div>
         </div>
-        <ArrowLink label="View More" class="mt-10" />
       </div>
     </section>
   </div>

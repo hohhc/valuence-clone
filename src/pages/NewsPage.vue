@@ -99,7 +99,7 @@ const tags = ['IR', 'プレスリリース', 'ALLU', 'NANBOYA', 'サステナビ
         </aside>
 
         <!-- main: category card grids -->
-        <div class="space-y-16">
+        <div class="min-w-0 space-y-16">
           <p v-if="!shown.length" class="text-[14px] text-val-gray">該当する記事がありません。</p>
           <section v-for="g in shown" :key="g.cat">
             <div class="mb-6 flex items-baseline justify-between border-b border-black/10 pb-3">

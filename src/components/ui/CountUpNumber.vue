@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { onMounted, onBeforeUnmount, ref } from 'vue'
-import { useCountUp } from '../../composables/useCountUp'
+import { computed } from 'vue'
+import { StatValue } from '../../models/value-objects/StatValue'
 
 const props = defineProps<{
   target: number
@@ -8,33 +8,10 @@ const props = defineProps<{
   suffix: string
 }>()
 
-const { display, start } = useCountUp(props.target, props.decimals, props.suffix)
-const el = ref<HTMLElement | null>(null)
-let fallback: ReturnType<typeof setTimeout> | undefined
-
-onMounted(() => {
-  // フォールバック: 何があっても2.5秒後には必ずカウントアップを開始（数字が0のまま残らない）
-  fallback = setTimeout(start, 2500)
-
-  if (typeof IntersectionObserver === 'undefined') {
-    start()
-    return
-  }
-  const io = new IntersectionObserver(
-    (entries) => {
-      if (entries[0].isIntersecting) {
-        start()
-        io.disconnect()
-      }
-    },
-    { threshold: 0.3 },
-  )
-  if (el.value) io.observe(el.value)
-})
-
-onBeforeUnmount(() => fallback && clearTimeout(fallback))
+// 本家準拠: 本家のカウントアップは空スタブ（数値は静的表示）。よってクローンも静的に最終値を表示する。
+const display = computed(() => StatValue.create(props.target, props.decimals, props.suffix).format())
 </script>
 
 <template>
-  <span ref="el" class="tabular-nums">{{ display }}</span>
+  <span class="tabular-nums">{{ display }}</span>
 </template>

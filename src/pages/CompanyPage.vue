@@ -111,7 +111,7 @@ const groups = [
           <div v-for="d in directors" :key="d[1]">
             <div class="aspect-[360/450] overflow-hidden rounded-sm bg-[#e7e7e2] bg-cover bg-center" :style="d[3] ? { backgroundImage: `url(${asset(d[3])})` } : {}" />
             <p class="mt-3 text-xs text-val-gray">{{ d[2] }}</p>
-            <h2 class="text-[14px] font-bold text-val-black">{{ d[0] }} {{ d[1] }}</h2>
+            <h2 class="text-[12px] font-bold text-val-black">{{ d[0] }} {{ d[1] }}</h2>
           </div>
         </div>
       </div>
@@ -144,7 +144,7 @@ const groups = [
             <div class="aspect-[16/10] overflow-hidden rounded-sm bg-[#231815] bg-cover bg-center" :style="{ backgroundImage: `url(${asset(g.img)})` }" />
             <div>
               <h2 class="text-[14px] font-medium text-val-black">{{ g.name }}</h2>
-              <h3 v-if="g.note" class="mt-1 text-[14px] font-medium text-val-gray">{{ g.note }}</h3>
+              <h3 v-if="g.note" class="mt-1 text-[14px] font-medium text-val-black">{{ g.note }}</h3>
               <div class="mt-4 space-y-5">
                 <div v-for="o in g.offices" :key="o[0]">
                   <h2 class="text-[22px] font-medium text-val-black">{{ o[0] }}</h2>
