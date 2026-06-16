@@ -98,7 +98,9 @@
       "Bash(node -e 'const d=require\\(\"./specs/philosophy/diff.json\"\\); console.log\\(\"missing/diffs:\"\\); d.diffs.forEach\\(x=>console.log\\(\"  \"+x\\)\\)')",
       "Bash(node -e 'const d=require\\(\"./specs/news/diff.json\"\\); d.diffs.forEach\\(x=>console.log\\(\"  \"+x\\)\\)')",
       "Bash(node -e 'const d=require\\(\"./specs/news/spec.json\"\\); d.headings.forEach\\(h=>console.log\\(\"  \"+h.tag+\" \"+h.fontSize+\" | \"+h.text\\)\\)')",
-      "Bash(node scripts/compare.mjs philosophy http://localhost:5173/philosophy)"
+      "Bash(node scripts/compare.mjs philosophy http://localhost:5173/philosophy)",
+      "Bash(node -e 'const d=require\\(\"./specs/recruit/diff.json\"\\); d.diffs.filter\\(x=>/MISSING/.test\\(x\\)\\).forEach\\(x=>console.log\\(\"  \"+x\\)\\)')",
+      "Bash(node scripts/compare.mjs recruit http://localhost:5173/recruit)"
     ]
   }
 }
