@@ -77,6 +77,16 @@
   animation: pinZoom 2s ease-out infinite;
 }
 
+/* 本家 VCS: 価値創造ストーリーの円環をゆっくり回転（prefers-reduced-motion で停止＝上の reduce ブロック） */
+@keyframes vcsSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.vcs-ring {
+  animation: vcsSpin 60s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal-img {
     opacity: 1;
