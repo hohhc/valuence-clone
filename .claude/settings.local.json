@@ -94,7 +94,11 @@
       "Bash(node -e 'const d=require\\(\"./specs/recruit/diff.json\"\\); d.diffs.forEach\\(x=>console.log\\(\"  \"+x\\)\\)')",
       "Bash(node scripts/compare.mjs sustainability http://localhost:5173/sustainability)",
       "Bash(node scripts/compare.mjs news http://localhost:5173/news)",
-      "Bash(node scripts/compare.mjs ir http://localhost:5173/ir)"
+      "Bash(node scripts/compare.mjs ir http://localhost:5173/ir)",
+      "Bash(node -e 'const d=require\\(\"./specs/philosophy/diff.json\"\\); console.log\\(\"missing/diffs:\"\\); d.diffs.forEach\\(x=>console.log\\(\"  \"+x\\)\\)')",
+      "Bash(node -e 'const d=require\\(\"./specs/news/diff.json\"\\); d.diffs.forEach\\(x=>console.log\\(\"  \"+x\\)\\)')",
+      "Bash(node -e 'const d=require\\(\"./specs/news/spec.json\"\\); d.headings.forEach\\(h=>console.log\\(\"  \"+h.tag+\" \"+h.fontSize+\" | \"+h.text\\)\\)')",
+      "Bash(node scripts/compare.mjs philosophy http://localhost:5173/philosophy)"
     ]
   }
 }

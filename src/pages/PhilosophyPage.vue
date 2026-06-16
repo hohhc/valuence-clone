@@ -181,15 +181,15 @@ const valueMind = [
 
           <div class="mt-12 space-y-8">
             <div v-for="c in vdmConcepts" :key="c.en">
-              <p class="text-[10px] font-normal text-val-green">{{ c.en }}</p>
-              <h2 class="mt-1 whitespace-pre-line text-[14px] font-bold leading-[1.8] text-val-black">{{ c.ja }}</h2>
+              <h2 class="text-[10px] font-normal text-val-green">{{ c.en }}</h2>
+              <h3 class="mt-1 whitespace-pre-line text-[14px] font-bold leading-[1.8] text-val-black">{{ c.ja }}</h3>
             </div>
           </div>
 
           <div class="mt-10 grid grid-cols-2 gap-x-8 gap-y-6">
             <div v-for="v in vdmValues" :key="v.en">
-              <p class="text-[10px] font-normal text-val-green">{{ v.en }}</p>
-              <h2 class="mt-1 text-[14px] font-bold text-val-black">{{ v.ja }}</h2>
+              <h2 class="text-[10px] font-normal text-val-green">{{ v.en }}</h2>
+              <h3 class="mt-1 text-[14px] font-bold text-val-black">{{ v.ja }}</h3>
             </div>
           </div>
         </div>
@@ -222,12 +222,12 @@ const valueMind = [
         <h2 class="text-[44px] font-bold leading-none tracking-tight text-val-black md:text-[64px] lg:text-[80px]">
           <SplitReveal text="Value Mind" />
         </h2>
-        <h3 class="mt-8 text-[12px] leading-[1.9] text-val-black">
-          私たちの、行動指針<br />
+        <h3 class="mt-8 text-[12px] font-normal leading-[1.9] text-val-black">私たちの、行動指針</h3>
+        <p class="mt-2 text-[12px] leading-[1.9] text-val-gray">
           想いは、行動となり、価値をつくる。<br />
           お客さまの人生はもちろん、私たちの人生に新しい価値を<br />
           生み出すために大切な、５つのマインド。
-        </h3>
+        </p>
       </div>
     </section>
 
