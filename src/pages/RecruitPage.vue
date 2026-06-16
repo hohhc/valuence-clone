@@ -140,6 +140,7 @@ const categories: Category[] = [
         <p class="mt-3 max-w-[620px] text-[13px] leading-[1.9] text-val-gray">
           さまざまな職種で働く個性豊かな社員の仕事や価値観、働き方について紹介します。あなた自身もバリュエンスでどんな挑戦ができそうか、想像を広げてみてください。
         </p>
+        <h2 class="mt-6 text-[14px] font-medium text-val-black">循環をデザインする、企業であること。</h2>
         <div class="mt-7">
           <ArrowLink label="View More" href="https://sg.wantedly.com/companies/valuenceinc" />
         </div>
