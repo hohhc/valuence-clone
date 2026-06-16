@@ -100,7 +100,13 @@
       "Bash(node -e 'const d=require\\(\"./specs/news/spec.json\"\\); d.headings.forEach\\(h=>console.log\\(\"  \"+h.tag+\" \"+h.fontSize+\" | \"+h.text\\)\\)')",
       "Bash(node scripts/compare.mjs philosophy http://localhost:5173/philosophy)",
       "Bash(node -e 'const d=require\\(\"./specs/recruit/diff.json\"\\); d.diffs.filter\\(x=>/MISSING/.test\\(x\\)\\).forEach\\(x=>console.log\\(\"  \"+x\\)\\)')",
-      "Bash(node scripts/compare.mjs recruit http://localhost:5173/recruit)"
+      "Bash(node scripts/compare.mjs recruit http://localhost:5173/recruit)",
+      "Bash(perl -0pi -e 's/py-\\\\[60px\\\\]/py-[88px]/g; s/md:py-\\\\[100px\\\\]/md:py-[140px]/g' src/pages/CompanyPage.vue)",
+      "Bash(perl -0pi -e 's/py-\\\\[60px\\\\]/py-[88px]/g; s/md:py-\\\\[84px\\\\]/md:py-[130px]/g' src/pages/IrPage.vue)",
+      "Bash(perl -0pi -e 's/py-\\\\[100px\\\\]/py-[150px]/g; s/md:py-\\\\[84px\\\\]/md:py-[130px]/g' src/pages/SustainabilityPage.vue)",
+      "Bash(perl -0pi -e 's/py-\\\\[60px\\\\]/py-[96px]/g; s/py-\\\\[80px\\\\]/py-[120px]/g; s/md:py-\\\\[100px\\\\]/md:py-[160px]/g; s/md:py-\\\\[120px\\\\]/md:py-[180px]/g' src/pages/PhilosophyPage.vue)",
+      "Bash(perl -0pi -e 's/py-\\\\[60px\\\\]/py-[40px]/g; s/md:py-\\\\[84px\\\\]/md:py-[56px]/g; s/space-y-14/space-y-9/g; s/ py-4 / py-2.5 /g' src/pages/NewsPage.vue)",
+      "Bash(perl -0pi -e 's/<PageHero title-en=\"News\" subtitle=\"新着情報\" :kv=\"asset\\\\\\(.news_2.jpg.\\\\\\)\" \\\\/>/<PageHero title-en=\"News\" subtitle=\"新着情報\" :kv=\"asset\\(\\\\x27news_2.jpg\\\\x27\\)\" compact \\\\/>/' src/pages/NewsPage.vue)"
     ]
   }
 }
