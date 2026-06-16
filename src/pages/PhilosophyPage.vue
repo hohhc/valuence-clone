@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import SplitReveal from '../components/ui/SplitReveal.vue'
 import ArrowLink from '../components/ui/ArrowLink.vue'
+import PhilosophySphere from '../components/ui/PhilosophySphere.vue'
 import { asset } from '../data/assets'
 
 // パーパス / ミッション / コアバリュー（本家実測の見出し・サブ・画像）
@@ -58,12 +59,12 @@ const valueMind = [
 </script>
 
 <template>
-  <div class="bg-white">
-    <!-- HERO: 白地・緑の球・黒大見出し -->
-    <section class="relative flex min-h-[640px] items-center justify-center overflow-hidden bg-white pt-[72px]">
-      <div class="philo-orb philo-orb--main" aria-hidden="true" />
-      <div class="philo-orb philo-orb--tr" aria-hidden="true" />
-      <div class="philo-orb philo-orb--bl" aria-hidden="true" />
+  <div class="relative bg-white">
+    <!-- canvas 緑球ジャーニー（fixed・全セクション背後を移動/拡縮/分裂） -->
+    <PhilosophySphere />
+
+    <!-- HERO: 白地・黒大見出し（緑球は canvas） -->
+    <section data-sphere="hero" class="relative z-10 flex min-h-screen items-center justify-center overflow-hidden pt-[72px]">
       <div class="relative z-10 text-center">
         <h1 class="font-bold leading-none tracking-tight text-val-black text-[56px] md:text-[72px] lg:text-[90px]">
           <SplitReveal text="Philosophy" />
@@ -81,8 +82,7 @@ const valueMind = [
     </section>
 
     <!-- Circular Design for the Earth and Us -->
-    <section class="relative flex min-h-screen flex-col justify-center overflow-hidden bg-white py-[120px] md:py-[180px]">
-      <div class="philo-orb philo-orb--cd" aria-hidden="true" />
+    <section data-sphere="circular" class="relative z-10 flex min-h-screen flex-col justify-center overflow-hidden py-[120px] md:py-[180px]">
       <div class="container-val relative z-10">
         <h2 class="font-bold leading-[0.91] tracking-tight text-val-black text-[44px] md:text-[64px] lg:text-[90px]">
           <SplitReveal text="Circular Design&#10;for the Earth&#10;and Us" />
@@ -97,8 +97,8 @@ const valueMind = [
     </section>
 
     <!-- 企業理念の構成（Core Value / Mission / Purpose） -->
-    <section class="bg-white py-[96px] md:py-[160px]">
-      <div class="container-val">
+    <section data-sphere="rinen" class="relative z-10 flex min-h-screen flex-col justify-center py-[96px] md:py-[160px]">
+      <div class="container-val relative z-10">
         <h3 class="text-center text-[14px] font-medium leading-[1.6] text-val-black">
           Valuenceグループの企業理念は、<br class="sm:hidden" />パーパス、ミッション、コアバリューの大切な３つから構成されています。
         </h3>
@@ -123,8 +123,8 @@ const valueMind = [
     </section>
 
     <!-- Purpose / Mission / Core Value 詳細（画像 + 球バッジ + 大見出し） -->
-    <section class="bg-white pb-[60px] md:pb-[120px]">
-      <div class="container-val space-y-[100px] md:space-y-[160px]">
+    <section data-sphere="pillars" class="relative z-10 pb-[60px] md:pb-[120px]">
+      <div class="container-val relative z-10 space-y-[100px] md:space-y-[160px]">
         <div
           v-for="p in pillars"
           :key="p.en"
@@ -149,7 +149,7 @@ const valueMind = [
     </section>
 
     <!-- Value Design Map -->
-    <section class="relative flex min-h-screen flex-col justify-center overflow-hidden bg-white py-[120px] md:py-[180px]">
+    <section data-sphere="vdm" class="relative z-10 flex min-h-screen flex-col justify-center overflow-hidden py-[120px] md:py-[180px]">
       <div class="container-val relative z-10 grid gap-12 lg:grid-cols-[480px_1fr]">
         <div>
           <h2 class="text-[16px] font-bold text-[#3ca96c]"><SplitReveal text="Value Design Map" /></h2>
@@ -194,8 +194,7 @@ const valueMind = [
     </section>
 
     <!-- 私たちの、行動指針（Value Mind 見出し） -->
-    <section class="relative flex min-h-screen flex-col justify-center overflow-hidden bg-white py-[120px] md:py-[180px]">
-      <div class="philo-orb philo-orb--vm" aria-hidden="true" />
+    <section data-sphere="valuemind" class="relative z-10 flex min-h-screen flex-col justify-center overflow-hidden py-[120px] md:py-[180px]">
       <div class="container-val relative z-10 text-center">
         <h2 class="text-[44px] font-bold leading-none tracking-tight text-val-black md:text-[64px] lg:text-[80px]">
           <SplitReveal text="Value Mind" />
@@ -209,8 +208,8 @@ const valueMind = [
       </div>
     </section>
 
-    <!-- Value Mind 写真セット -->
-    <section class="bg-white pb-[80px] md:pb-[120px]">
+    <!-- Value Mind 写真セット（球は退場済み・白地で canvas を覆う） -->
+    <section data-sphere="exit" class="relative z-10 bg-white pb-[80px] md:pb-[120px]">
       <div class="container-val grid gap-x-12 gap-y-16 sm:grid-cols-2">
         <div v-for="(m, i) in valueMind" :key="m.en" :class="i % 2 ? 'sm:mt-16' : ''">
           <div
@@ -233,49 +232,8 @@ const valueMind = [
 </template>
 
 <style scoped>
-/* 本家のぼかし緑球（背景装飾）。実画像は使わず CSS グラデで近似 */
-.philo-orb {
-  position: absolute;
-  border-radius: 9999px;
-  background: radial-gradient(circle at 38% 32%, #5bbd6f 0%, #2da14a 45%, #138a3c 78%);
-  filter: blur(28px);
-  pointer-events: none;
-  opacity: 0.95;
-}
-.philo-orb--main {
-  width: 440px;
-  height: 440px;
-  top: 18%;
-  left: 50%;
-  transform: translateX(-58%);
-}
-.philo-orb--tr {
-  width: 90px;
-  height: 90px;
-  top: 16%;
-  right: 18%;
-  filter: blur(14px);
-}
-.philo-orb--bl {
-  width: 60px;
-  height: 60px;
-  bottom: 22%;
-  left: 12%;
-  filter: blur(12px);
-}
-.philo-orb--cd {
-  width: 360px;
-  height: 360px;
-  top: 30%;
-  left: -60px;
-}
-.philo-orb--vm {
-  width: 520px;
-  height: 520px;
-  top: -120px;
-  left: 50%;
-  transform: translateX(-50%);
-}
+/* 装飾の緑球は PhilosophySphere.vue（canvas ジャーニー）へ移行。
+   ここに残すのは Purpose/Mission/Core Value の円バッジと VDM 地球儀のみ。 */
 .philo-badge {
   background: radial-gradient(circle at 38% 32%, #5bbd6f 0%, #2da14a 55%, #138a3c 90%);
 }
