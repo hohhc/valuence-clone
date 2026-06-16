@@ -20,6 +20,18 @@ const columns: { title: string; links: string[] }[][] = [
 ]
 
 const legal = ['お問い合わせ', 'プライバシーポリシー', '個人情報の取扱いについて', '反社会的勢力排除宣言', '外部通報制度']
+
+// フッター各列タイトル → クローン内ルート
+const ROUTES: Record<string, string> = {
+  Company: '/company',
+  IR: '/ir',
+  Philosophy: '/philosophy',
+  Sustainability: '/sustainability',
+  Business: '/business',
+  Recruit: '/recruit',
+  News: '/news',
+}
+const routeFor = (title: string) => ROUTES[title] ?? '/'
 </script>
 
 <template>
@@ -35,10 +47,10 @@ const legal = ['お問い合わせ', 'プライバシーポリシー', '個人�
         <div class="grid flex-1 grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4">
           <div v-for="(col, ci) in columns" :key="ci" class="space-y-10">
             <div v-for="block in col" :key="block.title">
-              <h3 class="mb-4 text-[15px] font-medium text-val-black">{{ block.title }}</h3>
+              <router-link :to="routeFor(block.title)" class="mb-4 block text-[15px] font-medium text-val-black transition-colors hover:text-val-green">{{ block.title }}</router-link>
               <ul class="space-y-2.5">
                 <li v-for="link in block.links" :key="link">
-                  <a href="#" class="text-[13px] text-val-gray transition-colors hover:text-val-green">{{ link }}</a>
+                  <router-link :to="routeFor(block.title)" class="text-[13px] text-val-gray transition-colors hover:text-val-green">{{ link }}</router-link>
                 </li>
               </ul>
             </div>
