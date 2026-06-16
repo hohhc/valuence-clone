@@ -41,13 +41,13 @@ const steps = [
   { no: 'STEP 5', title: '指標、目標、アクションプランの策定', body: '関連部門から選出された代表者で構成される各分科会では、マテリアリティごとに達成度を測るための指標と目標、およびアクションプランを策定しました。目標の達成に向け、ESG推進委員会と関連部門との連携を深めていきます。' },
 ]
 
-// 価値創造ストーリーの円環ラベル
+// 価値創造ストーリーの円環（5ステージを五角配置・本家band実測）
 const vcsSteps = [
-  { no: '1', label: 'Input', illust: 'vcs-illust_01.webp' },
-  { no: '2', label: 'Business activities', illust: 'vcs-illust_02.webp' },
-  { no: '3', label: 'Output', illust: 'vcs-illust_03.webp' },
-  { no: '4', label: 'Outcome', illust: 'vcs-illust_04.webp' },
-  { no: '5', label: 'Circular Design for the Earth and Us', illust: 'vcs-illust_05.webp' },
+  { no: '1', label: 'Input', illust: 'vcs-illust_01.webp', top: '4%', left: '50%' },
+  { no: '2', label: 'Business activities', illust: 'vcs-illust_02.webp', top: '36%', left: '85%' },
+  { no: '3', label: 'Output', illust: 'vcs-illust_03.webp', top: '87%', left: '76%' },
+  { no: '4', label: 'Outcome', illust: 'vcs-illust_04.webp', top: '87%', left: '24%' },
+  { no: '5', label: 'Circular Design for the Earth and Us', illust: 'vcs-illust_05.webp', top: '36%', left: '15%' },
 ]
 
 // E / S / G フルバナー（実データ）
@@ -257,20 +257,32 @@ const community = [
       </div>
     </section>
 
-    <!-- VALUE CREATION STORY -->
+    <!-- VALUE CREATION STORY（円環フロー: Input→Business→Output→Outcome→Circular） -->
     <section id="vcs" class="bg-white pt-[200px]">
       <div class="container-val">
-        <div class="relative mx-auto max-w-[900px]">
-          <img :src="asset('vcs-arrow.webp')" alt="" class="mx-auto w-full" />
-          <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
-            <p class="text-[28px] font-bold leading-tight text-val-black">Value<br />Creation Story</p>
-            <h2 class="mt-2 text-[18px] font-medium leading-[18px] text-val-black">価値創造ストーリー</h2>
+        <div class="relative mx-auto aspect-square w-full max-w-[760px]">
+          <!-- 回転リング（循環の表現・reduced-motionで停止） -->
+          <div class="vcs-ring pointer-events-none absolute inset-[7%] rounded-full border border-dashed border-val-green/30" aria-hidden="true" />
+          <div class="vcs-ring pointer-events-none absolute inset-[7%] rounded-full" aria-hidden="true" style="animation-duration: 90s">
+            <span class="absolute -top-[6px] left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border-r-2 border-t-2 border-val-green/50" />
           </div>
-        </div>
-        <div class="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
-          <div v-for="v in vcsSteps" :key="v.no" class="flex items-center gap-2">
-            <span class="flex h-7 w-7 items-center justify-center rounded-full bg-val-green text-[12px] font-bold text-white">{{ v.no }}</span>
-            <span class="text-[14px] font-medium text-val-green">{{ v.label }}</span>
+
+          <!-- 中心タイトル -->
+          <div class="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 text-center">
+            <p class="text-[24px] font-bold leading-tight text-val-black md:text-[28px]">Value<br />Creation Story</p>
+            <h2 class="mt-2 text-[16px] font-medium text-val-black md:text-[18px]">価値創造ストーリー</h2>
+          </div>
+
+          <!-- 5ステージ -->
+          <div
+            v-for="v in vcsSteps"
+            :key="v.no"
+            class="absolute flex w-[92px] -translate-x-1/2 -translate-y-1/2 flex-col items-center text-center md:w-[160px]"
+            :style="{ top: v.top, left: v.left }"
+          >
+            <img :src="asset(v.illust)" :alt="v.label" loading="lazy" class="h-[78px] w-[78px] object-contain md:h-[108px] md:w-[108px]" />
+            <span class="mt-2 flex h-7 w-7 items-center justify-center rounded-full bg-val-green text-[12px] font-bold text-white">{{ v.no }}</span>
+            <span class="mt-1 text-[13px] font-medium leading-tight text-val-green">{{ v.label }}</span>
           </div>
         </div>
       </div>
