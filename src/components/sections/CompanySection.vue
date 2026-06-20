@@ -23,7 +23,7 @@ onMounted(() => parallax(bgEl.value, 100))
       />
       <div class="absolute inset-0" style="background-color: rgba(0, 0, 0, 0.4)" />
       <div class="container-val relative z-10 flex flex-col items-center text-center">
-        <h2 class="font-bold leading-[0.92] tracking-tight text-white text-[56px] md:text-[88px] lg:text-[116px] lg:leading-[92.8px]">
+        <h2 class="font-bold leading-[0.92] tracking-tight text-white text-[56px] md:text-[88px] lg:text-[108.75px] lg:leading-[87px]">
           <SplitReveal text="Circular Design&#10;Company" :start="20" />
         </h2>
         <p class="mt-6 text-[18px] text-white/90 md:text-[22px]">循環をデザインする、企業であること。</p>

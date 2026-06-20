@@ -39,7 +39,7 @@ onMounted(() => {
 <template>
   <section id="global" class="bg-white py-[60px] md:py-[84px]">
     <div class="container-val">
-      <h2 class="text-[32px] font-bold leading-none tracking-tight text-val-black"><SplitReveal text="Global Action" /></h2>
+      <h2 class="text-[30px] font-bold leading-none tracking-tight text-val-black"><SplitReveal text="Global Action" /></h2>
       <div class="mt-8 max-w-3xl text-val-muted">
         <p class="leading-[2]">日本から世界へ、私たちの考えるリユースを伝えていきたい。</p>
         <p class="mt-1 leading-[2]">
