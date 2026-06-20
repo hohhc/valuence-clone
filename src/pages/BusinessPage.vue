@@ -89,6 +89,9 @@ const categories: Category[] = [
     ],
   },
 ]
+
+// カテゴリ → アンカーID（スティッキータブナビ用）
+const catId = (en: string) => en.toLowerCase().replace(/\s+/g, '-')
 </script>
 
 <template>
@@ -123,12 +126,20 @@ const categories: Category[] = [
       </div>
     </section>
 
+    <!-- スティッキー・カテゴリタブナビ（menuSection top:100/padT:90 相当） -->
+    <nav class="sticky top-[72px] z-30 border-y border-black/10 bg-white/90 backdrop-blur">
+      <div class="container-bleed flex flex-wrap gap-x-7 gap-y-2 py-4 text-[13px] text-val-gray">
+        <a v-for="cat in categories" :key="cat.en" :href="`#${catId(cat.en)}`" class="navStyle whitespace-nowrap transition-colors hover:text-val-green">{{ cat.en }}</a>
+      </div>
+    </nav>
+
     <!-- 8つの事業領域 -->
     <section class="bg-white pt-[40px] pb-[80px] md:pt-[56px]">
       <div
         v-for="cat in categories"
+        :id="catId(cat.en)"
         :key="cat.en"
-        class="mb-[80px] last:mb-0 md:mb-[80px]"
+        class="mb-[80px] scroll-mt-[140px] last:mb-0 md:mb-[80px]"
       >
         <div class="container-bleed">
           <div class="flex flex-col gap-6 md:flex-row md:items-start md:gap-10">
