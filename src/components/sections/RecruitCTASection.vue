@@ -24,7 +24,7 @@ onMounted(() => parallax(bgEl.value, 100))
       <p class="mt-6 max-w-xl leading-relaxed text-white/90 md:text-lg">
         これからの時代に必要な“豊かさ”を共に創る仲間を探しています。
       </p>
-      <ArrowLink label="Recruit" href="#recruit" light class="mt-8" />
+      <ArrowLink label="View More" href="/recruit" light class="mt-8" />
     </div>
   </section>
 </template>

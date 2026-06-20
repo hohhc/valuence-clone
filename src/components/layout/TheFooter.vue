@@ -19,7 +19,16 @@ const columns: { title: string; links: string[] }[][] = [
   [{ title: 'News', links: ['All', 'プレスリリース', 'お知らせ', 'メディア掲載'] }],
 ]
 
-const legal = ['お問い合わせ', 'プライバシーポリシー', '個人情報の取扱いについて', '反社会的勢力排除宣言', '外部通報制度']
+// 法務リンク（本家 valuence.inc の各ページへ。clone 未再現ページは絶対URLで外部リンク）
+const legal: { label: string; to?: string; href?: string }[] = [
+  { label: 'お問い合わせ', to: '/contact' },
+  { label: 'プライバシーポリシー', href: 'https://www.valuence.inc/privacy/' },
+  { label: '個人情報の取扱いについて', href: 'https://www.valuence.inc/explanatory-matter/' },
+  { label: '反社会的勢力排除宣言', href: 'https://www.valuence.inc/declaration/' },
+  { label: '外部通報制度', href: 'https://www.valuence.inc/external-reporting-system/' },
+]
+const X_URL = 'https://x.com/Valuence_group'
+const NANKATSU_URL = 'https://www.nankatsu-sc.com/'
 
 // フッター各列タイトル → クローン内ルート
 const ROUTES: Record<string, string> = {
@@ -63,8 +72,10 @@ const routeFor = (title: string) => ROUTES[title] ?? '/'
         <!-- 3 marks -->
         <div class="flex items-center gap-4">
           <img :src="asset('foot-mark_01.svg')" alt="mark" class="h-8 w-8 object-contain" />
-          <img :src="asset('foot-mark_03.svg')" alt="mark" class="h-8 w-8 object-contain" />
-          <a href="#" aria-label="X" class="text-val-black transition-opacity hover:opacity-60">
+          <a :href="NANKATSU_URL" target="_blank" rel="noopener" aria-label="南葛SC">
+            <img :src="asset('foot-mark_03.svg')" alt="南葛SC" class="h-8 w-8 object-contain" />
+          </a>
+          <a :href="X_URL" target="_blank" rel="noopener" aria-label="X (旧Twitter)" class="text-val-black">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
               <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
             </svg>
@@ -73,14 +84,24 @@ const routeFor = (title: string) => ROUTES[title] ?? '/'
 
         <!-- legal links -->
         <div class="flex flex-wrap gap-x-6 gap-y-2">
-          <router-link
-            v-for="l in legal"
-            :key="l"
-            :to="l === 'お問い合わせ' ? '/contact' : '#'"
-            class="text-[12px] text-val-gray transition-colors hover:text-val-green"
-          >
-            {{ l }}
-          </router-link>
+          <template v-for="l in legal" :key="l.label">
+            <router-link
+              v-if="l.to"
+              :to="l.to"
+              class="text-[12px] text-val-gray transition-colors hover:text-val-green"
+            >
+              {{ l.label }}
+            </router-link>
+            <a
+              v-else
+              :href="l.href"
+              target="_blank"
+              rel="noopener"
+              class="text-[12px] text-val-gray transition-colors hover:text-val-green"
+            >
+              {{ l.label }}
+            </a>
+          </template>
         </div>
 
         <!-- copyright -->

@@ -14,6 +14,13 @@ if (!window.matchMedia) {
   }))
 }
 
+// jsdom に無い rAF（GSAP ScrollTrigger が teardown 後に参照する）
+if (typeof globalThis.requestAnimationFrame === 'undefined') {
+  globalThis.requestAnimationFrame = ((cb: FrameRequestCallback) =>
+    setTimeout(() => cb(Date.now()), 0) as unknown as number) as typeof requestAnimationFrame
+  globalThis.cancelAnimationFrame = ((id: number) => clearTimeout(id)) as typeof cancelAnimationFrame
+}
+
 class IO {
   observe = vi.fn()
   unobserve = vi.fn()
