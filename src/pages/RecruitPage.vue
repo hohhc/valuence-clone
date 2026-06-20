@@ -46,6 +46,9 @@ const categories: Category[] = [
     href: 'https://www.valuence.inc/value_designer/index.html',
   },
 ]
+
+// Valuence Records 社員写真ギャラリー（本家 recruit-img_05〜11）
+const recordPhotos = ['recruit-img_05.webp', 'recruit-img_06.webp', 'recruit-img_07.webp', 'recruit-img_08.webp', 'recruit-img_09.webp', 'recruit-img_10.webp', 'recruit-img_11.webp']
 </script>
 
 <template>
@@ -130,6 +133,12 @@ const categories: Category[] = [
         class="pointer-events-none absolute left-[59%] top-[250px] h-[220px] w-[220px] bg-contain bg-center bg-no-repeat"
         :style="{ backgroundImage: `url(${asset('ball-bg_01.png')})` }"
       />
+      <!-- 'Recruit' 背景ウォーターマーク見出し -->
+      <span
+        class="pointer-events-none absolute -right-4 top-10 select-none text-[120px] font-bold leading-none text-black/[0.03] md:text-[200px]"
+        aria-hidden="true"
+      >Recruit</span>
+
       <div class="container-val relative z-10">
         <h2 class="font-bold leading-none tracking-tight text-val-black text-[52px] md:text-[80px] lg:text-[100px]">
           <SplitReveal text="Valuence Records" />
@@ -143,6 +152,29 @@ const categories: Category[] = [
         <h2 class="mt-6 text-[14px] font-medium text-val-black">循環をデザインする、企業であること。</h2>
         <div class="mt-7">
           <ArrowLink label="View More" href="https://sg.wantedly.com/companies/valuenceinc" />
+        </div>
+
+        <!-- 社員写真ギャラリー（recordZoom 入場 = reveal-img） -->
+        <div class="mt-14 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+          <div v-for="(p, i) in recordPhotos" :key="p" data-record-photo class="reveal-img aspect-[4/3] overflow-hidden bg-[#eee]" :class="i === 0 ? 'col-span-2 row-span-2 sm:col-span-2 sm:row-span-2' : ''" v-reveal>
+            <img :src="asset(p)" alt="" loading="lazy" class="h-full w-full object-cover" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- companySphereBnr: 緑球体の Company CTA（独立フルセクション 高さ562） -->
+    <section class="relative flex h-[562px] items-center justify-center overflow-hidden bg-val-green text-center text-white">
+      <div
+        class="pointer-events-none absolute left-1/2 top-1/2 h-[760px] w-[760px] -translate-x-1/2 -translate-y-1/2 bg-contain bg-center bg-no-repeat opacity-30"
+        :style="{ backgroundImage: `url(${asset('ball-bg_01.png')})` }"
+        aria-hidden="true"
+      />
+      <div class="relative z-10 px-6">
+        <h2 class="font-bold leading-none tracking-tight text-[44px] md:text-[64px] lg:text-[80px]"><SplitReveal text="Company" :start="20" /></h2>
+        <p class="mt-6 text-[14px] font-medium md:text-[16px]">循環をデザインする、企業であること。</p>
+        <div class="mt-8 flex justify-center">
+          <ArrowLink label="Company" href="/company" light />
         </div>
       </div>
     </section>
