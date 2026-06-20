@@ -56,15 +56,16 @@ onMounted(() => {
           v-for="(country, i) in presence.countries"
           :key="country.nameEn"
           ref="dotRefs"
-          class="absolute -translate-x-1/2 -translate-y-1/2 transition-transform duration-200 hover:scale-125"
+          class="pin-item absolute -translate-x-1/2 -translate-y-1/2"
           :style="{ left: `${projX(country.lng)}%`, top: `${projY(country.lat)}%` }"
           @mouseenter="hovered = i"
           @mouseleave="hovered = null"
           :aria-label="`${country.nameJa}: ${country.total}店舗`"
         >
-          <!-- 本家実測: 14px ドット + pinZoom(scale1→3, opacity→0, 2s)パルス -->
-          <span class="relative flex h-3.5 w-3.5">
-            <span class="pin-zoom absolute inline-flex h-full w-full rounded-full" style="background-color: rgba(60,169,108,0.8)" />
+          <!-- 本家実測: 14px ドット + pinZoom(scale1→3)二重リップル。hover で pin が scale(3) -->
+          <span class="pin relative flex h-3.5 w-3.5">
+            <span class="pin-zoom pin-zoom-1 absolute inline-flex h-full w-full rounded-full" style="background-color: rgba(60,169,108,0.8)" />
+            <span class="pin-zoom pin-zoom-2 absolute inline-flex h-full w-full rounded-full" style="background-color: rgba(60,169,108,0.8)" />
             <span class="relative inline-flex h-3.5 w-3.5 rounded-full" style="background-color: rgba(60,169,108,0.85)" />
           </span>
           <span
@@ -79,3 +80,30 @@ onMounted(() => {
     </div>
   </section>
 </template>
+
+<style scoped>
+/* 本家 .pin: base transition all 0.2s ease、hover で scale(3) */
+.pin {
+  transition: all 0.2s ease;
+  transform-origin: center;
+}
+.pin-item:hover {
+  z-index: 20;
+}
+.pin-item:hover .pin {
+  transform: scale(3);
+}
+/* pinZoom 二重リップル（2本目を 1s 遅らせる）。hover でパルス停止 */
+.pin-zoom-2 {
+  animation-delay: 1s;
+}
+.pin-item:hover .pin-zoom {
+  animation-play-state: paused;
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pin-item:hover .pin {
+    transform: none;
+  }
+}
+</style>

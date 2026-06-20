@@ -1,30 +1,37 @@
 <script setup lang="ts">
 import { onMounted, onBeforeUnmount, ref, computed } from 'vue'
 import { gsap } from 'gsap'
+import { CustomEase } from 'gsap/CustomEase'
+
+gsap.registerPlugin(CustomEase)
+
+// 本家 txEffect_01 の easing 実測値: cubic-bezier(0.445,0.05,0.55,0.95)
+const TX_EASE = 'txEffect01'
+CustomEase.create(TX_EASE, 'M0,0 C0.445,0.05 0.55,0.95 1,1')
 
 /**
  * 本家 txEffect_01 を再現: 見出しを1文字ずつ
- * opacity 0→1 / top -0.2em→0 を 0.8s cubic-bezier(0.445,0.05,0.55,0.95)(≈sine.inOut)、
- * 0.04s ずつ遅延で発火する。発火は IntersectionObserver（+フォールバック）で確実に行う。
- * text 内の "\n" は改行。
+ * opacity 0→1 / top -0.2em→0 を 0.8s cubic-bezier(0.445,0.05,0.55,0.95)、
+ * 0.04s ずつ遅延で発火する。発火は IntersectionObserver で行う。
+ * text 内の "\n" は改行。`start` は IO の rootMargin 相当（offset%）。
  */
-const props = defineProps<{ text: string; manual?: boolean }>()
+const props = withDefaults(defineProps<{ text: string; manual?: boolean; start?: number }>(), {
+  start: 15,
+})
 
 const lines = computed(() => props.text.split('\n').map((line) => Array.from(line)))
 const root = ref<HTMLElement | null>(null)
 let io: IntersectionObserver | undefined
-let fallback: ReturnType<typeof setTimeout> | undefined
 let played = false
 
 const reduced = () =>
-  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
 
 const chars = () => root.value?.querySelectorAll<HTMLElement>('.sr-char') ?? ([] as unknown as NodeListOf<HTMLElement>)
 
 const play = () => {
   if (played) return
   played = true
-  if (fallback) clearTimeout(fallback)
   io?.disconnect()
   const c = chars()
   if (reduced()) {
@@ -34,7 +41,7 @@ const play = () => {
   gsap.fromTo(
     c,
     { opacity: 0, top: '-0.2em' },
-    { opacity: 1, top: 0, duration: 0.8, ease: 'sine.inOut', stagger: 0.04, overwrite: true },
+    { opacity: 1, top: 0, duration: 0.8, ease: TX_EASE, stagger: 0.04, overwrite: true },
   )
 }
 defineExpose({ play })
@@ -47,24 +54,23 @@ onMounted(() => {
   gsap.set(chars(), { opacity: 0, top: '-0.2em' })
   if (props.manual) return // 外部 play() に任せる（ピン留め内など）
 
-  // フォールバック: 何があっても3秒後には必ず表示
-  fallback = setTimeout(play, 3000)
   if (typeof IntersectionObserver === 'undefined') {
     play()
     return
   }
+  // start% を rootMargin に換算（offset start%）
+  const margin = `0px 0px -${100 - props.start}% 0px`
   io = new IntersectionObserver(
     (entries) => {
       if (entries.some((e) => e.isIntersecting)) play()
     },
-    { threshold: 0.15 },
+    { rootMargin: margin },
   )
   if (root.value) io.observe(root.value)
 })
 
 onBeforeUnmount(() => {
   io?.disconnect()
-  if (fallback) clearTimeout(fallback)
 })
 </script>
 
