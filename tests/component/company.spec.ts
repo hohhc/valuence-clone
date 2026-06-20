@@ -1,0 +1,58 @@
+import { mount, flushPromises } from '@vue/test-utils'
+import CompanyPage from '@/pages/CompanyPage.vue'
+import { reveal } from '@/directives/reveal'
+import { buildContainer } from '@/di/register'
+import { ContainerKey } from '@/di/container'
+import { DIRECTORS, GROUP_COMPANIES, COMPANY_NAV } from '@/data/company'
+
+const opts = {
+  global: {
+    provide: { [ContainerKey as symbol]: buildContainer() },
+    directives: { reveal },
+    stubs: { 'router-link': { template: '<a :href="to"><slot /></a>', props: ['to'] }, teleport: true },
+  },
+}
+
+describe('Company — S8 完全再現（実データ）', () => {
+  it('役員は10名・グループは4社・アンカーナビは7項目', () => {
+    expect(DIRECTORS).toHaveLength(10)
+    expect(GROUP_COMPANIES).toHaveLength(4)
+    expect(COMPANY_NAV).toHaveLength(7)
+    const hrefs = COMPANY_NAV.map((n) => n.href)
+    expect(hrefs).toEqual(expect.arrayContaining(['#holding', '#globalAction', '#vin', '#group']))
+  })
+
+  it('役員カードをクリックすると経歴モーダルが開く', async () => {
+    const w = mount(CompanyPage, opts)
+    const cards = w.findAll('#directors [data-director]')
+    expect(cards.length).toBe(10)
+    expect(w.find('[data-director-modal]').exists()).toBe(false)
+    await cards[0].trigger('click')
+    await flushPromises()
+    const modal = w.find('[data-director-modal]')
+    expect(modal.exists()).toBe(true)
+    expect(modal.text()).toContain('株式会社SOU（現 当社）設立')
+    expect(modal.text()).toContain('嵜本 晋輔')
+  })
+
+  it('グループ各社にブランドロゴ・Google Maps・お問い合わせピルがある', () => {
+    const w = mount(CompanyPage, opts)
+    const group = w.find('#group')
+    expect(group.exists()).toBe(true)
+    // 4社分の Google Maps iframe（拠点数の合計）
+    expect(group.findAll('iframe').length).toBeGreaterThanOrEqual(4)
+    // group_01 のブランドロゴ12点
+    const g1 = w.find('#group_01')
+    expect(g1.exists()).toBe(true)
+    expect(g1.findAll('[data-brand-logo]').length).toBe(12)
+    // お問い合わせピル（/contact?company_1）
+    expect(g1.find('a[href*="company_1"]').exists()).toBe(true)
+  })
+
+  it('アンカー対象セクション #holding/#globalAction/#vin/#group_01 が存在', () => {
+    const w = mount(CompanyPage, opts)
+    for (const id of ['#holding', '#globalAction', '#vin', '#group_01']) {
+      expect(w.find(id).exists()).toBe(true)
+    }
+  })
+})

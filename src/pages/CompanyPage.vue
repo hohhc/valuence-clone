@@ -1,8 +1,10 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 import SplitReveal from '../components/ui/SplitReveal.vue'
 import GlobalActionSection from '../components/sections/GlobalActionSection.vue'
 import NumbersSection from '../components/sections/NumbersSection.vue'
 import { asset } from '../data/assets'
+import { COMPANY_NAV, DIRECTORS, GROUP_COMPANIES, type Director } from '../data/company'
 
 const profile: [string, string][] = [
   ['社名', 'バリュエンスホールディングス株式会社 ／ Valuence Holdings Inc.'],
@@ -18,19 +20,6 @@ const profile: [string, string][] = [
   ['売上高', '連結：84,841百万円（2025年8月期）'],
   ['関連会社', '株式会社南葛SC'],
   ['主要取引銀行', '株式会社三菱UFJ銀行／株式会社三井住友銀行／株式会社みずほ銀行／株式会社りそな銀行'],
-]
-
-const directors = [
-  ['嵜本 晋輔', 'Shinsuke Sakimoto', '代表取締役社長 CEO', 'dir_shinsuke_sakimoto.webp'],
-  ['六車 進', 'Susumu Muguruma', '取締役 CFO', 'dir_susumu_muguruma.webp'],
-  ['佐藤 慎一郎', 'Shinichiro Sato', '取締役', 'dir_shinichiro_sato.webp'],
-  ['冨田 光俊', 'Mitsutoshi Tomita', '取締役', 'dir_mitsutoshi_tomita.webp'],
-  ['髙見 健多', 'Kenta Takami', '取締役', 'dir_kenta_takami.webp'],
-  ['夫馬 賢治', 'Kenji Fuma', '社外取締役', 'dir_kenji_fuma.webp'],
-  ['平原 依文', 'Ibun Hirahara', '社外取締役', 'dir_ibun_hirahara.webp'],
-  ['蒲地 正英', 'Masahide Kamachi', '社外取締役', 'dir_masahide_kamachi.webp'],
-  ['後藤 高志', 'Takashi Goto', '社外取締役', 'dir_takashi_goto.webp'],
-  ['小林 美奈', 'Mina Kobayashi', '常勤監査役', ''],
 ]
 
 const history: [string, string][] = [
@@ -52,12 +41,9 @@ const history: [string, string][] = [
   ['2004', '6月 ブランドリユース1号店「ナンバdeなんぼ屋」オープン'],
 ]
 
-const groups = [
-  { name: 'バリュエンスジャパン株式会社', img: 'img_13.webp', offices: [['Tokyo Head Office', '〒107-0062 東京都港区南青山5-6-19 MA5'], ['Tokyo Samezu Office', '〒140-0012 東京都品川区勝島1-1-1 東京SRC A棟8階'], ['Osaka Office', '〒530-0011 大阪府大阪市北区大深町4-20 グランフロント大阪 タワーA 16階']] },
-  { name: 'ALLU Hong Kong Limited', img: 'img_14.webp', note: '子会社', offices: [['Head Office', 'Hong Kong']] },
-  { name: 'バリュエンステクノロジーズ株式会社', img: 'img_15.webp', offices: [['Tokyo Head Office', '〒107-0062 東京都港区南青山5-6-19 MA5']] },
-  { name: 'バリュエンスベンチャーズ株式会社', img: 'img_16.webp', offices: [['Tokyo Head Office', '〒107-0062 東京都港区南青山5-6-19 MA5']] },
-]
+const selected = ref<Director | null>(null)
+const open = (d: Director) => (selected.value = d)
+const close = () => (selected.value = null)
 </script>
 
 <template>
@@ -71,8 +57,15 @@ const groups = [
       </div>
     </section>
 
+    <!-- 企業内アンカーナビ（menuSection / sticky） -->
+    <nav class="sticky top-[72px] z-30 border-y border-black/10 bg-white/90 backdrop-blur">
+      <div class="container-val flex flex-wrap gap-x-7 gap-y-2 py-4 text-[12px] text-val-gray">
+        <a v-for="n in COMPANY_NAV" :key="n.href" :href="n.href" class="transition-colors hover:text-val-green">{{ n.label }}</a>
+      </div>
+    </nav>
+
     <!-- Corporate Information -->
-    <section id="corporate" class="bg-white py-[88px] md:py-[140px]">
+    <section id="holding" class="bg-white py-[88px] md:py-[140px]">
       <div class="container-val">
         <h3 class="text-[32px] font-bold leading-none tracking-tight text-val-black"><SplitReveal text="Corporate Information" /></h3>
         <h2 class="mt-3 text-[14px] font-medium text-val-black">会社情報</h2>
@@ -102,20 +95,43 @@ const groups = [
       </div>
     </section>
 
-    <!-- Directors -->
+    <!-- Directors（クリックでモーダル） -->
     <section id="directors" class="bg-white py-[88px] md:py-[140px]">
       <div class="container-val">
         <h3 class="text-[32px] font-bold leading-none tracking-tight text-val-black"><SplitReveal text="Directors" /></h3>
         <h2 class="mt-3 text-[14px] font-medium text-val-black">役員紹介</h2>
         <div class="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
-          <div v-for="d in directors" :key="d[1]">
-            <div class="aspect-[360/450] overflow-hidden rounded-sm bg-[#e7e7e2] bg-cover bg-center" :style="d[3] ? { backgroundImage: `url(${asset(d[3])})` } : {}" />
-            <p class="mt-3 text-xs text-val-gray">{{ d[2] }}</p>
-            <h2 class="text-[12px] font-bold text-val-black">{{ d[0] }} {{ d[1] }}</h2>
-          </div>
+          <button v-for="d in DIRECTORS" :key="d.en" data-director type="button" class="group text-left" @click="open(d)">
+            <div class="aspect-[360/450] overflow-hidden rounded-sm bg-[#e7e7e2] bg-cover bg-center transition-opacity group-hover:opacity-90" :style="d.img ? { backgroundImage: `url(${asset(d.img)})` } : {}" />
+            <p class="mt-3 text-xs text-val-gray">{{ d.role }}</p>
+            <h2 class="text-[12px] font-bold text-val-black">{{ d.ja }} {{ d.en }}</h2>
+          </button>
         </div>
       </div>
     </section>
+
+    <!-- 役員モーダル -->
+    <Teleport to="body">
+      <div v-if="selected" data-director-modal class="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto bg-black/60 p-4 md:p-10" @click.self="close">
+        <div class="relative my-auto w-full max-w-[820px] bg-white p-6 md:p-12">
+          <button type="button" class="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-black/20 text-val-black transition-transform hover:scale-110" aria-label="閉じる" @click="close">×</button>
+          <div class="grid gap-8 md:grid-cols-[260px_1fr]">
+            <div class="aspect-[360/450] overflow-hidden rounded-sm bg-[#e7e7e2] bg-cover bg-center" :style="selected.img ? { backgroundImage: `url(${asset(selected.img)})` } : {}" />
+            <div>
+              <p class="text-xs text-val-gray">{{ selected.role }}</p>
+              <h2 class="mt-1 text-[24px] font-bold text-val-black">{{ selected.ja }}</h2>
+              <p class="text-sm text-val-gray">{{ selected.en }}</p>
+              <dl class="mt-6 space-y-2 border-t border-black/10 pt-6 text-[13px] leading-[1.7]">
+                <div v-for="([date, text], i) in selected.bio" :key="i" class="flex flex-col gap-1 sm:flex-row sm:gap-4">
+                  <dt class="shrink-0 font-medium text-val-black sm:w-[100px]">{{ date }}</dt>
+                  <dd class="text-val-muted">{{ text }}</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </Teleport>
 
     <!-- History -->
     <section id="history" class="bg-[#f7f7f5] py-[88px] md:py-[140px]">
@@ -131,25 +147,56 @@ const groups = [
       </div>
     </section>
 
-    <GlobalActionSection />
-    <NumbersSection />
+    <div id="globalAction"><GlobalActionSection /></div>
+    <div id="vin"><NumbersSection /></div>
 
-    <!-- Group (with offices) -->
+    <!-- Group（ブランドロゴ＋拠点Maps＋Contactピル） -->
     <section id="group" class="bg-white py-[88px] md:py-[140px]">
       <div class="container-val">
         <h2 class="text-[32px] font-bold leading-none tracking-tight text-val-black"><SplitReveal text="Group" /></h2>
         <p class="mt-3 text-sm font-medium text-val-gray">グループ会社</p>
-        <div class="mt-10 space-y-12">
-          <div v-for="g in groups" :key="g.name" class="grid gap-6 md:grid-cols-[360px_1fr] md:gap-12">
-            <div class="aspect-[16/10] overflow-hidden rounded-sm bg-[#231815] bg-cover bg-center" :style="{ backgroundImage: `url(${asset(g.img)})` }" />
-            <div>
-              <h2 class="text-[14px] font-medium text-val-black">{{ g.name }}</h2>
-              <h3 v-if="g.note" class="mt-1 text-[14px] font-medium text-val-black">{{ g.note }}</h3>
-              <div class="mt-4 space-y-5">
-                <div v-for="o in g.offices" :key="o[0]">
-                  <h2 class="text-[22px] font-medium text-val-black">{{ o[0] }}</h2>
-                  <p class="mt-1 text-sm leading-relaxed text-val-muted">{{ o[1] }}</p>
-                </div>
+
+        <!-- グループ集合写真 -->
+        <div class="reveal-img mt-10 aspect-[1200/497] w-full overflow-hidden rounded-sm bg-cover bg-center" v-reveal :style="{ backgroundImage: `url(${asset('img_55.webp')})` }" />
+
+        <!-- グループサブナビ -->
+        <div class="mt-10 flex flex-wrap gap-x-6 gap-y-2 border-y border-black/10 py-4 text-[13px] text-val-gray">
+          <a v-for="g in GROUP_COMPANIES" :key="g.id" :href="`#${g.id}`" class="transition-colors hover:text-val-green">{{ g.name }}</a>
+        </div>
+
+        <div class="mt-12 space-y-20">
+          <div v-for="g in GROUP_COMPANIES" :id="g.id" :key="g.id" class="scroll-mt-[140px]">
+            <div class="flex flex-col gap-3 border-b border-black/10 pb-6 md:flex-row md:items-end md:justify-between">
+              <img :src="asset(g.logo)" :alt="g.name" class="h-9 w-auto object-contain" />
+              <router-link :to="`/contact?${g.contactQuery}`" class="btn-pill h-[40px] w-[160px] border border-val-black text-[12px] text-val-black transition-colors hover:bg-val-black hover:text-white">お問い合わせ</router-link>
+            </div>
+            <p class="mt-6 max-w-3xl leading-[2] text-val-muted">{{ g.description }}</p>
+
+            <!-- ブランドロゴ -->
+            <div v-if="g.brandLogos.length" class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-6">
+              <img v-for="b in g.brandLogos" :key="b" data-brand-logo :src="asset(b)" alt="" class="h-7 w-auto object-contain md:h-8" />
+            </div>
+
+            <!-- 子会社 -->
+            <div v-if="g.subsidiaries" class="mt-8">
+              <h3 class="text-[14px] font-bold text-val-black">子会社</h3>
+              <ul class="mt-3 flex flex-wrap gap-x-8 gap-y-1 text-sm text-val-muted">
+                <li v-for="s in g.subsidiaries" :key="s">{{ s }}</li>
+              </ul>
+            </div>
+
+            <!-- 拠点（Google Maps） -->
+            <div class="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+              <div v-for="o in g.offices" :key="o.name">
+                <h3 class="text-[18px] font-medium text-val-black">{{ o.name }}</h3>
+                <p class="mt-1 text-sm leading-relaxed text-val-muted">{{ o.address }}</p>
+                <iframe
+                  :src="o.map"
+                  class="mt-3 aspect-[4/3] w-full rounded-sm border-0"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  :title="`${g.name} ${o.name} 地図`"
+                />
               </div>
             </div>
           </div>
