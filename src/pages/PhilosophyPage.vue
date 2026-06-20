@@ -10,6 +10,7 @@ const pillars = [
     en: 'Purpose',
     sub: '私たちの世界に対しての存在意義',
     title: '地球、そして私たちのために\n循環をデザインする。',
+    body: '「Circular Design」\n人と地球がともに豊かに、幸せでありつづける、循環型の事業活動をデザインすることです。\nそれは、誰かの不要なモノを、次に必要とする人につないでいくこと。そして、お客さまにモノの廃棄を抑制することで気づきを与え、共感を得て、社会課題をお客さまと共に解決するための事業をデザインしていくことです。',
     img: 'philosophy-img_04.webp',
     aspect: '446 / 623',
     layout: 'imgLeft',
@@ -18,6 +19,7 @@ const pillars = [
     en: 'Mission',
     sub: '私たちの使命',
     title: '大切なことにフォーカスして\n生きる人を増やす',
+    body: 'グローバリゼーションには、光と影があります。経済が発展すると同時に、貧困、環境破壊、格差の拡大、超高齢社会など、日本だけではなく世界で起こるさまざまな問題が、私たちに問いかけます。\n\n「人生において、本当に大切なものは何か？」私たちは、物質的な豊かさだけではなく、一人ひとりの生き方の豊かさを追求する、「大切なことにフォーカスして生きる」ことが、これからの世界の幸せに繋がると考えています。',
     img: 'philosophy-img_05.webp',
     aspect: '796 / 524',
     layout: 'imgRight',
@@ -26,6 +28,7 @@ const pillars = [
     en: 'Core Value',
     sub: '私たちが提供する価値',
     title: '本当の豊かさを問い、\n可能性を広げるアクションを。',
+    body: 'お客さまに提供する、私たちの核となる価値や信念。',
     img: 'philosophy-img_06.webp',
     aspect: '658 / 447',
     layout: 'imgLeft',
@@ -138,11 +141,15 @@ const valueMind = [
             />
           </div>
           <div :class="p.layout === 'imgRight' ? 'md:order-1' : ''">
-            <div class="flex h-[128px] w-[128px] items-center justify-center rounded-full text-center text-white philo-badge">
+            <div
+              class="flex items-center justify-center rounded-full text-center text-white philo-badge"
+              :class="p.en === 'Core Value' ? 'h-[169px] w-[169px]' : 'h-[128px] w-[128px]'"
+            >
               <h3 class="text-[16px] font-semibold">{{ p.en }}</h3>
             </div>
             <h2 class="mt-6 text-[12px] font-medium text-[#3ca96c]">{{ p.sub }}</h2>
             <h3 class="mt-3 whitespace-pre-line text-[24px] font-medium leading-[1.5] text-val-black md:text-[28px]">{{ p.title }}</h3>
+            <p v-if="p.body" data-pillar-body class="mt-6 max-w-[520px] whitespace-pre-line text-[14px] leading-[2] text-val-muted">{{ p.body }}</p>
           </div>
         </div>
       </div>
