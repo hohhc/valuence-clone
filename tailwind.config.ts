@@ -25,6 +25,26 @@ export default {
       maxWidth: {
         container: '1140px',
       },
+      // 本家セクション縦リズム実測トークン（u-mb*/u-pb*/u-pt* / menuSection）
+      spacing: {
+        'val-4': '4px',
+        'val-40': '40px',
+        'val-72': '72px',
+        'val-76': '76px',
+        'val-80': '80px',
+        'val-90': '90px',
+        'val-100': '100px',
+        'val-140': '140px',
+        'val-148': '148px',
+        'val-152': '152px',
+        'val-164': '164px',
+        'val-168': '168px',
+        'val-172': '172px',
+        'val-176': '176px',
+        'val-188': '188px',
+        'val-200': '200px',
+        'val-272': '272px',
+      },
       transitionTimingFunction: {
         'power2-inout': 'cubic-bezier(0.645, 0.045, 0.355, 1)',
       },

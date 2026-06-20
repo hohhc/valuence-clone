@@ -1,8 +1,17 @@
 import { onMounted, onBeforeUnmount, type Ref } from 'vue'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { CustomEase } from 'gsap/CustomEase'
 
-gsap.registerPlugin(ScrollTrigger)
+gsap.registerPlugin(ScrollTrigger, CustomEase)
+
+// 本家 .way の transition: cubic-bezier(0.645,0.045,0.355,1)（= easeInOutCubic）
+const WAY_EASE = 'wayEase'
+CustomEase.create(WAY_EASE, 'M0,0 C0.645,0.045 0.355,1 1,1')
+
+// 本家 .way 実測値: translateY(10px)→0 / offset70% で発火 / 1s
+const WAY_Y = 10
+const WAY_START = 'top 70%'
 
 const prefersReducedMotion = (): boolean =>
   typeof window !== 'undefined' &&
@@ -23,14 +32,14 @@ export function useScrollReveal() {
     }
     const tween = gsap.fromTo(
       target,
-      { opacity: 0, y: opts.y ?? 40 },
+      { opacity: 0, y: opts.y ?? WAY_Y },
       {
         opacity: 1,
         y: 0,
         duration: 1,
         delay: opts.delay ?? 0,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: target, start: 'top 85%' },
+        ease: WAY_EASE,
+        scrollTrigger: { trigger: target, start: WAY_START },
       },
     )
     if (tween.scrollTrigger) triggers.push(tween.scrollTrigger)
@@ -44,14 +53,14 @@ export function useScrollReveal() {
     }
     const tween = gsap.fromTo(
       els,
-      { opacity: 0, y: opts.y ?? 40 },
+      { opacity: 0, y: opts.y ?? WAY_Y },
       {
         opacity: 1,
         y: 0,
-        duration: 0.9,
-        ease: 'power3.out',
+        duration: 1,
+        ease: WAY_EASE,
         stagger: opts.stagger ?? 0.12,
-        scrollTrigger: { trigger: els[0], start: 'top 85%' },
+        scrollTrigger: { trigger: els[0], start: WAY_START },
       },
     )
     if (tween.scrollTrigger) triggers.push(tween.scrollTrigger)
