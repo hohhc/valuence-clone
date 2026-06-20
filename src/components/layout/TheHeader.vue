@@ -7,11 +7,11 @@ import { NAV_ITEMS } from './navItems'
 
 const { scrolled, hidden } = useHeaderScroll()
 const route = useRoute()
-const lang = ref<'JP' | 'EN'>('JP')
 const mobileOpen = ref(false)
 const openMenu = ref<string | null>(null)
 
-const toggleLang = () => (lang.value = lang.value === 'JP' ? 'EN' : 'JP')
+// 言語切替: JP=clone(/) / EN=本家英語サイト（clone未再現のため外部）
+const EN_URL = 'https://www.valuence.inc/en/'
 
 // トップページのみヒーロー上で透過。下層ページは常にソリッド(可読性のため)。
 const isHome = computed(() => route.path === '/')
@@ -60,10 +60,11 @@ const darkText = computed(() => solid.value)
         >
           Contact
         </router-link>
-        <button class="hidden text-[12px] font-semibold tracking-widest md:block" :class="darkText ? 'text-val-black' : 'text-white'" @click="toggleLang">
-          {{ lang === 'JP' ? 'JP' : 'EN' }} <span class="opacity-40">|</span>
-          <span class="opacity-40">{{ lang === 'JP' ? 'EN' : 'JP' }}</span>
-        </button>
+        <div class="hidden items-center gap-1 text-[12px] font-semibold tracking-widest md:flex" :class="darkText ? 'text-val-black' : 'text-white'">
+          <router-link to="/" aria-label="日本語">JP</router-link>
+          <span class="opacity-40">|</span>
+          <a :href="EN_URL" target="_blank" rel="noopener" class="opacity-50 transition-opacity hover:opacity-100" aria-label="English">EN</a>
+        </div>
         <button class="hidden md:block" :class="darkText ? 'text-val-black' : 'text-white'" aria-label="検索">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></svg>
         </button>
