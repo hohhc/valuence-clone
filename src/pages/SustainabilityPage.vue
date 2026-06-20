@@ -1,18 +1,29 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import SplitReveal from '../components/ui/SplitReveal.vue'
 import ArrowLink from '../components/ui/ArrowLink.vue'
 import { asset } from '../data/assets'
+import { SUB_NAV as subNav, INDICATOR_ROWS, STAKEHOLDER_ROWS, POLICY_GROUPS as policies } from '../data/sustainability'
 
-// 本家準拠: ヒーロー直下のサブナビ
-const subNav = [
-  ['Sustainability News', '#news'],
-  ['Message', '#message'],
-  ['Key Themes and Our Aim to be', '#themes'],
-  ['Materiality and its Process of Identification', '#materiality'],
-  ['Indicators, targets and their progress', '#indicators'],
-  ['Value Creation Story', '#vcs'],
-  ['Basic Policy', '#basic-policy'],
-]
+// 指標テーブル: 重点テーマ／マテリアリティ列を rowspan で結合（本家どおり）。
+// themeRowspan/matRowspan が 0 の行はそのセルを描画しない。
+const indicatorRows = computed(() => {
+  const rows = INDICATOR_ROWS.map((r) => ({ ...r, themeRowspan: 0, matRowspan: 0 }))
+  for (let i = 0; i < rows.length; i++) {
+    const prev = rows[i - 1]
+    if (i === 0 || rows[i].theme !== prev.theme) {
+      let n = 1
+      while (i + n < rows.length && rows[i + n].theme === rows[i].theme) n++
+      rows[i].themeRowspan = n
+    }
+    if (i === 0 || rows[i].materiality !== prev.materiality || rows[i].theme !== prev.theme) {
+      let n = 1
+      while (i + n < rows.length && rows[i + n].materiality === rows[i].materiality && rows[i + n].theme === rows[i].theme) n++
+      rows[i].matRowspan = n
+    }
+  }
+  return rows
+})
 
 // Sustainability News（実データ）
 const news = [
@@ -55,13 +66,6 @@ const esg = [
   { en: 'Environment', kv: 'kv_30.webp', body: 'バリュエンスグループは循環型経済への移行、気候変動の抑制、自然との共生を環境課題と認識し、環境基本方針を定めました。さらに、リユースによる環境フットプリントの削減貢献量を可視化した「Resale Impact」の開発や国内外イニシアチブへの加盟、2030年までのカーボンニュートラル実現に向けた活動など、脱炭素と環境負荷の低減に取り組んでいます。', mb: 'u-mb8' },
   { en: 'Social', kv: 'kv_31.webp', body: 'バリュエンスグループの理念および中期ビジョンの達成に向けて、人材の専門性の強化と組織の多様性の確保に取り組み、人材の価値を最大限に引き出すことは、バリュエンスにとって最も重要な経営課題の一つであると考えています。「労働安全衛生と従業員のウェルビーイング」「人材獲得・定着・人材開発」「DEIB」を人的資本に関するマテリアリティとして、さまざまな取り組みを推進しています。', mb: 'u-mb8' },
   { en: 'Governance', kv: 'kv_32.webp', body: 'バリュエンスグループは、コーポレートガバナンスの充実、強化を重要課題の１つとして掲げており、各種方針のもと、経営の効率性、透明性を高め、迅速かつ公正な意思決定を確保し、持続的な企業価値向上を目指しています。', mb: 'u-mb140' },
-]
-
-// 基本方針（円＋ポリシー名）
-const policies = [
-  { en: 'Environment', ja: '環境', items: ['環境基本方針'] },
-  { en: 'Social', ja: '社会', items: ['ダイバーシティポリシー', '人材育成方針', '社会貢献活動方針', 'カスタマーハラスメントに対する基本方針', '責任あるマーケティング方針'] },
-  { en: 'Governance', ja: 'ガバナンス', items: ['コーポレート・ガバナンス基本方針', '社外取締役の独立性判断基準', '内部統制システムの基本方針', 'サプライヤー行動規範', '情報セキュリティポリシー'] },
 ]
 
 // イニシアチブ（実データ）
@@ -112,7 +116,7 @@ const community = [
     </nav>
 
     <!-- SUSTAINABILITY NEWS -->
-    <section id="news" class="bg-white pt-[90px]">
+    <section id="sustainabilityNews" class="bg-white pt-[90px]">
       <div class="container-val">
         <div class="flex items-end justify-between">
           <h2 class="text-[32px] font-bold leading-[32px] text-val-black"><SplitReveal text="Sustainability News" /></h2>
@@ -166,7 +170,7 @@ const community = [
     </section>
 
     <!-- KEY THEMES AND OUR AIM TO BE -->
-    <section id="themes" class="bg-white pt-[200px]">
+    <section id="keyThemes" class="bg-white pt-[200px]">
       <div class="container-val">
         <h3 class="text-[32px] font-bold leading-[32px] text-val-black"><SplitReveal text="Key Themes and Our Aim to be" /></h3>
         <h2 class="mt-3 text-[14px] font-medium leading-[22px] text-val-black">重点テーマとめざす姿</h2>
@@ -201,7 +205,7 @@ const community = [
     </section>
 
     <!-- MATERIALITY AND ITS PROCESS OF IDENTIFICATION -->
-    <section id="materiality" class="bg-white pt-[200px]">
+    <section id="materialityProcess" class="bg-white pt-[200px]">
       <div class="container-val">
         <div class="grid items-center gap-12 lg:grid-cols-2">
           <div class="reveal-img aspect-square w-full max-w-[531px] overflow-hidden" v-reveal>
@@ -236,6 +240,37 @@ const community = [
         <p class="mt-8 leading-[2] text-val-muted">
           各マテリアリティに対して、評価指標および一部の数値目標を設定しました。数値目標は、新中期経営計画「To the Next Stage : For 2030 Revival Vision」実行年である2027年と、「Circular Design Company」の実現年である2030年をターゲットにしています。各重点テーマの分科会責任者の管理のもと、関連部門は設定された指標と目標に基づいて活動計画を策定し、ESG施策を実行・推進します。各目標の進捗や達成状況については、ESG推進委員会で毎月確認し、取締役会に報告することで、PDCAサイクルを着実に回しています。
         </p>
+
+        <!-- 指標データテーブル（横スクロール / pinch-zoom 相当）。重点テーマ・マテリアリティは rowspan 結合 -->
+        <div class="mt-12 w-full overflow-x-auto">
+          <table class="w-full min-w-[1100px] border-collapse text-left text-[12px] leading-[1.6] text-val-black">
+            <thead>
+              <tr class="bg-[#f1f8f3] text-[11px] font-bold">
+                <th class="border border-black/10 p-3 align-middle">重点テーマ</th>
+                <th class="border border-black/10 p-3 align-middle">マテリアリティ</th>
+                <th class="border border-black/10 p-3 align-middle">指標</th>
+                <th class="border border-black/10 p-3 align-middle">中期目標<br />（FY27）</th>
+                <th class="border border-black/10 p-3 align-middle">目標<br />（FY30）</th>
+                <th class="border border-black/10 p-3 align-middle">FY24実績</th>
+                <th class="border border-black/10 p-3 align-middle">FY25実績</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="(r, idx) in indicatorRows" :key="idx" class="align-top">
+                <th v-if="r.themeRowspan" :rowspan="r.themeRowspan" scope="rowgroup" class="border border-black/10 bg-[#fafcfb] p-3 text-left align-top text-[12px] font-bold">{{ r.theme }}</th>
+                <th v-if="r.matRowspan" :rowspan="r.matRowspan" scope="rowgroup" class="border border-black/10 p-3 text-left align-top text-[12px] font-medium">{{ r.materiality }}</th>
+                <td class="border border-black/10 p-3">{{ r.indicator }}</td>
+                <td class="border border-black/10 p-3 text-center">{{ r.fy27 }}</td>
+                <td class="border border-black/10 p-3 text-center">{{ r.fy30 }}</td>
+                <td class="border border-black/10 p-3">{{ r.fy24 }}</td>
+                <td class="border border-black/10 p-3">{{ r.fy25 }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-4 text-[11px] leading-[1.8] text-val-gray">
+          ※1 Resale Impact（GHG排出削減貢献量） ※2 買取顧客リピーター比率 ※3 女性管理職比率 ※4 男女間賃金格差 ※5 プラスチック梱包材におけるリサイクル素材使用比率 ※6 水使用量・排水量把握状況
+        </p>
       </div>
     </section>
 
@@ -261,11 +296,10 @@ const community = [
     <section id="vcs" class="bg-white pt-[200px]">
       <div class="container-val">
         <div class="relative mx-auto aspect-square w-full max-w-[760px]">
-          <!-- 回転リング（循環の表現・reduced-motionで停止） -->
-          <div class="vcs-ring pointer-events-none absolute inset-[7%] rounded-full border border-dashed border-val-green/30" aria-hidden="true" />
-          <div class="vcs-ring pointer-events-none absolute inset-[7%] rounded-full" aria-hidden="true" style="animation-duration: 90s">
-            <span class="absolute -top-[6px] left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border-r-2 border-t-2 border-val-green/50" />
-          </div>
+          <!-- 本家の有機ペンタゴン: 5イラストを緑曲線で連結（破線回転リングは本家に無いため撤去） -->
+          <svg class="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <polygon points="50,12 86,40 73,84 27,84 14,40" stroke="rgba(0,136,63,0.35)" stroke-width="0.6" stroke-dasharray="2 2" fill="none" />
+          </svg>
 
           <!-- 中心タイトル -->
           <div class="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 text-center">
@@ -289,15 +323,32 @@ const community = [
     </section>
 
     <!-- STAKEHOLDER ENGAGEMENT -->
-    <section class="bg-white pt-[200px]">
+    <section id="stakeholderEngagement" class="bg-white pt-[200px]">
       <div class="container-val">
         <h1 class="text-[32px] font-bold leading-[32px] text-val-black"><SplitReveal text="Stakeholder engagement" /></h1>
         <h2 class="mt-3 text-[14px] font-medium leading-[22px] text-val-black">ステークホルダーエンゲージメント</h2>
         <p class="mt-8 max-w-4xl leading-[2] text-val-muted">
           バリュエンスグループは、一人ひとりの人生の選択肢が広がる価値を創出し、物質的価値の循環とともに心の豊かさが波及していく社会の実現を目指しています。しかし、これは私たちだけで実現できるものではありません。自社の利益を追求するだけでなく、多様なステークホルダーの皆さまと協働することではじめて実現できるものだと認識しています。こうした考えのもと、皆様の声を事業活動に反映させる体制を整え、各ステークホルダーの皆さまに対し、誠実さと透明性のあるエンゲージメントを実施してまいります。
         </p>
-        <div class="reveal-img mt-10 w-full max-w-[766px] overflow-hidden" v-reveal>
-          <img :src="asset('stakeholder-engagement_01.webp')" alt="" class="w-full" />
+
+        <!-- ステークホルダー・エンゲージメント表（8ステークホルダー） -->
+        <div class="mt-10 w-full overflow-x-auto">
+          <table class="w-full min-w-[820px] border-collapse text-left text-[12px] leading-[1.8] text-val-black">
+            <thead>
+              <tr class="bg-[#f1f8f3] text-[11px] font-bold">
+                <th class="border border-black/10 p-3 align-middle md:w-[18%]">ステークホルダー</th>
+                <th class="border border-black/10 p-3 align-middle md:w-[41%]">提供価値</th>
+                <th class="border border-black/10 p-3 align-middle md:w-[41%]">主な対話方法</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="s in STAKEHOLDER_ROWS" :key="s.stakeholder" class="align-top">
+                <th scope="row" class="border border-black/10 bg-[#fafcfb] p-3 text-left align-top text-[12px] font-bold">{{ s.stakeholder }}</th>
+                <td class="border border-black/10 p-3">{{ s.value }}</td>
+                <td class="border border-black/10 p-3">{{ s.dialogue }}</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
@@ -348,20 +399,23 @@ const community = [
     </section>
 
     <!-- BASIC POLICY -->
-    <section id="basic-policy" class="bg-white pb-[240px] pt-[180px]">
+    <section id="basicPolicy" class="bg-white pb-[240px] pt-[180px]">
       <div class="container-val">
         <h3 class="text-[32px] font-bold leading-[32px] text-val-black"><SplitReveal text="Basic Policy" /></h3>
         <h2 class="mt-3 text-[14px] font-medium leading-[22px] text-val-black">基本方針</h2>
         <div class="mt-12 grid gap-8 md:grid-cols-3">
           <div v-for="p in policies" :key="p.en" class="flex flex-col items-center text-center">
-            <div class="flex aspect-square w-full max-w-[280px] flex-col items-center justify-center rounded-full bg-[#f1f8f3] px-6">
-              <h2 v-if="p.en === 'Environment'" class="text-[12px] leading-[12px] text-val-black">環境</h2>
-              <h2 v-else-if="p.en === 'Social'" class="text-[12px] leading-[12px] text-val-black">社会</h2>
-              <h2 v-else class="text-[12px] leading-[12px] text-val-black">ガバナンス</h2>
-              <p class="mt-2 text-[20px] font-bold text-val-black">{{ p.en }}</p>
+            <div
+              class="flex aspect-square w-full max-w-[280px] flex-col items-center justify-center rounded-full bg-cover bg-center px-6 text-white"
+              :style="{ backgroundImage: `url(${asset('bg_09.png')})` }"
+            >
+              <h2 v-if="p.en === 'Environment'" class="text-[12px] leading-[12px]">環境</h2>
+              <h2 v-else-if="p.en === 'Social'" class="text-[12px] leading-[12px]">社会</h2>
+              <h2 v-else class="text-[12px] leading-[12px]">ガバナンス</h2>
+              <p class="mt-2 text-[20px] font-bold">{{ p.en }}</p>
               <ul class="mt-4 space-y-1.5">
                 <li v-for="it in p.items" :key="it">
-                  <a href="#" class="text-[12px] text-val-muted transition-colors hover:text-val-green">{{ it }}</a>
+                  <a href="#" class="text-[12px] text-white/90 transition-opacity hover:opacity-80">{{ it }}</a>
                 </li>
               </ul>
             </div>
@@ -371,7 +425,7 @@ const community = [
     </section>
 
     <!-- PROMOTION SYSTEM -->
-    <section class="bg-white pb-[224px]">
+    <section id="promotionSystem" class="bg-white pb-[224px]">
       <div class="container-val grid items-start gap-12 lg:grid-cols-2">
         <div>
           <h3 class="text-[32px] font-bold leading-[32px] text-val-black"><SplitReveal text="Promotion System" /></h3>
@@ -387,7 +441,7 @@ const community = [
     </section>
 
     <!-- COEXISTENCE AND CO-PROSPERITY WITH COMMUNITIES -->
-    <section class="bg-white pb-[200px]">
+    <section id="corporatePhilanthropy" class="bg-white pb-[200px]">
       <div class="container-val">
         <h3 class="text-[32px] font-bold leading-[32px] text-val-black"><SplitReveal text="Coexistence and co-prosperity with communities" /></h3>
         <h2 class="mt-3 text-[14px] font-medium leading-[22px] text-val-black">コミュニティとの共存共栄</h2>
@@ -410,7 +464,7 @@ const community = [
     </section>
 
     <!-- ESG DATA -->
-    <section class="esgDataSec bg-white py-[150px]">
+    <section id="esgData" class="esgDataSec bg-white py-[150px]">
       <div class="container-val">
         <h2 class="text-[32px] font-bold leading-none text-val-black"><SplitReveal text="ESG Data" /></h2>
         <p class="mt-6 leading-[2] text-val-muted">
