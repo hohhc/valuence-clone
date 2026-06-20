@@ -13,7 +13,7 @@ const scroller = ref<HTMLElement | null>(null)
   <section id="group" class="bg-white py-[60px] md:py-[84px]">
     <div class="container-val">
       <div class="flex items-center justify-between">
-        <h2 class="text-[32px] font-bold leading-none tracking-tight text-val-black"><SplitReveal text="Group" /></h2>
+        <h2 class="text-[30px] font-bold leading-none tracking-tight text-val-black"><SplitReveal text="Group" /></h2>
         <a href="#group" class="group/vm inline-block text-[12px] font-medium text-val-black">
           <span class="border-b border-val-black/70 pb-1 transition-colors group-hover/vm:border-val-green group-hover/vm:text-val-green">View More</span>
         </a>

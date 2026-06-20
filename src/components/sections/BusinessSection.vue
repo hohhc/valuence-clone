@@ -48,7 +48,7 @@ const vReveal = {
 <template>
   <section id="business" class="bg-white pt-[60px] pb-[84px] md:pt-[84px]">
     <div class="container-val">
-      <h2 class="text-[32px] font-bold leading-none tracking-tight text-val-black"><SplitReveal text="Business" /></h2>
+      <h2 class="text-[30px] font-bold leading-none tracking-tight text-val-black"><SplitReveal text="Business" /></h2>
       <p class="mt-6 max-w-2xl leading-[2] text-val-muted">
         「リユース」という言葉を、当たり前にする。そして、一人ひとりが大切なことにフォーカスできる社会へ。バリュエンスは8つの事業領域で価値の循環をデザインします。
       </p>
