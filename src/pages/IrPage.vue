@@ -69,8 +69,19 @@ const topics = [
           </div>
         </aside>
 
-        <!-- 右カラム: 株価カード + 大型画像カード + IR Topics -->
+        <!-- 右カラム: IR Topics先頭 → 株価 → 大型画像カード（本家並び） -->
         <div class="space-y-6">
+          <!-- IR Topics（本家は右カラム先頭） -->
+          <div class="mb-[176px]">
+            <h2 class="text-[32px] font-bold leading-none tracking-tight text-val-black">IR Topics</h2>
+            <div class="mt-6 divide-y divide-black/10 border-t border-black/10">
+              <a v-for="t in topics" :key="t.title" href="#" class="group flex flex-col gap-1 py-5 sm:flex-row sm:items-center sm:gap-8">
+                <time class="shrink-0 text-sm text-val-gray tabular-nums">{{ t.date }}</time>
+                <span class="text-[15px] text-val-black transition-colors group-hover:text-val-green">{{ t.title }}</span>
+              </a>
+            </div>
+          </div>
+
           <!-- Stock Price Information（ライブ株価 / 東証プライム 9270） -->
           <div class="relative block aspect-[1290/300] w-full overflow-hidden rounded-sm">
             <div class="absolute inset-0 bg-cover bg-center" :style="{ backgroundImage: `url(${asset('ir-img_03.webp')})` }" />
@@ -93,14 +104,15 @@ const topics = [
             </div>
           </div>
 
-          <!-- 大型画像カード（英字大 + 和文 14px/600 白） -->
+          <!-- 大型画像カード（英字大 + 和文 14px/600 白）。捏造scale-105は撤去、reveal入場 -->
           <a
             v-for="c in cards"
             :key="c.ja"
             href="#"
-            class="group relative block aspect-[1290/300] w-full overflow-hidden rounded-sm"
+            v-reveal
+            class="reveal-img group relative block aspect-[1290/300] w-full overflow-hidden rounded-sm"
           >
-            <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" :style="{ backgroundImage: `url(${asset(c.img)})` }" />
+            <div class="absolute inset-0 bg-cover bg-center" :style="{ backgroundImage: `url(${asset(c.img)})` }" />
             <div class="absolute inset-0 bg-black/40 transition-colors group-hover:bg-black/50" />
             <div class="absolute inset-0 flex flex-col justify-center px-8 md:px-12">
               <p class="text-[34px] font-bold leading-none text-white/95 md:text-[44px]">{{ c.en }}</p>
@@ -111,17 +123,6 @@ const topics = [
               <svg width="14" height="8" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 4h13M10 1l3 3-3 3" /></svg>
             </span>
           </a>
-
-          <!-- IR Topics -->
-          <div class="pt-8">
-            <h2 class="text-[32px] font-bold leading-none tracking-tight text-val-black">IR Topics</h2>
-            <div class="mt-6 divide-y divide-black/10 border-t border-black/10">
-              <a v-for="t in topics" :key="t.title" href="#" class="group flex flex-col gap-1 py-5 sm:flex-row sm:items-center sm:gap-8">
-                <time class="shrink-0 text-sm text-val-gray tabular-nums">{{ t.date }}</time>
-                <span class="text-[15px] text-val-black transition-colors group-hover:text-val-green">{{ t.title }}</span>
-              </a>
-            </div>
-          </div>
         </div>
       </div>
     </section>
