@@ -1,0 +1,708 @@
+- generic [ref=e3]:
+  - generic [ref=e5]: Valuence
+  - banner [ref=e6]:
+    - generic [ref=e7]:
+      - link "Valuence Circular Design Company" [ref=e8] [cursor=pointer]:
+        - /url: /
+        - img [ref=e9]
+      - generic [ref=e13]:
+        - navigation [ref=e14]:
+          - link "Company" [ref=e16] [cursor=pointer]:
+            - /url: /company
+          - link "Philosophy" [ref=e18] [cursor=pointer]:
+            - /url: /philosophy
+          - link "Business" [ref=e20] [cursor=pointer]:
+            - /url: /business
+          - link "News" [ref=e22] [cursor=pointer]:
+            - /url: /news
+          - link "IR" [ref=e24] [cursor=pointer]:
+            - /url: /ir
+          - link "Sustainability" [ref=e26] [cursor=pointer]:
+            - /url: /sustainability
+          - link "Recruit" [ref=e28] [cursor=pointer]:
+            - /url: /recruit
+        - generic [ref=e29]:
+          - link "Contact" [ref=e30] [cursor=pointer]:
+            - /url: /contact
+          - generic [ref=e31]:
+            - link "日本語" [ref=e32] [cursor=pointer]:
+              - /url: /
+              - text: JP
+            - generic [ref=e33]: "|"
+            - link "English" [ref=e34] [cursor=pointer]:
+              - /url: https://www.valuence.inc/en/
+              - text: EN
+          - button "検索" [ref=e35] [cursor=pointer]:
+            - img [ref=e36]
+  - main [ref=e39]:
+    - generic [ref=e41]:
+      - generic [ref=e42]:
+        - generic [ref=e43]:
+          - img "Circular Design 1" [ref=e44]
+          - img "Circular Design 2" [ref=e45]
+          - img "Circular Design 3" [ref=e46]
+        - generic [ref=e48]:
+          - heading "We are Circular Design Company" [level=1] [ref=e49]:
+            - text: We are
+            - text: Circular Design Company
+          - paragraph [ref=e50]: 幸せがめぐる、デザインを。人生に、地球に。
+          - link "Contact" [ref=e51] [cursor=pointer]:
+            - /url: "#contact"
+        - generic [ref=e52]:
+          - paragraph [ref=e53]: Sunday
+          - generic [ref=e54]:
+            - generic [ref=e55]: 21 June 2026
+            - generic [ref=e57]: 06 45 AM
+        - generic [ref=e58]:
+          - button "スライド1" [ref=e59] [cursor=pointer]
+          - button "スライド2" [ref=e60] [cursor=pointer]
+          - button "スライド3" [ref=e61] [cursor=pointer]
+      - generic [ref=e65]:
+        - heading "C i r c u l a r D e s i g n f o r t h e E a r t h a n d U s" [level=2] [ref=e66]:
+          - generic [ref=e67]:
+            - generic [ref=e68]:
+              - generic [ref=e69]: C
+              - generic [ref=e70]: i
+              - generic [ref=e71]: r
+              - generic [ref=e72]: c
+              - generic [ref=e73]: u
+              - generic [ref=e74]: l
+              - generic [ref=e75]: a
+              - generic [ref=e76]: r
+              - generic [ref=e78]: D
+              - generic [ref=e79]: e
+              - generic [ref=e80]: s
+              - generic [ref=e81]: i
+              - generic [ref=e82]: g
+              - generic [ref=e83]: "n"
+            - generic [ref=e84]:
+              - generic [ref=e85]: f
+              - generic [ref=e86]: o
+              - generic [ref=e87]: r
+              - generic [ref=e89]: t
+              - generic [ref=e90]: h
+              - generic [ref=e91]: e
+              - generic [ref=e93]: E
+              - generic [ref=e94]: a
+              - generic [ref=e95]: r
+              - generic [ref=e96]: t
+              - generic [ref=e97]: h
+              - generic [ref=e99]: a
+              - generic [ref=e100]: "n"
+              - generic [ref=e101]: d
+              - generic [ref=e103]: U
+              - generic [ref=e104]: s
+        - paragraph [ref=e105]: 地球、そして私たちのために 循環をデザインする
+        - paragraph [ref=e106]: 私たちは、循環型社会における重要な取組みの一つであるリユースを事業の中核に据え、持続可能な世界の実現を目指しております。
+        - link "Our Philosophy" [ref=e107] [cursor=pointer]:
+          - /url: "#philosophy"
+          - generic [ref=e108]: Our Philosophy
+    - generic [ref=e113]:
+      - heading "B u s i n e s s" [level=2] [ref=e114]:
+        - generic [ref=e116]:
+          - generic [ref=e117]: B
+          - generic [ref=e118]: u
+          - generic [ref=e119]: s
+          - generic [ref=e120]: i
+          - generic [ref=e121]: "n"
+          - generic [ref=e122]: e
+          - generic [ref=e123]: s
+          - generic [ref=e124]: s
+      - paragraph [ref=e125]: 「リユース」という言葉を、当たり前にする。そして、一人ひとりが大切なことにフォーカスできる社会へ。バリュエンスは8つの事業領域で価値の循環をデザインします。
+      - navigation [ref=e126]:
+        - link "Purchasing" [ref=e127] [cursor=pointer]:
+          - /url: "#business-purchasing"
+        - link "Retail" [ref=e128] [cursor=pointer]:
+          - /url: "#business-retail"
+        - link "Auction" [ref=e129] [cursor=pointer]:
+          - /url: "#business-auction"
+        - link "Repair" [ref=e130] [cursor=pointer]:
+          - /url: "#business-repair"
+        - link "Real Estate" [ref=e131] [cursor=pointer]:
+          - /url: "#business-realEstate"
+        - link "Cars" [ref=e132] [cursor=pointer]:
+          - /url: "#business-cars"
+        - link "Technologies" [ref=e133] [cursor=pointer]:
+          - /url: "#business-technologies"
+        - link "Sports" [ref=e134] [cursor=pointer]:
+          - /url: "#business-sports"
+      - generic [ref=e135]:
+        - generic [ref=e136]:
+          - generic [ref=e137]: 買取事業
+          - generic: Purchasing(3)
+          - link "View More" [ref=e138] [cursor=pointer]:
+            - /url: "#business"
+        - generic [ref=e139]:
+          - article [ref=e140] [cursor=pointer]:
+            - generic [ref=e141]:
+              - img "NANBOYA" [ref=e142]
+              - img "NANBOYA logo"
+            - heading "NANBOYA" [level=4] [ref=e144]
+            - paragraph [ref=e145]: 不要になったモノを捨てるのではなく、次に必要な方へとつなげる。日本、そして世界各国で、リユースによるサステナブルなライフスタイルを提案します。
+          - article [ref=e146] [cursor=pointer]:
+            - generic [ref=e147]:
+              - img "BRAND CONCIER" [ref=e148]
+              - img "BRAND CONCIER logo"
+            - heading "BRAND CONCIER" [level=4] [ref=e150]
+            - paragraph [ref=e151]: 日本国内の百貨店を中心に展開する「なんぼや」の姉妹ブランド。「なんぼや」の大切にするスタンスはそのままに、お客さま一人ひとりの細やかなニーズに対応しています。
+          - article [ref=e152] [cursor=pointer]:
+            - generic [ref=e153]:
+              - img "古美術八光堂" [ref=e154]
+              - img "古美術八光堂 logo"
+            - heading "古美術八光堂" [level=4] [ref=e156]
+            - paragraph [ref=e157]: 伝統美術やアートの素晴らしさを現在、そして未来へと継承する。人から人へ、お客さまの想いとともに、大切なお品物を次の方へとつなぐ骨董・美術品の買取専門店です。
+      - generic [ref=e158]:
+        - generic [ref=e159]:
+          - generic [ref=e160]: 小売事業
+          - generic: Retail(1)
+          - link "View More" [ref=e161] [cursor=pointer]:
+            - /url: "#business"
+        - generic [ref=e162] [cursor=pointer]:
+          - generic [ref=e163]:
+            - img "ALLU" [ref=e164]
+            - img "ALLU logo"
+          - generic [ref=e166]:
+            - heading "ALLU" [level=3] [ref=e167]
+            - paragraph [ref=e168]: アリュー
+            - paragraph [ref=e169]: ハイブランドの希少アイテムや、タイムレスな価値を持つ一点物のプレオウンド（リユース）品を豊富に取り揃え、国内5店舗を展開しています。オンラインストアでは「使いながら売れる」新しい仕組みを提供し、より自由で循環型のショッピング体験を実現しています。
+      - generic [ref=e170]:
+        - generic [ref=e171]:
+          - generic [ref=e172]: オークション事業
+          - generic: Auction(3)
+          - link "View More" [ref=e173] [cursor=pointer]:
+            - /url: "#business"
+        - generic [ref=e174]:
+          - article [ref=e175] [cursor=pointer]:
+            - generic [ref=e176]:
+              - img "STAR BUYERS AUCTION" [ref=e177]
+              - img "STAR BUYERS AUCTION logo"
+            - heading "STAR BUYERS AUCTION" [level=4] [ref=e179]
+            - paragraph [ref=e180]: 国内外のバイヤーの方々へ、最高の品質と品数をお届けするラグジュアリーブランドオークション。完全オンライン開催で全商品において国内外からの入札を可能とする環境を整備しています。
+          - article [ref=e181] [cursor=pointer]:
+            - generic [ref=e182]:
+              - img "THE EIGHT AUCTION" [ref=e183]
+              - img "THE EIGHT AUCTION logo"
+            - heading "THE EIGHT AUCTION" [level=4] [ref=e185]
+            - paragraph [ref=e186]: 骨董・美術品のオンラインオークション。なんぼやと古美術八光堂の買取を活かし、日本全国から集めた魅力あふれる商品を出品。お客さまへ「一期一宝」を提供します。
+          - article [ref=e187] [cursor=pointer]:
+            - generic [ref=e188]:
+              - img "ALLU AUCTION" [ref=e189]
+              - img "ALLU AUCTION logo"
+            - heading "ALLU AUCTION" [level=4] [ref=e191]
+            - paragraph [ref=e192]: 世界的にも質が高いといわれる、日本のコレクターの高級時計を中心に集めたオークション。上質な空間でオークションを楽しむ、プレミアムな体験を提供しています。
+      - generic [ref=e193]:
+        - generic [ref=e194]:
+          - generic [ref=e195]: リペアサービス事業
+          - generic: Repair(1)
+          - link "View More" [ref=e196] [cursor=pointer]:
+            - /url: "#business"
+        - generic [ref=e197] [cursor=pointer]:
+          - generic [ref=e198]:
+            - heading "修理工房なんぼや" [level=3] [ref=e199]
+            - paragraph [ref=e200]: 修理工房なんぼや
+            - paragraph [ref=e201]: 時計やバッグ、靴などの修理サービスをご提供。国内トップレベルの修理設備にて、熟練の時計技師や修理師が対応します。
+          - article [ref=e202]:
+            - generic [ref=e203]:
+              - img "修理工房なんぼや" [ref=e204]
+              - img "修理工房なんぼや logo"
+      - generic [ref=e206]:
+        - generic [ref=e207]:
+          - generic [ref=e208]: 不動産事業
+          - generic: Real Estate(1)
+          - link "View More" [ref=e209] [cursor=pointer]:
+            - /url: "#business"
+        - generic [ref=e210] [cursor=pointer]:
+          - generic [ref=e211]:
+            - heading "なんぼや不動産" [level=3] [ref=e212]
+            - paragraph [ref=e213]: なんぼや不動産
+            - paragraph [ref=e214]: マンション、戸建、土地、アパートなど、お客さまの大切な不動産資産に関するお悩みをワンストップでサポート。グループの強みを生かし、さまざまな実物資産のご相談もお受けします。
+          - article [ref=e215]:
+            - generic [ref=e216]:
+              - img "なんぼや不動産" [ref=e217]
+              - img "なんぼや不動産 logo"
+      - generic [ref=e219]:
+        - generic [ref=e220]:
+          - generic [ref=e221]: 自動車事業
+          - generic: Cars(1)
+          - link "View More" [ref=e222] [cursor=pointer]:
+            - /url: "#business"
+        - generic [ref=e223] [cursor=pointer]:
+          - generic [ref=e224]:
+            - heading "Valuence AUTOMOTIVE" [level=3] [ref=e225]
+            - paragraph [ref=e226]: バリュエンスオートモーティブ
+            - paragraph [ref=e227]: 輸入車をメインとした高級車のリユース事業として、購入前の相談から、メンテナンス、車検、保険、資産としての運用、ご売却時のお乗り換えまで。オールインワンでサービスを提供。
+          - article [ref=e228]:
+            - generic [ref=e229]:
+              - img "Valuence AUTOMOTIVE" [ref=e230]
+              - img "Valuence AUTOMOTIVE logo"
+      - generic [ref=e232]:
+        - generic [ref=e233]:
+          - generic [ref=e234]: テクノロジー事業
+          - generic: Technologies(2)
+          - link "View More" [ref=e235] [cursor=pointer]:
+            - /url: "#business"
+        - generic [ref=e236]:
+          - article [ref=e237] [cursor=pointer]:
+            - generic [ref=e238]:
+              - img "helpmeee! 情シス!!" [ref=e239]
+              - img "helpmeee! 情シス!! logo"
+            - heading "helpmeee! 情シス!!" [level=4] [ref=e241]
+            - paragraph [ref=e242]: サーバー死活監視やルーターセキュリティー管理など、情報システムに関する業務をクラウド上でワンストップで行える環境を提供。上場企業水準のセキュアなリモートワーク環境を実現します。
+          - article [ref=e243] [cursor=pointer]:
+            - generic [ref=e244]:
+              - img "helpmeee! KEIKO" [ref=e245]
+              - img "helpmeee! KEIKO logo"
+            - heading "helpmeee! KEIKO" [level=4] [ref=e247]
+            - paragraph [ref=e248]: AIチャットボット社員KEIKOは、バックオフィスのDXに貢献する、社内問い合わせやヘルプデスク対応の効率化ソリューションです。自動応答や自動チケット起票、有人チャット機能を通して、バックオフィスのデジタル化を推進します。
+      - generic [ref=e249]:
+        - generic [ref=e250]:
+          - generic [ref=e251]: スポーツ事業
+          - generic: Sports(2)
+          - link "View More" [ref=e252] [cursor=pointer]:
+            - /url: "#business"
+        - generic [ref=e253]:
+          - article [ref=e254] [cursor=pointer]:
+            - generic [ref=e255]:
+              - img "HATTRICK" [ref=e256]
+              - img "HATTRICK logo"
+            - heading "HATTRICK" [level=4] [ref=e258]
+            - paragraph [ref=e259]: 日本トップクラスのスポーツチーム公認オークションの運営を中心に、アスリートやチームと伴走しながら、ファンづくり、そして収益の可能性を高めるさまざまな取り組みを展開しています。
+          - article [ref=e260] [cursor=pointer]:
+            - generic [ref=e261]:
+              - img "Valuence INFINITIES" [ref=e262]
+              - heading "Valuence INFINITIES" [level=3] [ref=e264]
+            - heading "Valuence INFINITIES" [level=4] [ref=e265]
+            - paragraph [ref=e266]: 日本発のプロダンスリーグ「D.LEAGUE」に所属するプロダンスチーム。BREAKIN'、HIPHOP、HOUSEの精鋭メンバーを招集し、新たな可能性に挑戦しています。
+    - generic [ref=e271]:
+      - heading "C i r c u l a r D e s i g n C o m p a n y" [level=2] [ref=e272]:
+        - generic [ref=e273]:
+          - generic [ref=e274]:
+            - generic [ref=e275]: C
+            - generic [ref=e276]: i
+            - generic [ref=e277]: r
+            - generic [ref=e278]: c
+            - generic [ref=e279]: u
+            - generic [ref=e280]: l
+            - generic [ref=e281]: a
+            - generic [ref=e282]: r
+            - generic [ref=e284]: D
+            - generic [ref=e285]: e
+            - generic [ref=e286]: s
+            - generic [ref=e287]: i
+            - generic [ref=e288]: g
+            - generic [ref=e289]: "n"
+          - generic [ref=e290]:
+            - generic [ref=e291]: C
+            - generic [ref=e292]: o
+            - generic [ref=e293]: m
+            - generic [ref=e294]: p
+            - generic [ref=e295]: a
+            - generic [ref=e296]: "n"
+            - generic [ref=e297]: "y"
+      - paragraph [ref=e298]: 循環をデザインする、企業であること。
+      - link "Company" [ref=e299] [cursor=pointer]:
+        - /url: "#company"
+        - generic [ref=e300]: Company
+    - generic [ref=e305]:
+      - heading "G l o b a l A c t i o n" [level=2] [ref=e306]:
+        - generic [ref=e308]:
+          - generic [ref=e309]: G
+          - generic [ref=e310]: l
+          - generic [ref=e311]: o
+          - generic [ref=e312]: b
+          - generic [ref=e313]: a
+          - generic [ref=e314]: l
+          - generic [ref=e316]: A
+          - generic [ref=e317]: c
+          - generic [ref=e318]: t
+          - generic [ref=e319]: i
+          - generic [ref=e320]: o
+          - generic [ref=e321]: "n"
+      - generic [ref=e322]:
+        - paragraph [ref=e323]: 日本から世界へ、私たちの考えるリユースを伝えていきたい。
+        - paragraph [ref=e324]: お客さま一人ひとりがさまざまなライフステージで大切なことにフォーカスしていける環境づくりを目指し、グローバルで新しいチャレンジを続けてまいります。
+        - paragraph [ref=e325]: ※2025年8月末データ
+      - generic [ref=e326]:
+        - img "World map" [ref=e327]
+        - 'button "日本: 144店舗" [ref=e328] [cursor=pointer]'
+        - 'button "韓国: 2店舗" [ref=e333] [cursor=pointer]'
+        - 'button "フィリピン: 5店舗" [ref=e338] [cursor=pointer]'
+        - 'button "香港: 4店舗" [ref=e343] [cursor=pointer]'
+        - 'button "タイ: 2店舗" [ref=e348] [cursor=pointer]'
+        - 'button "シンガポール: 4店舗" [ref=e353] [cursor=pointer]'
+        - 'button "インドネシア: 20店舗" [ref=e358] [cursor=pointer]'
+        - 'button "アラブ首長国連邦: 2店舗" [ref=e363] [cursor=pointer]'
+        - 'button "サウジアラビア: 1店舗" [ref=e368] [cursor=pointer]'
+        - 'button "トルコ: 2店舗" [ref=e373] [cursor=pointer]'
+        - 'button "フランス: 2店舗" [ref=e378] [cursor=pointer]'
+        - 'button "ナイジェリア: 1店舗" [ref=e383] [cursor=pointer]'
+        - 'button "モーリシャス: 1店舗" [ref=e388] [cursor=pointer]'
+        - 'button "カタール: 3店舗" [ref=e393] [cursor=pointer]'
+        - 'button "イギリス: 0店舗" [ref=e398] [cursor=pointer]'
+        - 'button "アメリカ: 0店舗" [ref=e403] [cursor=pointer]'
+    - generic [ref=e409]:
+      - generic [ref=e410]:
+        - heading "V a l u e n c e i n N u m b e r s" [level=2] [ref=e411]:
+          - generic [ref=e413]:
+            - generic [ref=e414]: V
+            - generic [ref=e415]: a
+            - generic [ref=e416]: l
+            - generic [ref=e417]: u
+            - generic [ref=e418]: e
+            - generic [ref=e419]: "n"
+            - generic [ref=e420]: c
+            - generic [ref=e421]: e
+            - generic [ref=e423]: i
+            - generic [ref=e424]: "n"
+            - generic [ref=e426]: "N"
+            - generic [ref=e427]: u
+            - generic [ref=e428]: m
+            - generic [ref=e429]: b
+            - generic [ref=e430]: e
+            - generic [ref=e431]: r
+            - generic [ref=e432]: s
+        - paragraph [ref=e433]: 数字で見るバリュエンス
+      - generic [ref=e434]:
+        - generic [ref=e435]:
+          - heading "Business" [level=3] [ref=e436]
+          - generic [ref=e437]:
+            - generic [ref=e438]:
+              - paragraph [ref=e439]:
+                - generic [ref=e440]: "848"
+                - generic [ref=e441]: 億円
+              - paragraph [ref=e442]: 売上高
+              - paragraph [ref=e443]: Net Sales
+            - generic [ref=e444]:
+              - paragraph [ref=e445]:
+                - generic [ref=e446]: "188"
+                - generic [ref=e447]: 拠点
+              - paragraph [ref=e448]: 拠点数
+              - paragraph [ref=e449]: Store Locations
+            - generic [ref=e450]:
+              - paragraph [ref=e451]:
+                - generic [ref=e452]: "14"
+                - generic [ref=e453]: カ国
+              - paragraph [ref=e454]: 海外展開国数
+              - paragraph [ref=e455]: Countries
+        - generic [ref=e456]:
+          - heading "People" [level=3] [ref=e457]
+          - generic [ref=e458]:
+            - generic [ref=e459]:
+              - paragraph [ref=e460]:
+                - generic [ref=e461]: 1,124
+                - generic [ref=e462]: 名
+              - paragraph [ref=e463]: 従業員数
+              - paragraph [ref=e464]: Employees
+            - generic [ref=e465]:
+              - paragraph [ref=e466]:
+                - generic [ref=e467]: "31.5"
+                - generic [ref=e468]: 歳
+              - paragraph [ref=e469]: 平均年齢
+              - paragraph [ref=e470]: Average Age
+            - generic [ref=e471]:
+              - paragraph [ref=e472]:
+                - generic [ref=e473]: "47.8"
+                - generic [ref=e474]: "%"
+              - paragraph [ref=e475]: 女性比率
+              - paragraph [ref=e476]: Female Ratio
+      - generic [ref=e480]:
+        - link "View More" [ref=e481] [cursor=pointer]:
+          - /url: "#numbers"
+        - paragraph [ref=e482]: ※ FY8/2025実績（2025年8月期）
+    - generic [ref=e484]:
+      - generic [ref=e485]:
+        - heading "N e w s" [level=2] [ref=e486]:
+          - generic [ref=e488]:
+            - generic [ref=e489]: "N"
+            - generic [ref=e490]: e
+            - generic [ref=e491]: w
+            - generic [ref=e492]: s
+        - link "View More" [ref=e493] [cursor=pointer]:
+          - /url: "#news"
+      - generic [ref=e494]:
+        - article [ref=e495]:
+          - img "【6月】「HATTRICK」プレスリリース配信情報" [ref=e497]
+          - generic [ref=e498]:
+            - generic [ref=e499]: プレスリリース
+            - time [ref=e500]: 2026.06.08
+          - heading "【6月】「HATTRICK」プレスリリース配信情報" [level=3] [ref=e501]
+          - paragraph [ref=e502]: バリュエンスジャパン
+        - article [ref=e503]:
+          - img "Valuence INFINITIES、ダンスバトルイベント「BATTLE INFINITIES」をマルイファミリー溝口にて開催！" [ref=e505]
+          - generic [ref=e506]:
+            - generic [ref=e507]: プレスリリース
+            - time [ref=e508]: 2026.06.05
+          - heading "Valuence INFINITIES、ダンスバトルイベント「BATTLE INFINITIES」をマルイファミリー溝口にて開催！" [level=3] [ref=e509]
+          - paragraph [ref=e510]: バリュエンスジャパン
+        - article [ref=e511]:
+          - img "バリュエンス、シンガポールでブランド買取「ALLU Raffles Place」をオープン！" [ref=e513]
+          - generic [ref=e514]:
+            - generic [ref=e515]: プレスリリース
+            - time [ref=e516]: 2026.06.05
+          - heading "バリュエンス、シンガポールでブランド買取「ALLU Raffles Place」をオープン！" [level=3] [ref=e517]
+          - paragraph [ref=e518]: ALLU Hong Kong Limited
+        - article [ref=e519]:
+          - img "【5月】「HATTRICK」プレスリリース配信情報" [ref=e521]
+          - generic [ref=e522]:
+            - generic [ref=e523]: プレスリリース
+            - time [ref=e524]: 2026.05.29
+          - heading "【5月】「HATTRICK」プレスリリース配信情報" [level=3] [ref=e525]
+          - paragraph [ref=e526]: バリュエンスジャパン
+        - article [ref=e527]:
+          - img "インドネシアでブランド買取「ALLU Surabaya Telkom Merr Landmark」をオープン！" [ref=e529]
+          - generic [ref=e530]:
+            - generic [ref=e531]: お知らせ
+            - time [ref=e532]: 2026.05.29
+          - heading "インドネシアでブランド買取「ALLU Surabaya Telkom Merr Landmark」をオープン！" [level=3] [ref=e533]
+          - paragraph [ref=e534]: ALLU Hong Kong Limited
+    - generic [ref=e539]:
+      - generic [ref=e540]:
+        - heading "G r o u p" [level=2] [ref=e541]:
+          - generic [ref=e543]:
+            - generic [ref=e544]: G
+            - generic [ref=e545]: r
+            - generic [ref=e546]: o
+            - generic [ref=e547]: u
+            - generic [ref=e548]: p
+        - link "View More" [ref=e549] [cursor=pointer]:
+          - /url: "#group"
+      - generic [ref=e550]:
+        - article [ref=e551]:
+          - generic [ref=e552]:
+            - img "Valuence Japan Inc." [ref=e553]
+            - img "Valuence Japan Inc. logo"
+          - heading "Valuence Japan Inc." [level=3] [ref=e554]
+          - paragraph [ref=e555]: バリュエンスジャパン株式会社
+          - paragraph [ref=e556]: 日本国内でブランド品・宝飾品、車などの買取・販売をメインに、リユースを通じたサステナブルなライフスタイルを提案しています。
+        - article [ref=e557]:
+          - generic [ref=e558]:
+            - img "ALLU Hong Kong Limited" [ref=e559]
+            - img "ALLU Hong Kong Limited logo"
+          - heading "ALLU Hong Kong Limited" [level=3] [ref=e560]
+          - paragraph [ref=e561]: アリューホンコンリミテッド
+          - paragraph [ref=e562]: 香港を中心に、アジア、欧米、中近東などへ拠点を展開、世界各国におけるリユースの普及促進を行っています。
+        - article [ref=e563]:
+          - generic [ref=e564]:
+            - img "Valuence Technologies Inc." [ref=e565]
+            - img "Valuence Technologies Inc. logo"
+          - heading "Valuence Technologies Inc." [level=3] [ref=e566]
+          - paragraph [ref=e567]: バリュエンステクノロジーズ株式会社
+          - paragraph [ref=e568]: 最新技術を活用し、価値の可視化・最大化に向けたアプリ開発やシステム開発、AI導入支援などを行っています。
+        - article [ref=e569]:
+          - generic [ref=e570]:
+            - img "Valuence Ventures Inc." [ref=e571]
+            - img "Valuence Ventures Inc. logo"
+          - heading "Valuence Ventures Inc." [level=3] [ref=e572]
+          - paragraph [ref=e573]: バリュエンスベンチャーズ株式会社
+          - paragraph [ref=e574]: バリュエンスグループと同じ志をもつ企業の成長と育成を促進していきます。
+    - generic [ref=e581]:
+      - heading "R e c r u i t" [level=2] [ref=e582]:
+        - generic [ref=e584]:
+          - generic [ref=e585]: R
+          - generic [ref=e586]: e
+          - generic [ref=e587]: c
+          - generic [ref=e588]: r
+          - generic [ref=e589]: u
+          - generic [ref=e590]: i
+          - generic [ref=e591]: t
+      - paragraph [ref=e592]: これからの時代に必要な“豊かさ”を共に創る仲間を探しています。
+      - link "View More" [ref=e593] [cursor=pointer]:
+        - /url: /recruit
+        - generic [ref=e594]: View More
+  - contentinfo [ref=e598]:
+    - generic [ref=e599]:
+      - generic [ref=e600]:
+        - link "Valuence Circular Design Company" [ref=e602] [cursor=pointer]:
+          - /url: /
+          - img [ref=e603]
+        - generic [ref=e607]:
+          - generic [ref=e608]:
+            - generic [ref=e609]:
+              - link "Company" [ref=e610] [cursor=pointer]:
+                - /url: /company
+              - list [ref=e611]:
+                - listitem [ref=e612]:
+                  - link "会社概要" [ref=e613] [cursor=pointer]:
+                    - /url: /company
+                - listitem [ref=e614]:
+                  - link "CEO" [ref=e615] [cursor=pointer]:
+                    - /url: /company
+                - listitem [ref=e616]:
+                  - link "役員紹介" [ref=e617] [cursor=pointer]:
+                    - /url: /company
+                - listitem [ref=e618]:
+                  - link "沿革" [ref=e619] [cursor=pointer]:
+                    - /url: /company
+                - listitem [ref=e620]:
+                  - link "Global Action" [ref=e621] [cursor=pointer]:
+                    - /url: /company
+                - listitem [ref=e622]:
+                  - link "Valuence in Numbers" [ref=e623] [cursor=pointer]:
+                    - /url: /company
+                - listitem [ref=e624]:
+                  - link "Group" [ref=e625] [cursor=pointer]:
+                    - /url: /company
+            - generic [ref=e626]:
+              - link "IR" [ref=e627] [cursor=pointer]:
+                - /url: /ir
+              - list [ref=e628]:
+                - listitem [ref=e629]:
+                  - link "経営方針" [ref=e630] [cursor=pointer]:
+                    - /url: /ir
+                - listitem [ref=e631]:
+                  - link "財務・業績情報" [ref=e632] [cursor=pointer]:
+                    - /url: /ir
+                - listitem [ref=e633]:
+                  - link "投資家の皆さまへ" [ref=e634] [cursor=pointer]:
+                    - /url: /ir
+                - listitem [ref=e635]:
+                  - link "IR Topics" [ref=e636] [cursor=pointer]:
+                    - /url: /ir
+                - listitem [ref=e637]:
+                  - link "IRライブラリ" [ref=e638] [cursor=pointer]:
+                    - /url: /ir
+                - listitem [ref=e639]:
+                  - link "株式・株主情報" [ref=e640] [cursor=pointer]:
+                    - /url: /ir
+                - listitem [ref=e641]:
+                  - link "IRカレンダー" [ref=e642] [cursor=pointer]:
+                    - /url: /ir
+                - listitem [ref=e643]:
+                  - link "株価情報" [ref=e644] [cursor=pointer]:
+                    - /url: /ir
+                - listitem [ref=e645]:
+                  - link "免責事項" [ref=e646] [cursor=pointer]:
+                    - /url: /ir
+                - listitem [ref=e647]:
+                  - link "FAQ" [ref=e648] [cursor=pointer]:
+                    - /url: /ir
+          - generic [ref=e649]:
+            - generic [ref=e650]:
+              - link "Philosophy" [ref=e651] [cursor=pointer]:
+                - /url: /philosophy
+              - list [ref=e652]:
+                - listitem [ref=e653]:
+                  - link "Our Philosophy" [ref=e654] [cursor=pointer]:
+                    - /url: /philosophy
+                - listitem [ref=e655]:
+                  - link "Purpose" [ref=e656] [cursor=pointer]:
+                    - /url: /philosophy
+                - listitem [ref=e657]:
+                  - link "Mission" [ref=e658] [cursor=pointer]:
+                    - /url: /philosophy
+                - listitem [ref=e659]:
+                  - link "Core Value" [ref=e660] [cursor=pointer]:
+                    - /url: /philosophy
+                - listitem [ref=e661]:
+                  - link "Value Design Map" [ref=e662] [cursor=pointer]:
+                    - /url: /philosophy
+                - listitem [ref=e663]:
+                  - link "Value Mind" [ref=e664] [cursor=pointer]:
+                    - /url: /philosophy
+            - generic [ref=e665]:
+              - link "Sustainability" [ref=e666] [cursor=pointer]:
+                - /url: /sustainability
+              - list [ref=e667]:
+                - listitem [ref=e668]:
+                  - link "サステナビリティ" [ref=e669] [cursor=pointer]:
+                    - /url: /sustainability
+                - listitem [ref=e670]:
+                  - link "Environment" [ref=e671] [cursor=pointer]:
+                    - /url: /sustainability
+                - listitem [ref=e672]:
+                  - link "Social" [ref=e673] [cursor=pointer]:
+                    - /url: /sustainability
+                - listitem [ref=e674]:
+                  - link "Governance" [ref=e675] [cursor=pointer]:
+                    - /url: /sustainability
+                - listitem [ref=e676]:
+                  - link "価値創造ストーリー" [ref=e677] [cursor=pointer]:
+                    - /url: /sustainability
+                - listitem [ref=e678]:
+                  - link "ESGデータ" [ref=e679] [cursor=pointer]:
+                    - /url: /sustainability
+                - listitem [ref=e680]:
+                  - link "コミュニティとの共存共栄" [ref=e681] [cursor=pointer]:
+                    - /url: /sustainability
+          - generic [ref=e682]:
+            - generic [ref=e683]:
+              - link "Business" [ref=e684] [cursor=pointer]:
+                - /url: /business
+              - list [ref=e685]:
+                - listitem [ref=e686]:
+                  - link "買取事業" [ref=e687] [cursor=pointer]:
+                    - /url: /business
+                - listitem [ref=e688]:
+                  - link "小売事業" [ref=e689] [cursor=pointer]:
+                    - /url: /business
+                - listitem [ref=e690]:
+                  - link "オークション事業" [ref=e691] [cursor=pointer]:
+                    - /url: /business
+                - listitem [ref=e692]:
+                  - link "不動産事業" [ref=e693] [cursor=pointer]:
+                    - /url: /business
+                - listitem [ref=e694]:
+                  - link "自動車事業" [ref=e695] [cursor=pointer]:
+                    - /url: /business
+                - listitem [ref=e696]:
+                  - link "テクノロジー事業" [ref=e697] [cursor=pointer]:
+                    - /url: /business
+                - listitem [ref=e698]:
+                  - link "スポーツ事業" [ref=e699] [cursor=pointer]:
+                    - /url: /business
+            - generic [ref=e700]:
+              - link "Recruit" [ref=e701] [cursor=pointer]:
+                - /url: /recruit
+              - list [ref=e702]:
+                - listitem [ref=e703]:
+                  - link "新卒採用" [ref=e704] [cursor=pointer]:
+                    - /url: /recruit
+                - listitem [ref=e705]:
+                  - link "中途採用" [ref=e706] [cursor=pointer]:
+                    - /url: /recruit
+                - listitem [ref=e707]:
+                  - link "アスリート採用" [ref=e708] [cursor=pointer]:
+                    - /url: /recruit
+                - listitem [ref=e709]:
+                  - link "バリューデザイナー採用" [ref=e710] [cursor=pointer]:
+                    - /url: /recruit
+                - listitem [ref=e711]:
+                  - link "Valuence Records" [ref=e712] [cursor=pointer]:
+                    - /url: /recruit
+          - generic [ref=e714]:
+            - link "News" [ref=e715] [cursor=pointer]:
+              - /url: /news
+            - list [ref=e716]:
+              - listitem [ref=e717]:
+                - link "All" [ref=e718] [cursor=pointer]:
+                  - /url: /news
+              - listitem [ref=e719]:
+                - link "プレスリリース" [ref=e720] [cursor=pointer]:
+                  - /url: /news
+              - listitem [ref=e721]:
+                - link "お知らせ" [ref=e722] [cursor=pointer]:
+                  - /url: /news
+              - listitem [ref=e723]:
+                - link "メディア掲載" [ref=e724] [cursor=pointer]:
+                  - /url: /news
+      - generic [ref=e725]:
+        - generic [ref=e726]:
+          - img "mark" [ref=e727]
+          - link "南葛SC" [ref=e728] [cursor=pointer]:
+            - /url: https://www.nankatsu-sc.com/
+            - img "南葛SC" [ref=e729]
+          - link "X (旧Twitter)" [ref=e730] [cursor=pointer]:
+            - /url: https://x.com/Valuence_group
+            - img [ref=e731]
+        - generic [ref=e733]:
+          - link "お問い合わせ" [ref=e734] [cursor=pointer]:
+            - /url: /contact
+          - link "プライバシーポリシー" [ref=e735] [cursor=pointer]:
+            - /url: https://www.valuence.inc/privacy/
+          - link "個人情報の取扱いについて" [ref=e736] [cursor=pointer]:
+            - /url: https://www.valuence.inc/explanatory-matter/
+          - link "反社会的勢力排除宣言" [ref=e737] [cursor=pointer]:
+            - /url: https://www.valuence.inc/declaration/
+          - link "外部通報制度" [ref=e738] [cursor=pointer]:
+            - /url: https://www.valuence.inc/external-reporting-system/
+        - paragraph [ref=e739]: © Valuence Holdings Inc.

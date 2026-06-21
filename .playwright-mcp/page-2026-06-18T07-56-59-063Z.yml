@@ -1,0 +1,527 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - banner:
+      - generic:
+        - generic:
+          - link "Valuance Circular Design Company" [ref=e4] [cursor=pointer]:
+            - /url: https://www.valuence.inc
+            - img "Valuance Circular Design Company" [ref=e5]
+          - generic [ref=e6]:
+            - navigation [ref=e8]:
+              - list [ref=e9]:
+                - listitem [ref=e10]:
+                  - link "Company" [ref=e11] [cursor=pointer]:
+                    - /url: https://www.valuence.inc/company/
+                - listitem [ref=e12]:
+                  - link "Philosophy":
+                    - /url: https://www.valuence.inc/philosophy/
+                - listitem [ref=e13]:
+                  - link "Business" [ref=e14] [cursor=pointer]:
+                    - /url: https://www.valuence.inc/business/
+                - listitem [ref=e15]:
+                  - link "News" [ref=e16] [cursor=pointer]:
+                    - /url: https://www.valuence.inc/news/news-pickup/
+                - listitem [ref=e17]:
+                  - link "IR" [ref=e18] [cursor=pointer]:
+                    - /url: https://www.valuence.inc/ir/
+                - listitem [ref=e19]:
+                  - link "Sustainability" [ref=e20] [cursor=pointer]:
+                    - /url: https://www.valuence.inc/sustainability/
+                - listitem [ref=e21]:
+                  - link "Recruit" [ref=e22] [cursor=pointer]:
+                    - /url: https://www.valuence.inc/recruit/
+                - listitem [ref=e23]:
+                  - link "Contact" [ref=e24] [cursor=pointer]:
+                    - /url: https://www.valuence.inc/contact/
+            - list [ref=e26]:
+              - listitem [ref=e27]:
+                - text: 🇺🇸
+                - link "EN" [ref=e29] [cursor=pointer]:
+                  - /url: https://www.valuence.inc/en/philosophy/
+              - listitem [ref=e30]:
+                - text: 🇯🇵
+                - generic [ref=e31]:
+                  - link "JP":
+                    - /url: https://www.valuence.inc/philosophy/
+                - text: "|"
+            - search [ref=e34]:
+              - searchbox "Search"
+              - button [ref=e35] [cursor=pointer]:
+                - generic [ref=e37]: 
+              - text: 
+    - generic [ref=e39]:
+      - navigation [ref=e42]:
+        - list [ref=e43]:
+          - listitem [ref=e44]:
+            - generic [ref=e48]:
+              - link "Company" [ref=e49] [cursor=pointer]:
+                - /url: https://www.valuence.inc/company/
+                - paragraph [ref=e50]: Company
+              - generic [ref=e51] [cursor=pointer]:  
+          - listitem [ref=e52]:
+            - generic [ref=e56]:
+              - link "Philosophy" [ref=e57] [cursor=pointer]:
+                - /url: https://www.valuence.inc/philosophy/
+                - paragraph [ref=e58]: Philosophy
+              - generic [ref=e59] [cursor=pointer]:  
+          - listitem [ref=e60]:
+            - generic [ref=e64]:
+              - link "Business" [ref=e65] [cursor=pointer]:
+                - /url: https://www.valuence.inc/business/
+                - paragraph [ref=e66]: Business
+              - generic [ref=e67] [cursor=pointer]:  
+          - listitem [ref=e68]:
+            - generic [ref=e72]:
+              - link "News" [ref=e73] [cursor=pointer]:
+                - /url: https://www.valuence.inc/news/news-pickup/
+                - paragraph [ref=e74]: News
+              - generic [ref=e75] [cursor=pointer]:  
+          - listitem [ref=e76]:
+            - generic [ref=e80]:
+              - link "Investor Relations" [ref=e81] [cursor=pointer]:
+                - /url: https://www.valuence.inc/ir/
+                - paragraph [ref=e82]: Investor Relations
+              - generic [ref=e83] [cursor=pointer]:  
+          - listitem [ref=e84]:
+            - generic [ref=e88]:
+              - link "Sustainability" [ref=e89] [cursor=pointer]:
+                - /url: https://www.valuence.inc/sustainability/
+                - paragraph [ref=e90]: Sustainability
+              - generic [ref=e91] [cursor=pointer]:  
+          - listitem [ref=e92]:
+            - generic [ref=e96]:
+              - link "Recruit" [ref=e97] [cursor=pointer]:
+                - /url: https://www.valuence.inc/recruit/
+                - heading "Recruit" [level=2] [ref=e98]
+              - generic [ref=e99] [cursor=pointer]:  
+          - listitem [ref=e100]:
+            - link "Contact" [ref=e101] [cursor=pointer]:
+              - /url: https://www.valuence.inc/contact/
+      - generic [ref=e102]:
+        - list [ref=e104]:
+          - listitem [ref=e105]:
+            - link [ref=e106] [cursor=pointer]:
+              - /url: https://x.com/Valuence_group
+              - generic [ref=e108]: 
+        - generic [ref=e109]: © Valuence Holdings Inc.
+    - generic [ref=e110]:
+      - main [ref=e111]:
+        - generic [ref=e114]:
+          - generic [ref=e115]:
+            - generic [ref=e125]:
+              - heading "Philosophy" [level=1] [ref=e126]
+              - heading "私たちが、大切にしていること。" [level=2] [ref=e127]
+            - navigation [ref=e131]:
+              - list [ref=e132]:
+                - listitem [ref=e133]:
+                  - link "Philosophy" [ref=e134] [cursor=pointer]:
+                    - /url: "#philosophy"
+                  - text: "|"
+                - listitem [ref=e135]:
+                  - link "Purpose" [ref=e136] [cursor=pointer]:
+                    - /url: "#purpose"
+                  - text: "|"
+                - listitem [ref=e137]:
+                  - link "Mission" [ref=e138] [cursor=pointer]:
+                    - /url: "#mission"
+                  - text: "|"
+                - listitem [ref=e139]:
+                  - link "Core Value" [ref=e140] [cursor=pointer]:
+                    - /url: "#coreValue"
+                  - text: "|"
+                - listitem [ref=e141]:
+                  - link "Value Design Map" [ref=e142] [cursor=pointer]:
+                    - /url: "#valueDesignMap"
+                  - text: "|"
+                - listitem [ref=e143]:
+                  - link "Value Mind" [ref=e144] [cursor=pointer]:
+                    - /url: "#valueMind"
+          - generic [ref=e154]:
+            - heading "Circular Design for the Earth and Us" [level=2] [ref=e155]:
+              - generic [ref=e156]: Circular Design
+              - generic [ref=e157]: for the Earth
+              - generic [ref=e158]: and Us
+            - heading "地球、そして私たちのために 循環をデザインする" [level=3] [ref=e159]:
+              - text: 地球、そして私たちのために
+              - text: 循環をデザインする
+            - paragraph [ref=e161]:
+              - text: 私たちは、循環型社会における 重要な取組みの一つである
+              - text: リユースを事業の中核に据え、
+              - text: 持続可能な世界の実現を目指しております。
+          - generic [ref=e165]:
+            - heading "Valuenceグループの企業理念は、 パーパス、ミッション、コアバリューの 大切な３つから構成されています。" [level=3] [ref=e166]:
+              - text: Valuenceグループの企業理念は、
+              - text: パーパス、ミッション、コアバリューの 大切な３つから構成されています。
+            - generic [ref=e170]:
+              - generic [ref=e171]:
+                - paragraph [ref=e178]: 現状
+                - generic [ref=e179]:
+                  - generic [ref=e180]:
+                    - heading "Core Value" [level=2] [ref=e181]
+                    - paragraph [ref=e182]: コアバリュー
+                  - paragraph [ref=e184]:
+                    - text: お客さまに提供する、
+                    - text: 私たちの核となる 価値や信念。
+              - generic [ref=e191]:
+                - generic [ref=e192]:
+                  - heading "Mission" [level=2] [ref=e193]
+                  - paragraph [ref=e194]: ミッション
+                - paragraph [ref=e196]:
+                  - text: 事業を通じて目指す、
+                  - text: 私たちの中長期的な使命。
+              - generic [ref=e197]:
+                - paragraph [ref=e204]: 理想
+                - generic [ref=e205]:
+                  - generic [ref=e206]:
+                    - heading "Purpose" [level=2] [ref=e207]
+                    - paragraph [ref=e208]: パーパス
+                  - paragraph [ref=e210]:
+                    - text: 世界に対して掲げる、
+                    - text: 私たちの存在意義。
+          - generic [ref=e220]:
+            - generic [ref=e225]:
+              - heading "Purpose" [level=3] [ref=e230]
+              - heading "私たちの世界に 対しての存在意義" [level=2] [ref=e232]
+            - generic [ref=e233]:
+              - heading "地球、そして私たちのために 循環をデザインする。" [level=3] [ref=e234]:
+                - text: 地球、そして私たちのために
+                - text: 循環をデザインする。
+              - paragraph [ref=e236]:
+                - text: 「Circular Design」
+                - text: 人と地球がともに豊かに、幸せでありつづける、
+                - text: 循環型の事業活動をデザインすることです。
+                - text: それは、誰かの不要なモノを、次に必要とする人につないでいくこと。
+                - text: そして、お客さまにモノの廃棄を抑制することで気づきを与え、共感を得て、
+                - text: 社会課題をお客さまと共に解決するための事業をデザインしていくことです。
+              - link "Sustainability" [ref=e238] [cursor=pointer]:
+                - /url: https://www.valuence.inc/sustainability/
+                - paragraph [ref=e240]: Sustainability
+          - generic [ref=e247]:
+            - generic [ref=e252]:
+              - heading "Mission" [level=3] [ref=e257]
+              - heading "私たちの使命" [level=2] [ref=e259]
+            - generic [ref=e260]:
+              - heading "大切なことにフォーカスして 生きる人を増やす" [level=3] [ref=e261]
+              - generic [ref=e262]:
+                - paragraph [ref=e263]: グローバリゼーションには、光と影があります。 経済が発展すると同時に、貧困、環境破壊、格差の拡大、 超高齢社会など、日本だけではなく世界で起こる さまざまな問題が、私たちに問いかけます。
+                - paragraph [ref=e264]: 「人生において、本当に大切なものは何か？」 私たちは、物質的な豊かさだけではなく、 一人ひとりの生き方の豊かさを追求する、 「大切なことにフォーカスして生きる」ことが、 これからの世界の幸せに繋がると考えています。
+          - generic [ref=e273]:
+            - generic [ref=e280]:
+              - heading "本当の豊かさを問い、 可能性を広げるアクションを。" [level=3] [ref=e281]:
+                - text: 本当の豊かさを問い、
+                - text: 可能性を広げるアクションを。
+              - paragraph [ref=e283]: 「大切なことにフォーカスして生きる人」を増やすために、 私たちができること。 それは、お客さまの人生で起こる さまざまな選択や場面に寄り添い、 Valueを高める力をお客さま自身が育めるご提案、アドバイスを行うこと。 人生のValueを育む力を、自分に、お客さまに、世界に。 Value Designは、私たちの豊かさ、 そして地球の豊かさへとつながっていくのです。
+            - generic [ref=e289]:
+              - heading "Core Value" [level=3] [ref=e300]
+              - heading "私たちが提供する価値" [level=2] [ref=e302]
+          - generic [ref=e317]:
+            - generic [ref=e318]:
+              - heading "V a l u e D e s i g n M a p" [level=2] [ref=e319]:
+                - generic [ref=e320]:
+                  - generic [ref=e321]: V
+                  - generic [ref=e322]: a
+                  - generic [ref=e323]: l
+                  - generic [ref=e324]: u
+                  - generic [ref=e325]: e
+                  - generic [ref=e327]: D
+                  - generic [ref=e328]: e
+                  - generic [ref=e329]: s
+                  - generic [ref=e330]: i
+                  - generic [ref=e331]: g
+                  - generic [ref=e332]: "n"
+                  - generic [ref=e334]: M
+                  - generic [ref=e335]: a
+                  - generic [ref=e336]: p
+              - heading "人間中心のValue Design Companyから、 地球規模のCircular Design Companyへ" [level=3] [ref=e337]:
+                - text: 人間中心のValue Design Companyから、
+                - text: 地球規模のCircular Design Companyへ
+            - generic [ref=e338]:
+              - generic [ref=e340]:
+                - generic [ref=e341]:
+                  - generic [ref=e342]:
+                    - heading "Purpose" [level=3] [ref=e343]
+                    - heading "Circular Design for the Earth and Us" [level=2] [ref=e344]:
+                      - generic [ref=e345]: Circular Design
+                      - generic [ref=e346]: for the Earth and Us
+                  - generic [ref=e347]:
+                    - heading "Mission" [level=3] [ref=e348]
+                    - heading "大切なことにフォーカスして 生きる人を増やす" [level=2] [ref=e349]:
+                      - generic [ref=e350]:
+                        - text: 大切なことにフォーカスして
+                        - text: 生きる人を増やす
+                  - generic [ref=e351]:
+                    - heading "Core Value" [level=3] [ref=e352]
+                    - heading "Value Design for Us" [level=2] [ref=e353]:
+                      - generic [ref=e354]: Value Design
+                      - generic [ref=e355]: for Us
+                - generic [ref=e365]:
+                  - generic [ref=e366]:
+                    - heading "For Society" [level=3] [ref=e367]
+                    - heading "豊かさを、繋げよう。" [level=2] [ref=e368]:
+                      - generic [ref=e369]: 豊かさを、繋げよう。
+                  - generic [ref=e370]:
+                    - generic [ref=e371]:
+                      - generic [ref=e372]:
+                        - heading "For Business" [level=3] [ref=e373]
+                        - heading "プロの、誇りを。" [level=2] [ref=e374]:
+                          - generic [ref=e375]: プロの、誇りを。
+                      - generic [ref=e376]:
+                        - heading "For Team" [level=3] [ref=e377]
+                        - heading "思いやる、共に創る。" [level=2] [ref=e378]:
+                          - generic [ref=e379]: 思いやる、共に創る。
+                      - generic [ref=e380]:
+                        - heading "For Me" [level=3] [ref=e381]
+                        - heading "好きを、究めよ。" [level=2] [ref=e382]:
+                          - generic [ref=e383]: 好きを、究めよ。
+                    - generic [ref=e386]:
+                      - heading "For Progress" [level=3] [ref=e387]
+                      - heading "変化を、進化に。" [level=2] [ref=e388]:
+                        - generic [ref=e389]: 変化を、進化に。
+              - generic [ref=e396]:
+                - heading "Earth" [level=2] [ref=e401]
+                - heading "Local" [level=2] [ref=e436]
+                - heading "Community" [level=2] [ref=e451]
+                - heading "Family" [level=2] [ref=e459]
+                - heading "Human" [level=2] [ref=e465]
+          - generic [ref=e476]:
+            - heading "私たちの、行動指針" [level=3] [ref=e478]
+            - paragraph [ref=e480]:
+              - text: 想いは、行動となり、価値をつくる。
+              - text: お客さまの人生はもちろん、 私たちの人生に新しい価値を
+              - text: 生み出すために 大切な、５つのマインド。
+          - generic [ref=e482]:
+            - generic [ref=e484]:
+              - generic [ref=e485] [cursor=pointer]:
+                - generic [ref=e486]:
+                  - paragraph [ref=e492]:
+                    - text: Weave the strands of prosperity
+                    - text: throughout the world.
+                  - paragraph [ref=e494]:
+                    - text: 私たちの日々の行動で、
+                    - text: 循環のデザインを実践していこう。
+                - generic [ref=e495]:
+                  - paragraph [ref=e496]: For Society
+                  - paragraph [ref=e497]: 豊かさを、繋げよう。
+              - generic [ref=e498] [cursor=pointer]:
+                - generic [ref=e499]:
+                  - paragraph [ref=e505]: Be professional.
+                  - paragraph [ref=e507]:
+                    - text: 徹底的にお客さま目線で寄り添い、
+                    - text: 失敗を恐れず、
+                    - text: 目の前の仕事にこだわっていこう。
+                - generic [ref=e508]:
+                  - paragraph [ref=e509]: For Business
+                  - paragraph [ref=e510]: プロの、誇りを。
+              - generic [ref=e511] [cursor=pointer]:
+                - generic [ref=e512]:
+                  - paragraph [ref=e518]:
+                    - text: Advance forward
+                    - text: with adaptability.
+                  - paragraph [ref=e520]:
+                    - text: いかなる変化も成長の機会と捉え、
+                    - text: 自らポジティブに向かっていこう。
+                - generic [ref=e521]:
+                  - paragraph [ref=e522]: For Progress
+                  - paragraph [ref=e523]: 変化を、進化に。
+              - generic [ref=e524] [cursor=pointer]:
+                - generic [ref=e525]:
+                  - paragraph [ref=e531]:
+                    - text: Think of others,
+                    - text: design coherently.
+                  - paragraph [ref=e533]:
+                    - text: 多様な個性同士、謙虚に学び合い、
+                    - text: 常識にとらわれない価値を創造しよう。
+                - generic [ref=e534]:
+                  - paragraph [ref=e535]: For Team
+                  - paragraph [ref=e536]: 思いやる、共に創る。
+              - generic [ref=e537] [cursor=pointer]:
+                - generic [ref=e538]:
+                  - paragraph [ref=e544]:
+                    - text: Pursue your
+                    - text: true purpose.
+                  - paragraph [ref=e546]:
+                    - text: 仕事もプライベートも垣根なく。好きを追求し、
+                    - text: 自らが主体的に心豊かに生きる人であろう。
+                - generic [ref=e547]:
+                  - paragraph [ref=e548]: For Me
+                  - paragraph [ref=e549]: 好きを、究めよ。
+            - link "Company" [ref=e551] [cursor=pointer]:
+              - /url: https://www.valuence.inc/company/
+              - generic [ref=e552]: Company
+      - contentinfo [ref=e553]:
+        - generic [ref=e554]:
+          - navigation [ref=e555]:
+            - generic [ref=e556]:
+              - link "Valuance Circular Design Company" [ref=e558] [cursor=pointer]:
+                - /url: https://www.valuence.inc
+                - img "Valuance Circular Design Company" [ref=e559]
+              - list [ref=e561]:
+                - listitem [ref=e562]:
+                  - link "Company" [ref=e563] [cursor=pointer]:
+                    - /url: https://www.valuence.inc/company/
+                  - generic [ref=e565]:
+                    - text:  
+                    - generic [ref=e567]:
+                      - link "会社概要" [ref=e570] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/company/#holding
+                        - generic [ref=e571]: 会社概要
+                      - link "CEO" [ref=e574] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/company/#ceo
+                      - link "役員紹介" [ref=e577] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/company/#directors
+                      - link "沿革" [ref=e580] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/company/#history
+                      - link "Global Action" [ref=e583] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/company/#globalAction
+                      - link "Valuence in Numbers" [ref=e586] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/company/#vin
+                      - link "Group" [ref=e589] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/company/#group
+                - listitem [ref=e590]:
+                  - link "Philosophy" [ref=e591] [cursor=pointer]:
+                    - /url: https://www.valuence.inc/philosophy/
+                  - generic [ref=e593]:
+                    - text:  
+                    - generic [ref=e595]:
+                      - link "Our Philosophy" [ref=e598] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/philosophy/#philosophy
+                      - link "Purpose" [ref=e601] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/philosophy/#purpose
+                      - link "Mission" [ref=e604] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/philosophy/#mission
+                      - link "Core Value" [ref=e607] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/philosophy/#coreValue
+                      - link "Value Design Map" [ref=e610] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/philosophy/#valueDesignMap
+                      - link "Value Mind" [ref=e613] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/philosophy/#valueMind
+                - listitem [ref=e614]:
+                  - link "Business" [ref=e615] [cursor=pointer]:
+                    - /url: https://www.valuence.inc/business/
+                  - generic [ref=e617]:
+                    - text:  
+                    - generic [ref=e619]:
+                      - link "買取事業" [ref=e622] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/business/purchasing/
+                      - link "小売事業" [ref=e625] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/business/retail/
+                      - link "オークション事業" [ref=e628] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/business/auction/
+                      - link "不動産事業" [ref=e631] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/business/realestate/
+                      - link "自動車事業" [ref=e634] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/business/cars/
+                      - link "テクノロジー事業" [ref=e637] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/business/technologies/
+                      - link "スポーツ事業" [ref=e640] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/business/sports/
+                - listitem [ref=e641]:
+                  - link "News" [ref=e642] [cursor=pointer]:
+                    - /url: https://www.valuence.inc/news/news-pickup/
+                  - generic [ref=e644]:
+                    - text:  
+                    - generic [ref=e646]:
+                      - link "All" [ref=e649] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/news/
+                      - link "プレスリリース" [ref=e652] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/news/category/news/
+                      - link "お知らせ" [ref=e655] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/news/category/notice/
+                      - link "メディア掲載" [ref=e658] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/news/category/media/
+                - listitem [ref=e659]:
+                  - link "IR" [ref=e660] [cursor=pointer]:
+                    - /url: https://www.valuence.inc/ir/
+                  - generic [ref=e662]:
+                    - text:  
+                    - generic [ref=e664]:
+                      - link "経営方針" [ref=e667] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/ir/management/
+                      - link "財務・業績情報" [ref=e670] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/ir/finance/
+                      - link "投資家の皆さまへ" [ref=e673] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/ir/investor/
+                      - link "IR Topics" [ref=e676] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/ir/news/
+                      - link "IRライブラリ" [ref=e679] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/ir/library/
+                      - link "株式・株主情報" [ref=e682] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/ir/stock/
+                      - link "IRカレンダー" [ref=e685] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/ir/calendar/
+                      - link "株価情報" [ref=e688] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/ir/stock/price/
+                      - link "免責事項" [ref=e691] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/ir/legalnotice/
+                      - link "FAQ" [ref=e694] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/ir/faq/
+                - listitem [ref=e695]:
+                  - link "Sustainability" [ref=e696] [cursor=pointer]:
+                    - /url: https://www.valuence.inc/sustainability/
+                  - generic [ref=e698]:
+                    - text:  
+                    - generic [ref=e700]:
+                      - link "サステナビリティ" [ref=e703] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/sustainability/
+                      - link "Environment" [ref=e706] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/sustainability/sustainability-detail/
+                      - link "Social" [ref=e709] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/sustainability/sustainability-detail/#social
+                      - link "Governance" [ref=e712] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/sustainability/sustainability-detail/#governance
+                      - link "価値創造ストーリー" [ref=e715] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/sustainability/value-creation-story/
+                      - link "ESGデータ" [ref=e718] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/sustainability/data/
+                      - link "コミュニティとの共存共栄" [ref=e721] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/sustainability/#corporatePhilanthropy
+                - listitem [ref=e722]:
+                  - link "Recruit" [ref=e723] [cursor=pointer]:
+                    - /url: https://www.valuence.inc/recruit/
+                  - generic [ref=e725]:
+                    - text:  
+                    - generic [ref=e727]:
+                      - link "新卒採用" [ref=e730] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/recruit/#cont_01
+                      - link "中途採用" [ref=e733] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/recruit/#cont_02
+                      - link "アスリート採用" [ref=e736] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/recruit/#cont_03
+                      - link "バリューデザイナー採用" [ref=e739] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/recruit/#cont_04
+                      - link "Valuence Records" [ref=e742] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/recruit/#cont_05
+                - text: 
+          - generic [ref=e743]:
+            - list [ref=e745]:
+              - listitem [ref=e746]
+              - listitem [ref=e748]:
+                - link [ref=e749] [cursor=pointer]:
+                  - /url: https://www.nankatsu-sc.com/
+              - listitem [ref=e751]:
+                - link [ref=e752] [cursor=pointer]:
+                  - /url: https://x.com/Valuence_group
+                  - generic [ref=e754]: 
+            - generic [ref=e755]:
+              - navigation [ref=e757]:
+                - list [ref=e758]:
+                  - listitem [ref=e759]:
+                    - link "お問い合わせ" [ref=e760] [cursor=pointer]:
+                      - /url: https://www.valuence.inc/contact/
+                  - listitem [ref=e761]:
+                    - link "プライバシーポリシー" [ref=e762] [cursor=pointer]:
+                      - /url: https://www.valuence.inc/privacy/
+                  - listitem [ref=e763]:
+                    - link "個人情報の取扱いについて" [ref=e764] [cursor=pointer]:
+                      - /url: https://www.valuence.inc/explanatory-matter/
+                  - listitem [ref=e765]:
+                    - link "反社会的勢力排除宣言" [ref=e766] [cursor=pointer]:
+                      - /url: https://www.valuence.inc/declaration/
+                  - listitem [ref=e767]:
+                    - link "外部通報制度" [ref=e768] [cursor=pointer]:
+                      - /url: https://www.valuence.inc/external-reporting-system/
+              - generic [ref=e769]:
+                - text: 
+                - generic [ref=e770]: © Valuence Holdings Inc.
+  - generic: 
+  - generic:  

@@ -1,0 +1,240 @@
+{
+  "url": "https://www.valuence.inc/recruit/",
+  "wrapperClass": "pages recruit setPc scrollUp loaded homeStart loadedDone pagesDelay loadedStart ",
+  "scrollHeight": 6231,
+  "usedClasses": {
+    "way": 8,
+    "txEffect_01": 6,
+    "navStyle_01": 1,
+    "js-rellax": 7,
+    "menuSection": 21,
+    "companySphereBnr": 1
+  },
+  "sectionCount": 27,
+  "sections": [
+    {
+      "cls": "menuSection",
+      "h": 299,
+      "padT": "90px",
+      "padB": "0px",
+      "mt": "100px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 195,
+      "padT": "90px",
+      "padB": "0px",
+      "mt": "100px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 195,
+      "padT": "90px",
+      "padB": "0px",
+      "mt": "100px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 123,
+      "padT": "90px",
+      "padB": "0px",
+      "mt": "100px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 499,
+      "padT": "90px",
+      "padB": "0px",
+      "mt": "100px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 595,
+      "padT": "90px",
+      "padB": "0px",
+      "mt": "100px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 123,
+      "padT": "90px",
+      "padB": "0px",
+      "mt": "100px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 134,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 134,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 134,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 134,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 134,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 134,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 134,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "articleStyle_10 way u-mb4 u-mb-sp80",
+      "h": 563,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "4px"
+    },
+    {
+      "cls": "articleStyle_10 way u-mb4 u-mb-sp80",
+      "h": 563,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "4px"
+    },
+    {
+      "cls": "articleStyle_10 way u-mb4 u-mb-sp80",
+      "h": 563,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "4px"
+    },
+    {
+      "cls": "articleStyle_10 way u-mb4 u-mb-sp100",
+      "h": 563,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "4px"
+    },
+    {
+      "cls": "recordsSecNew way",
+      "h": 719,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "companySphereBnr mrgStyle_01 way",
+      "h": 562,
+      "padT": "0px",
+      "padB": "80px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 132,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 112,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 132,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 72,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 192,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 132,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 92,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    }
+  ],
+  "animated": [
+    {
+      "cls": "",
+      "name": "txEffect_01",
+      "dur": "0.8s",
+      "iter": "1"
+    }
+  ]
+}
