@@ -30,4 +30,14 @@ describe('News — S12 仕上げ', () => {
     expect(thumb.exists()).toBe(true)
     expect(thumb.classes()).toContain('aspect-square')
   })
+
+  it('カードは実記事への実リンク(href="#"でない)を持ち、サムネ・タグが実データ', () => {
+    const w = mount(NewsPage, opts)
+    const cards = w.findAll('[data-news-card]')
+    const dead = cards.filter((a) => !a.attributes('href') || a.attributes('href') === '#')
+    expect(dead.length).toBe(0)
+    expect(cards[0].attributes('href')).toContain('valuence.inc/news/')
+    // 実サムネ(public/assets/v/news/)参照
+    expect(w.html()).toContain('/assets/v/news/')
+  })
 })

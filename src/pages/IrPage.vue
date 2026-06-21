@@ -19,31 +19,59 @@ onMounted(async () => {
 
 const fmtTime = (t?: number) => (t ? new Date(t * 1000).toLocaleString('ja-JP', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }) : '')
 
-// 左サイドバー（本家IR構成・実測）
-const sidebar: { title: string; links: string[] }[] = [
-  { title: '経営方針', links: ['トップメッセージ', 'コーポレート・ガバナンス', 'ディスクロージャー・ポリシー', 'リスク情報'] },
-  { title: '財務・業績情報', links: ['財務サマリ', '経営成績', '財務状況', 'キャッシュ・フローの状況'] },
-  { title: '投資家の皆さまへ', links: ['バリュエンスのあゆみ', 'バリュエンスの事業', '中期経営計画', '数字で見るバリュエンス'] },
-  { title: 'IR Topics', links: [] },
-  { title: 'IRライブラリ', links: ['決算短信・決算説明資料', '有価証券報告書・四半期報告書', '適時開示情報'] },
-  { title: '株式・株主情報', links: ['銘柄基本情報', '株価情報', '株主総会関連情報', '配当情報', '株式手続き', '定款・株式取扱規則', '電子公告'] },
-  { title: '株価情報', links: [] },
-  { title: '免責事項', links: [] },
-  { title: 'FAQ', links: [] },
+const O = 'https://www.valuence.inc'
+// 左サイドバー（本家IRナビ構成・実URL）。href は本家ページ（クローン未実装）なので外部リンク。
+const sidebar: { title: string; links: { label: string; href: string }[] }[] = [
+  { title: '経営方針', links: [
+    { label: 'トップメッセージ', href: O + '/ir/management/message/' },
+    { label: 'コーポレート・ガバナンス', href: O + '/ir/management/governance/' },
+    { label: 'ディスクロージャー・ポリシー', href: O + '/ir/management/policy/' },
+    { label: 'リスク情報', href: O + '/ir/management/risk-info/' },
+  ] },
+  { title: '財務・業績情報', links: [
+    { label: '財務サマリ', href: O + '/ir/finance/summary/' },
+    { label: '経営成績', href: O + '/ir/finance/pl/' },
+    { label: '財務状況', href: O + '/ir/finance/bs/' },
+    { label: 'キャッシュ・フローの状況', href: O + '/ir/finance/cf/' },
+  ] },
+  { title: '投資家の皆さまへ', links: [
+    { label: '中期経営計画', href: O + '/ir/investor/plan/' },
+    { label: '数字で見るバリュエンス', href: O + '/ir/investor/numbers/' },
+    { label: '電子公告', href: O + '/ir/investor/publicnotice/' },
+  ] },
+  { title: 'IRライブラリ', links: [
+    { label: '決算短信・決算説明資料', href: O + '/ir/library/results/' },
+    { label: '有価証券報告書・四半期報告書', href: O + '/ir/library/securities/' },
+    { label: '適時開示情報', href: O + '/ir/library/other/' },
+  ] },
+  { title: '株式・株主情報', links: [
+    { label: '銘柄基本情報', href: O + '/ir/stock/basic_info/' },
+    { label: '株価情報', href: O + '/ir/stock/price/' },
+    { label: '株主総会関連情報', href: O + '/ir/stock/meeting/' },
+    { label: '配当情報', href: O + '/ir/stock/dividend/' },
+    { label: '株式手続き', href: O + '/ir/stock/procedure/' },
+    { label: '定款・株式取扱規則', href: O + '/ir/stock/regulation/' },
+  ] },
+  { title: '免責事項', links: [{ label: '免責事項', href: O + '/ir/legalnotice/' }] },
+  { title: 'FAQ', links: [{ label: 'FAQ', href: O + '/ir/faq/' }] },
 ]
 
-// 右カラム 大型画像カード（本家: 大きい英字 + 小さい和文 14px/600 白）
-const cards: { en: string; ja: string; img: string }[] = [
-  { en: 'Top Message', ja: 'トップメッセージ', img: 'ir-img_04.webp' },
-  { en: 'Management Plan', ja: '中期経営企画', img: 'ir-img_05.webp' },
-  { en: 'Data Download', ja: 'データ一括ダウンロード', img: 'ir-img_06.webp' },
-  { en: 'IR Calendar', ja: 'IRカレンダー', img: 'img_58.webp' },
+// 右カラム 大型画像カード（本家: 大きい英字 + 小さい和文 14px/600 白）・実URL
+const cards: { en: string; ja: string; img: string; href: string }[] = [
+  { en: 'Top Message', ja: 'トップメッセージ', img: 'ir-img_04.webp', href: O + '/ir/management/message/' },
+  { en: 'Management Plan', ja: '中期経営企画', img: 'ir-img_05.webp', href: O + '/ir/investor/plan/' },
+  { en: 'Data Download', ja: 'データ一括ダウンロード', img: 'ir-img_06.webp', href: 'https://ssl4.eir-parts.net/doc/9270/new_release/1.zip' },
+  { en: 'IR Calendar', ja: 'IRカレンダー', img: 'img_58.webp', href: O + '/ir/calendar/' },
 ]
 
-const topics = [
-  { date: '2026.05.29', title: '2026年8月期 第2四半期決算短信を公開しました' },
-  { date: '2026.04.15', title: '統合報告書2025を公開しました' },
-  { date: '2026.03.28', title: '中期経営計画に関する説明資料を更新しました' },
+// IR Topics（本家 適時開示情報の実データ: 実日付 + 実PDF URL）
+const topics: { date: string; title: string; href: string }[] = [
+  { date: '2026.05.28', title: '新株予約権（ストックオプション）の消却に関するお知らせ', href: 'https://ssl4.eir-parts.net/doc/9270/tdnet/2824769/00.pdf' },
+  { date: '2026.04.10', title: '2026年8月期 第2四半期決算説明資料', href: 'https://ssl4.eir-parts.net/doc/9270/tdnet/2789087/00.pdf' },
+  { date: '2026.04.10', title: '通期連結業績予想及び配当予想の修正に関するお知らせ', href: 'https://ssl4.eir-parts.net/doc/9270/tdnet/2789077/00.pdf' },
+  { date: '2026.02.25', title: '新株予約権（ストックオプション）の消却に関するお知らせ', href: 'https://ssl4.eir-parts.net/doc/9270/tdnet/2767629/00.pdf' },
+  { date: '2026.01.30', title: '自己株式立会外買付取引（ToSTNeT-3）による自己株式の取得結果及び取得終了に関するお知らせ', href: 'https://ssl4.eir-parts.net/doc/9270/tdnet/2745828/00.pdf' },
+  { date: '2026.01.09', title: '2026年8月期 第1四半期決算説明資料', href: 'https://ssl4.eir-parts.net/doc/9270/tdnet/2739225/00.pdf' },
 ]
 </script>
 
@@ -53,29 +81,29 @@ const topics = [
 
     <section class="bg-white py-[64px] md:py-[96px]">
       <div class="container-val grid gap-12 lg:grid-cols-[260px_1fr]">
-        <!-- 左サイドバー（見出しは見出しタグにせず段落で。本家のナビ構成） -->
+        <!-- 左サイドバー（本家IRナビ・実URL/外部リンク） -->
         <aside class="space-y-7">
           <div v-for="s in sidebar" :key="s.title">
             <p class="text-[14px] font-bold text-val-black">{{ s.title }}</p>
             <ul v-if="s.links.length" class="mt-2.5 space-y-1.5">
-              <li v-for="l in s.links" :key="l">
-                <a href="#" class="text-[13px] text-val-gray transition-colors hover:text-val-green">{{ l }}</a>
+              <li v-for="l in s.links" :key="l.label">
+                <a :href="l.href" target="_blank" rel="noopener" class="text-[13px] text-val-gray transition-colors hover:text-val-green">{{ l.label }}</a>
               </li>
             </ul>
           </div>
           <div class="space-y-3 pt-2">
             <a href="/contact" class="btn-pill h-[44px] w-full border border-val-black text-[13px] text-val-black transition-colors hover:bg-val-black hover:text-white">お問い合わせ</a>
-            <a href="#" class="btn-pill h-[44px] w-full border border-val-black text-[13px] text-val-black transition-colors hover:bg-val-black hover:text-white">メール配信登録</a>
+            <a :href="O + '/ir/'" target="_blank" rel="noopener" class="btn-pill h-[44px] w-full border border-val-black text-[13px] text-val-black transition-colors hover:bg-val-black hover:text-white">メール配信登録</a>
           </div>
         </aside>
 
         <!-- 右カラム: IR Topics先頭 → 株価 → 大型画像カード（本家並び） -->
         <div class="space-y-6">
-          <!-- IR Topics（本家は右カラム先頭） -->
+          <!-- IR Topics（実適時開示・実PDFリンク） -->
           <div class="mb-[176px]">
             <h2 class="text-[32px] font-bold leading-none tracking-tight text-val-black">IR Topics</h2>
             <div class="mt-6 divide-y divide-black/10 border-t border-black/10">
-              <a v-for="t in topics" :key="t.title" href="#" class="group flex flex-col gap-1 py-5 sm:flex-row sm:items-center sm:gap-8">
+              <a v-for="t in topics" :key="t.title + t.date" :href="t.href" target="_blank" rel="noopener" class="group flex flex-col gap-1 py-5 sm:flex-row sm:items-center sm:gap-8">
                 <time class="shrink-0 text-sm text-val-gray tabular-nums">{{ t.date }}</time>
                 <span class="text-[15px] text-val-black transition-colors group-hover:text-val-green">{{ t.title }}</span>
               </a>
@@ -104,11 +132,13 @@ const topics = [
             </div>
           </div>
 
-          <!-- 大型画像カード（英字大 + 和文 14px/600 白）。捏造scale-105は撤去、reveal入場 -->
+          <!-- 大型画像カード（英字大 + 和文 14px/600 白）・実URL/外部リンク -->
           <a
             v-for="c in cards"
             :key="c.ja"
-            href="#"
+            :href="c.href"
+            target="_blank"
+            rel="noopener"
             v-reveal
             class="reveal-img group relative block aspect-[1290/300] w-full overflow-hidden rounded-sm"
           >
