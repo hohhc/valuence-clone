@@ -1,0 +1,237 @@
+{
+  "url": "https://www.valuence.inc/ir/",
+  "wrapperClass": "pages ir setPc scrollUp loaded homeStart loadedDone pagesDelay loadedStart loadE",
+  "scrollHeight": 3591,
+  "usedClasses": {
+    "way": 7,
+    "txEffect_01": 6,
+    "menuSection": 21
+  },
+  "sectionCount": 27,
+  "sections": [
+    {
+      "cls": "menuSection",
+      "h": 299,
+      "padT": "90px",
+      "padB": "0px",
+      "mt": "100px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 195,
+      "padT": "90px",
+      "padB": "0px",
+      "mt": "100px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 195,
+      "padT": "90px",
+      "padB": "0px",
+      "mt": "100px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 123,
+      "padT": "90px",
+      "padB": "0px",
+      "mt": "100px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 499,
+      "padT": "90px",
+      "padB": "0px",
+      "mt": "100px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 595,
+      "padT": "90px",
+      "padB": "0px",
+      "mt": "100px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 123,
+      "padT": "90px",
+      "padB": "0px",
+      "mt": "100px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 134,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 134,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 134,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 134,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 134,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 134,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 134,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "topIrNews way u-mb176 u-mb-sp128",
+      "h": 224,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "176px"
+    },
+    {
+      "cls": "eirBlock s_eirBlock eirGroup",
+      "h": 224,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "articleStyle_07",
+      "h": 300,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "articleStyle_07",
+      "h": 300,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "articleStyle_07",
+      "h": 300,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "articleStyle_07",
+      "h": 300,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 132,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 112,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 132,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 72,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 192,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 132,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 92,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    }
+  ],
+  "animated": [
+    {
+      "cls": "",
+      "name": "txEffect_01",
+      "dur": "0.8s",
+      "iter": "1"
+    }
+  ]
+}

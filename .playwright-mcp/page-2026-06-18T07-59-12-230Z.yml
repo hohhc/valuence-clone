@@ -1,0 +1,489 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - banner:
+      - generic:
+        - generic:
+          - link "Valuance Circular Design Company" [ref=e4] [cursor=pointer]:
+            - /url: https://www.valuence.inc
+            - img "Valuance Circular Design Company" [ref=e5]
+          - generic [ref=e6]:
+            - navigation [ref=e8]:
+              - list [ref=e9]:
+                - listitem [ref=e10]:
+                  - link "Company" [ref=e11] [cursor=pointer]:
+                    - /url: https://www.valuence.inc/company/
+                - listitem [ref=e12]:
+                  - link "Philosophy" [ref=e13] [cursor=pointer]:
+                    - /url: https://www.valuence.inc/philosophy/
+                - listitem [ref=e14]:
+                  - link "Business" [ref=e15] [cursor=pointer]:
+                    - /url: https://www.valuence.inc/business/
+                - listitem [ref=e16]:
+                  - link "News" [ref=e17] [cursor=pointer]:
+                    - /url: https://www.valuence.inc/news/news-pickup/
+                - listitem [ref=e18]:
+                  - link "IR" [ref=e19] [cursor=pointer]:
+                    - /url: https://www.valuence.inc/ir/
+                - listitem [ref=e20]:
+                  - link "Sustainability" [ref=e21] [cursor=pointer]:
+                    - /url: https://www.valuence.inc/sustainability/
+                - listitem [ref=e22]:
+                  - link "Recruit":
+                    - /url: https://www.valuence.inc/recruit/
+                - listitem [ref=e23]:
+                  - link "Contact" [ref=e24] [cursor=pointer]:
+                    - /url: https://www.valuence.inc/contact/
+            - list [ref=e26]:
+              - listitem [ref=e27]: 🇺🇸 EN
+              - listitem [ref=e28]:
+                - text: 🇯🇵
+                - generic [ref=e29]:
+                  - link "JP":
+                    - /url: https://www.valuence.inc/recruit/
+                - text: "|"
+            - search [ref=e32]:
+              - searchbox "Search"
+              - button [ref=e33] [cursor=pointer]:
+                - generic [ref=e35]: 
+              - text: 
+    - generic [ref=e37]:
+      - navigation [ref=e40]:
+        - list [ref=e41]:
+          - listitem [ref=e42]:
+            - generic [ref=e46]:
+              - link "Company" [ref=e47] [cursor=pointer]:
+                - /url: https://www.valuence.inc/company/
+                - paragraph [ref=e48]: Company
+              - generic [ref=e49] [cursor=pointer]:  
+          - listitem [ref=e50]:
+            - generic [ref=e54]:
+              - link "Philosophy" [ref=e55] [cursor=pointer]:
+                - /url: https://www.valuence.inc/philosophy/
+                - paragraph [ref=e56]: Philosophy
+              - generic [ref=e57] [cursor=pointer]:  
+          - listitem [ref=e58]:
+            - generic [ref=e62]:
+              - link "Business" [ref=e63] [cursor=pointer]:
+                - /url: https://www.valuence.inc/business/
+                - paragraph [ref=e64]: Business
+              - generic [ref=e65] [cursor=pointer]:  
+          - listitem [ref=e66]:
+            - generic [ref=e70]:
+              - link "News" [ref=e71] [cursor=pointer]:
+                - /url: https://www.valuence.inc/news/news-pickup/
+                - paragraph [ref=e72]: News
+              - generic [ref=e73] [cursor=pointer]:  
+          - listitem [ref=e74]:
+            - generic [ref=e78]:
+              - link "Investor Relations" [ref=e79] [cursor=pointer]:
+                - /url: https://www.valuence.inc/ir/
+                - paragraph [ref=e80]: Investor Relations
+              - generic [ref=e81] [cursor=pointer]:  
+          - listitem [ref=e82]:
+            - generic [ref=e86]:
+              - link "Sustainability" [ref=e87] [cursor=pointer]:
+                - /url: https://www.valuence.inc/sustainability/
+                - paragraph [ref=e88]: Sustainability
+              - generic [ref=e89] [cursor=pointer]:  
+          - listitem [ref=e90]:
+            - generic [ref=e94]:
+              - link "Recruit" [ref=e95] [cursor=pointer]:
+                - /url: https://www.valuence.inc/recruit/
+                - heading "Recruit" [level=2] [ref=e96]
+              - generic [ref=e97] [cursor=pointer]:  
+          - listitem [ref=e98]:
+            - link "Contact" [ref=e99] [cursor=pointer]:
+              - /url: https://www.valuence.inc/contact/
+      - generic [ref=e100]:
+        - list [ref=e102]:
+          - listitem [ref=e103]:
+            - link [ref=e104] [cursor=pointer]:
+              - /url: https://x.com/Valuence_group
+              - generic [ref=e106]: 
+        - generic [ref=e107]: © Valuence Holdings Inc.
+    - generic [ref=e108]:
+      - main [ref=e109]:
+        - heading "R e c r u i t" [level=1] [ref=e113]:
+          - generic [ref=e114]:
+            - generic [ref=e115]: R
+            - generic [ref=e116]: e
+            - generic [ref=e117]: c
+            - generic [ref=e118]: r
+            - generic [ref=e119]: u
+            - generic [ref=e120]: i
+            - generic [ref=e121]: t
+        - generic [ref=e125]:
+          - generic [ref=e127]:
+            - generic [ref=e128]:
+              - heading "「大切なことにフォーカスして 生きる人」を増やしたい。 人生の選択肢が広がる 価値提供を目指して。" [level=2] [ref=e129]:
+                - text: 「大切なことにフォーカスして 生きる人」を増やしたい。
+                - text: 人生の選択肢が広がる 価値提供を目指して。
+              - paragraph [ref=e131]:
+                - text: バリュエンスグループでは、誰かの不要なモノを、必要なヒトへとつないでいく、リユースをコアに、さまざまな事業を展開しています。
+                - text: それは、物質的な豊かさだけではなく、生き方の豊かさを追求し、
+                - text: 「大切なことにフォーカスして生きる」ことが、これからの世界の幸せに繋がると考えているからです。
+                - text: バリュエンスで、自分に向き合い、人に寄り添い、人生の選択肢が広がる価値や経験を提供することをシゴトにしませんか？
+            - navigation [ref=e135]:
+              - list [ref=e136]:
+                - listitem [ref=e137]:
+                  - link "新卒採用" [ref=e138] [cursor=pointer]:
+                    - /url: "#cont_01"
+                  - text: "|"
+                - listitem [ref=e139]:
+                  - link "中途採用" [ref=e140] [cursor=pointer]:
+                    - /url: "#cont_02"
+                  - text: "|"
+                - listitem [ref=e141]:
+                  - link "アスリート採用" [ref=e142] [cursor=pointer]:
+                    - /url: "#cont_03"
+                  - text: "|"
+                - listitem [ref=e143]:
+                  - link "バリューデザイナー採用" [ref=e144] [cursor=pointer]:
+                    - /url: "#cont_04"
+                  - text: "|"
+                - listitem [ref=e145]:
+                  - link "Valuence Records" [ref=e146] [cursor=pointer]:
+                    - /url: "#cont_05"
+          - link "N e w G r a d u a t e s 新卒採用 求む！サステナブルな 社会を創るメンバー リユースのメガベンチャーとしてグローバル展開するバリュエンスでは、活躍のフィールドは無限大。あなたの挑戦したいことを教えてください。" [ref=e153] [cursor=pointer]:
+            - /url: https://recruit.valuence.inc/
+            - generic [ref=e154]:
+              - heading "N e w G r a d u a t e s" [level=2] [ref=e155]:
+                - generic [ref=e156]:
+                  - generic [ref=e157]: "N"
+                  - generic [ref=e158]: e
+                  - generic [ref=e159]: w
+                  - generic [ref=e161]: G
+                  - generic [ref=e162]: r
+                  - generic [ref=e163]: a
+                  - generic [ref=e164]: d
+                  - generic [ref=e165]: u
+                  - generic [ref=e166]: a
+                  - generic [ref=e167]: t
+                  - generic [ref=e168]: e
+                  - generic [ref=e169]: s
+              - paragraph [ref=e170]: 新卒採用
+            - generic [ref=e171]:
+              - heading "求む！サステナブルな 社会を創るメンバー" [level=3] [ref=e172]:
+                - text: 求む！サステナブルな
+                - text: 社会を創るメンバー
+              - paragraph [ref=e174]: リユースのメガベンチャーとしてグローバル展開するバリュエンスでは、活躍のフィールドは無限大。あなたの挑戦したいことを教えてください。
+          - link "M i d - C a r e e r P r o f e s s i o n a l s 中途採用 異業種の知識、経験を活かし シナジーを生み出す バリュエンスへの中途採用社員は、そのほとんどが異業種からの転職です。リユースの概念にとらわれず、異業種からの新しい視点やアイデアを積極的に取り入れ、相乗効果を生み出しながら成長を続けています。" [ref=e181] [cursor=pointer]:
+            - /url: https://valuence-recruit.snar.jp/index.aspx
+            - generic [ref=e182]:
+              - heading "M i d - C a r e e r P r o f e s s i o n a l s" [level=2] [ref=e183]:
+                - generic [ref=e184]:
+                  - generic [ref=e185]: M
+                  - generic [ref=e186]: i
+                  - generic [ref=e187]: d
+                  - generic [ref=e188]: "-"
+                  - generic [ref=e189]: C
+                  - generic [ref=e190]: a
+                  - generic [ref=e191]: r
+                  - generic [ref=e192]: e
+                  - generic [ref=e193]: e
+                  - generic [ref=e194]: r
+                - generic [ref=e195]:
+                  - generic [ref=e196]: P
+                  - generic [ref=e197]: r
+                  - generic [ref=e198]: o
+                  - generic [ref=e199]: f
+                  - generic [ref=e200]: e
+                  - generic [ref=e201]: s
+                  - generic [ref=e202]: s
+                  - generic [ref=e203]: i
+                  - generic [ref=e204]: o
+                  - generic [ref=e205]: "n"
+                  - generic [ref=e206]: a
+                  - generic [ref=e207]: l
+                  - generic [ref=e208]: s
+              - paragraph [ref=e209]: 中途採用
+            - generic [ref=e210]:
+              - heading "異業種の知識、経験を活かし シナジーを生み出す" [level=3] [ref=e211]:
+                - text: 異業種の知識、経験を活かし
+                - text: シナジーを生み出す
+              - paragraph [ref=e213]: バリュエンスへの中途採用社員は、そのほとんどが異業種からの転職です。リユースの概念にとらわれず、異業種からの新しい視点やアイデアを積極的に取り入れ、相乗効果を生み出しながら成長を続けています。
+          - generic [ref=e218]:
+            - link "A t h l e t e s アスリート採用 アスリート活動と キャリアの両立を応援 バリュエンスでは、アスリートのデュアルキャリア（複業）をサポートする「アスリート採用」を行っています。練習や試合と仕事を両立し、スポーツとキャリア両方の経験を積むアスリートを応援します。" [ref=e220] [cursor=pointer]:
+              - /url: https://www.wantedly.com/projects/467836
+              - generic [ref=e221]:
+                - heading "A t h l e t e s" [level=2] [ref=e222]:
+                  - generic [ref=e223]:
+                    - generic [ref=e224]: A
+                    - generic [ref=e225]: t
+                    - generic [ref=e226]: h
+                    - generic [ref=e227]: l
+                    - generic [ref=e228]: e
+                    - generic [ref=e229]: t
+                    - generic [ref=e230]: e
+                    - generic [ref=e231]: s
+                - paragraph [ref=e232]: アスリート採用
+              - generic [ref=e233]:
+                - heading "アスリート活動と キャリアの両立を応援" [level=3] [ref=e234]:
+                  - text: アスリート活動と
+                  - text: キャリアの両立を応援
+                - paragraph [ref=e236]: バリュエンスでは、アスリートのデュアルキャリア（複業）をサポートする「アスリート採用」を行っています。練習や試合と仕事を両立し、スポーツとキャリア両方の経験を積むアスリートを応援します。
+            - link:
+              - /url: https://www.wantedly.com/projects/467836
+          - generic [ref=e241]:
+            - link "V a l u e D e s i g n e r s バリューデザイナー採用 提供するのは 「人生を変える価値」 バリュエンスのビジネスの起点ともなる「バリューデザイナー」。 お客さまの一生に寄り添い、ブランド品や骨董・美術品、車、不動産など、あらゆる実物資産に関する相談窓口として活躍します。" [ref=e243] [cursor=pointer]:
+              - /url: https://www.valuence.inc/value_designer/index.html
+              - generic [ref=e244]:
+                - heading "V a l u e D e s i g n e r s" [level=2] [ref=e245]:
+                  - generic [ref=e246]:
+                    - generic [ref=e247]: V
+                    - generic [ref=e248]: a
+                    - generic [ref=e249]: l
+                    - generic [ref=e250]: u
+                    - generic [ref=e251]: e
+                    - generic [ref=e253]: D
+                    - generic [ref=e254]: e
+                    - generic [ref=e255]: s
+                    - generic [ref=e256]: i
+                    - generic [ref=e257]: g
+                    - generic [ref=e258]: "n"
+                    - generic [ref=e259]: e
+                    - generic [ref=e260]: r
+                    - generic [ref=e261]: s
+                - paragraph [ref=e262]: バリューデザイナー採用
+              - generic [ref=e263]:
+                - heading "提供するのは 「人生を変える価値」" [level=3] [ref=e264]:
+                  - text: 提供するのは
+                  - text: 「人生を変える価値」
+                - paragraph [ref=e266]:
+                  - text: バリュエンスのビジネスの起点ともなる「バリューデザイナー」。
+                  - text: お客さまの一生に寄り添い、ブランド品や骨董・美術品、車、不動産など、あらゆる実物資産に関する相談窓口として活躍します。
+            - link:
+              - /url: https://www.valuence.inc/value_designer/index.html
+          - generic [ref=e269]:
+            - generic [ref=e270]:
+              - generic [ref=e271]:
+                - generic [ref=e272]:
+                  - generic:
+                    - figure
+                - generic [ref=e273]:
+                  - generic:
+                    - figure
+                - generic [ref=e274]:
+                  - generic:
+                    - figure
+                - generic [ref=e275]:
+                  - generic:
+                    - figure
+                - generic [ref=e276]:
+                  - generic:
+                    - figure
+                - generic [ref=e277]:
+                  - generic:
+                    - figure
+                - generic [ref=e278]:
+                  - generic:
+                    - figure
+              - heading "V a l u e n c e R e c o r d s" [level=2] [ref=e280]:
+                - generic [ref=e281]:
+                  - generic [ref=e282]: V
+                  - generic [ref=e283]: a
+                  - generic [ref=e284]: l
+                  - generic [ref=e285]: u
+                  - generic [ref=e286]: e
+                  - generic [ref=e287]: "n"
+                  - generic [ref=e288]: c
+                  - generic [ref=e289]: e
+                - generic [ref=e290]:
+                  - generic [ref=e291]: R
+                  - generic [ref=e292]: e
+                  - generic [ref=e293]: c
+                  - generic [ref=e294]: o
+                  - generic [ref=e295]: r
+                  - generic [ref=e296]: d
+                  - generic [ref=e297]: s
+            - generic [ref=e298]:
+              - heading "進化し続けるバリュエンスの 想いと挑戦の記録" [level=3] [ref=e299]
+              - paragraph [ref=e300]: バリュエンスレコード
+              - paragraph [ref=e302]:
+                - text: さまざまな職種で働く個性豊かな社員の仕事や価値観、働き方について紹介します。
+                - text: あなた自身もバリュエンスでどんな挑戦ができそうか、想像を広げてみてください。
+              - link "View More" [ref=e304] [cursor=pointer]:
+                - /url: https://sg.wantedly.com/companies/valuenceinc
+                - generic [ref=e305]: View More
+          - generic [ref=e323]:
+            - heading "循環をデザインする、企業であること。" [level=2] [ref=e324]
+            - link "Company" [ref=e326] [cursor=pointer]:
+              - /url: https://www.valuence.inc/company/
+              - generic [ref=e327]: Company
+      - contentinfo [ref=e328]:
+        - generic [ref=e329]:
+          - navigation [ref=e330]:
+            - generic [ref=e331]:
+              - link "Valuance Circular Design Company" [ref=e333] [cursor=pointer]:
+                - /url: https://www.valuence.inc
+                - img "Valuance Circular Design Company" [ref=e334]
+              - list [ref=e336]:
+                - listitem [ref=e337]:
+                  - link "Company" [ref=e338] [cursor=pointer]:
+                    - /url: https://www.valuence.inc/company/
+                  - generic [ref=e340]:
+                    - text:  
+                    - generic [ref=e342]:
+                      - link "会社概要" [ref=e345] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/company/#holding
+                        - generic [ref=e346]: 会社概要
+                      - link "CEO" [ref=e349] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/company/#ceo
+                      - link "役員紹介" [ref=e352] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/company/#directors
+                      - link "沿革" [ref=e355] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/company/#history
+                      - link "Global Action" [ref=e358] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/company/#globalAction
+                      - link "Valuence in Numbers" [ref=e361] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/company/#vin
+                      - link "Group" [ref=e364] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/company/#group
+                - listitem [ref=e365]:
+                  - link "Philosophy" [ref=e366] [cursor=pointer]:
+                    - /url: https://www.valuence.inc/philosophy/
+                  - generic [ref=e368]:
+                    - text:  
+                    - generic [ref=e370]:
+                      - link "Our Philosophy" [ref=e373] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/philosophy/#philosophy
+                      - link "Purpose" [ref=e376] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/philosophy/#purpose
+                      - link "Mission" [ref=e379] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/philosophy/#mission
+                      - link "Core Value" [ref=e382] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/philosophy/#coreValue
+                      - link "Value Design Map" [ref=e385] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/philosophy/#valueDesignMap
+                      - link "Value Mind" [ref=e388] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/philosophy/#valueMind
+                - listitem [ref=e389]:
+                  - link "Business" [ref=e390] [cursor=pointer]:
+                    - /url: https://www.valuence.inc/business/
+                  - generic [ref=e392]:
+                    - text:  
+                    - generic [ref=e394]:
+                      - link "買取事業" [ref=e397] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/business/purchasing/
+                      - link "小売事業" [ref=e400] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/business/retail/
+                      - link "オークション事業" [ref=e403] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/business/auction/
+                      - link "不動産事業" [ref=e406] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/business/realestate/
+                      - link "自動車事業" [ref=e409] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/business/cars/
+                      - link "テクノロジー事業" [ref=e412] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/business/technologies/
+                      - link "スポーツ事業" [ref=e415] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/business/sports/
+                - listitem [ref=e416]:
+                  - link "News" [ref=e417] [cursor=pointer]:
+                    - /url: https://www.valuence.inc/news/news-pickup/
+                  - generic [ref=e419]:
+                    - text:  
+                    - generic [ref=e421]:
+                      - link "All" [ref=e424] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/news/
+                      - link "プレスリリース" [ref=e427] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/news/category/news/
+                      - link "お知らせ" [ref=e430] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/news/category/notice/
+                      - link "メディア掲載" [ref=e433] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/news/category/media/
+                - listitem [ref=e434]:
+                  - link "IR" [ref=e435] [cursor=pointer]:
+                    - /url: https://www.valuence.inc/ir/
+                  - generic [ref=e437]:
+                    - text:  
+                    - generic [ref=e439]:
+                      - link "経営方針" [ref=e442] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/ir/management/
+                      - link "財務・業績情報" [ref=e445] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/ir/finance/
+                      - link "投資家の皆さまへ" [ref=e448] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/ir/investor/
+                      - link "IR Topics" [ref=e451] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/ir/news/
+                      - link "IRライブラリ" [ref=e454] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/ir/library/
+                      - link "株式・株主情報" [ref=e457] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/ir/stock/
+                      - link "IRカレンダー" [ref=e460] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/ir/calendar/
+                      - link "株価情報" [ref=e463] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/ir/stock/price/
+                      - link "免責事項" [ref=e466] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/ir/legalnotice/
+                      - link "FAQ" [ref=e469] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/ir/faq/
+                - listitem [ref=e470]:
+                  - link "Sustainability" [ref=e471] [cursor=pointer]:
+                    - /url: https://www.valuence.inc/sustainability/
+                  - generic [ref=e473]:
+                    - text:  
+                    - generic [ref=e475]:
+                      - link "サステナビリティ" [ref=e478] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/sustainability/
+                      - link "Environment" [ref=e481] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/sustainability/sustainability-detail/
+                      - link "Social" [ref=e484] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/sustainability/sustainability-detail/#social
+                      - link "Governance" [ref=e487] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/sustainability/sustainability-detail/#governance
+                      - link "価値創造ストーリー" [ref=e490] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/sustainability/value-creation-story/
+                      - link "ESGデータ" [ref=e493] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/sustainability/data/
+                      - link "コミュニティとの共存共栄" [ref=e496] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/sustainability/#corporatePhilanthropy
+                - listitem [ref=e497]:
+                  - link "Recruit" [ref=e498] [cursor=pointer]:
+                    - /url: https://www.valuence.inc/recruit/
+                  - generic [ref=e500]:
+                    - text:  
+                    - generic [ref=e502]:
+                      - link "新卒採用" [ref=e505] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/recruit/#cont_01
+                      - link "中途採用" [ref=e508] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/recruit/#cont_02
+                      - link "アスリート採用" [ref=e511] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/recruit/#cont_03
+                      - link "バリューデザイナー採用" [ref=e514] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/recruit/#cont_04
+                      - link "Valuence Records" [ref=e517] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/recruit/#cont_05
+                - text: 
+          - generic [ref=e518]:
+            - list [ref=e520]:
+              - listitem [ref=e521]
+              - listitem [ref=e523]:
+                - link [ref=e524] [cursor=pointer]:
+                  - /url: https://www.nankatsu-sc.com/
+              - listitem [ref=e526]:
+                - link [ref=e527] [cursor=pointer]:
+                  - /url: https://x.com/Valuence_group
+                  - generic [ref=e529]: 
+            - generic [ref=e530]:
+              - navigation [ref=e532]:
+                - list [ref=e533]:
+                  - listitem [ref=e534]:
+                    - link "お問い合わせ" [ref=e535] [cursor=pointer]:
+                      - /url: https://www.valuence.inc/contact/
+                  - listitem [ref=e536]:
+                    - link "プライバシーポリシー" [ref=e537] [cursor=pointer]:
+                      - /url: https://www.valuence.inc/privacy/
+                  - listitem [ref=e538]:
+                    - link "個人情報の取扱いについて" [ref=e539] [cursor=pointer]:
+                      - /url: https://www.valuence.inc/explanatory-matter/
+                  - listitem [ref=e540]:
+                    - link "反社会的勢力排除宣言" [ref=e541] [cursor=pointer]:
+                      - /url: https://www.valuence.inc/declaration/
+                  - listitem [ref=e542]:
+                    - link "外部通報制度" [ref=e543] [cursor=pointer]:
+                      - /url: https://www.valuence.inc/external-reporting-system/
+              - generic [ref=e544]:
+                - text: 
+                - generic [ref=e545]: © Valuence Holdings Inc.
+  - generic: 
+  - generic:  

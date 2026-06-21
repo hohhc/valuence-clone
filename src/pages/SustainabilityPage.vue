@@ -52,6 +52,43 @@ const steps = [
   { no: 'STEP 5', title: '指標、目標、アクションプランの策定', body: '関連部門から選出された代表者で構成される各分科会では、マテリアリティごとに達成度を測るための指標と目標、およびアクションプランを策定しました。目標の達成に向け、ESG推進委員会と関連部門との連携を深めていきます。' },
 ]
 
+// マテリアリティ・マトリクス（本家STEP5の2軸チャート: 17項目を ●◆■▲ でプロット）
+// 重点テーマ→マーカー: c=人生の選択肢…(●緑) / d=モノと思い…(◆緑) / s=Value Design…(■青) / t=地球・社会…(▲黄)
+const MM_THEME: Record<string, { glyph: string; color: string }> = {
+  c: { glyph: '●', color: '#3ca96c' },
+  d: { glyph: '◆', color: '#3ca96c' },
+  s: { glyph: '■', color: '#6fb3d6' },
+  t: { glyph: '▲', color: '#e0c61f' },
+}
+// row: 0=重大 / 1=大 / 2=中（縦・地球社会への影響度）, col: 0=中 / 1=大 / 2=重大（横・事業への影響度）
+const MATERIALITY = [
+  { no: 1, label: '持続可能な消費の促進', th: 'c', row: 0, col: 2 },
+  { no: 2, label: '人生の選択肢が広がる商品とサービスの提供', th: 'c', row: 0, col: 2 },
+  { no: 3, label: '革新的・創造的なマーケットのデザイン', th: 'd', row: 0, col: 2 },
+  { no: 4, label: 'ガバナンス・コンプライアンス・ビジネス倫理', th: 't', row: 0, col: 2 },
+  { no: 5, label: '顧客のファン化と長期的な顧客関係', th: 'c', row: 0, col: 2 },
+  { no: 10, label: 'コミュニティとの共存共栄', th: 'd', row: 0, col: 1 },
+  { no: 6, label: '人権尊重', th: 't', row: 1, col: 2 },
+  { no: 7, label: 'データプライバシーとサイバーセキュリティ', th: 'd', row: 1, col: 2 },
+  { no: 8, label: '労働安全衛生と従業員のウェルビーイング', th: 's', row: 1, col: 2 },
+  { no: 11, label: '気候変動対策', th: 't', row: 1, col: 1 },
+  { no: 12, label: 'ステークホルダー・エンゲージメント', th: 't', row: 1, col: 1 },
+  { no: 13, label: '責任あるマーケティングと消費者意識', th: 'd', row: 1, col: 1 },
+  { no: 14, label: 'DEIB', th: 's', row: 1, col: 1 },
+  { no: 9, label: '人材獲得・定着・人材開発', th: 's', row: 2, col: 2 },
+  { no: 15, label: '廃棄物管理', th: 't', row: 2, col: 1 },
+  { no: 16, label: '水資源管理', th: 't', row: 2, col: 1 },
+  { no: 17, label: '生物多様性', th: 't', row: 2, col: 0 },
+]
+const mmCell = (row: number, col: number) =>
+  MATERIALITY.filter((m) => m.row === row && m.col === col).sort((a, b) => a.no - b.no)
+const MM_LEGEND = [
+  { th: 'c', label: '人生の選択肢が広がる価値提供' },
+  { th: 'd', label: 'モノと思いが循環するグローバル経済圏' },
+  { th: 's', label: 'Value Designの源泉となる文化と人材力' },
+  { th: 't', label: '地球・社会にとって誠実な事業運営' },
+]
+
 // 価値創造ストーリーの円環（5ステージを五角配置・本家band実測）
 const vcsSteps = [
   { no: '1', label: 'Input', illust: 'vcs-illust_01.webp', top: '4%', left: '50%' },
@@ -225,9 +262,52 @@ const community = [
           </div>
         </div>
 
-        <!-- マテリアリティ・マトリックス図 -->
-        <div class="reveal-img mt-12 w-full overflow-hidden" v-reveal>
-          <img :src="asset('mm-img_02.png')" alt="マテリアリティ・マトリックス" class="w-full" />
+        <!-- マテリアリティ・マトリックス図（17項目を2軸にプロット） -->
+        <div class="mt-16 w-full overflow-x-auto">
+          <div class="min-w-[820px]">
+            <div class="flex">
+              <!-- Y軸タイトル -->
+              <div class="flex w-7 items-center justify-center">
+                <span class="whitespace-nowrap text-[12px] font-bold tracking-wider text-val-black [writing-mode:vertical-rl]">地球・社会への影響度</span>
+              </div>
+              <div class="flex-1">
+                <!-- 3×3 グリッド（行: 重大/大/中、各行に Y目盛 + 3セル） -->
+                <div class="grid grid-cols-[2.5rem_1fr_1fr_1fr]">
+                  <template v-for="(ry, r) in ['重大', '大', '中']" :key="ry">
+                    <div class="flex items-center justify-end pr-3 text-[12px] font-bold text-val-black">{{ ry }}</div>
+                    <div v-for="c in 3" :key="c" class="min-h-[150px] border border-black/10 p-3">
+                      <ul class="space-y-2">
+                        <li v-for="m in mmCell(r, c - 1)" :key="m.no" data-mm-item class="flex items-start gap-1.5 text-[11px] leading-tight text-val-black">
+                          <span class="shrink-0 tabular-nums">{{ m.no }}.</span>
+                          <span class="shrink-0" :style="{ color: MM_THEME[m.th].color }">{{ MM_THEME[m.th].glyph }}</span>
+                          <span>{{ m.label }}</span>
+                        </li>
+                      </ul>
+                    </div>
+                  </template>
+                </div>
+                <!-- X目盛 -->
+                <div class="grid grid-cols-[2.5rem_1fr_1fr_1fr] text-center text-[12px] font-bold text-val-black">
+                  <div></div>
+                  <div class="pt-2">中</div>
+                  <div class="pt-2">大</div>
+                  <div class="pt-2">重大</div>
+                </div>
+                <!-- X軸タイトル -->
+                <div class="mt-1 grid grid-cols-[2.5rem_1fr]">
+                  <div></div>
+                  <div class="text-center text-[12px] font-bold tracking-wider text-val-black">事業への影響度</div>
+                </div>
+              </div>
+            </div>
+            <!-- 凡例 -->
+            <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-[11px] text-val-black">
+              <span class="font-bold">重点テーマ：</span>
+              <span v-for="l in MM_LEGEND" :key="l.th" class="flex items-center gap-1.5">
+                <span :style="{ color: MM_THEME[l.th].color }">{{ MM_THEME[l.th].glyph }}</span>{{ l.label }}
+              </span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -296,9 +376,20 @@ const community = [
     <section id="vcs" class="bg-white pt-[200px]">
       <div class="container-val">
         <div class="relative mx-auto aspect-square w-full max-w-[760px]">
-          <!-- 本家の有機ペンタゴン: 5イラストを緑曲線で連結（破線回転リングは本家に無いため撤去） -->
+          <!-- 本家: 5イラストをソリッドな緑の方向矢印で循環連結（破線ではなく実線＋矢印頭） -->
           <svg class="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-            <polygon points="50,12 86,40 73,84 27,84 14,40" stroke="rgba(0,136,63,0.35)" stroke-width="0.6" stroke-dasharray="2 2" fill="none" />
+            <defs>
+              <marker id="vcs-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+                <path d="M0,0 L10,5 L0,10 z" fill="#3ca96c" />
+              </marker>
+            </defs>
+            <g stroke="#3ca96c" stroke-width="0.9" stroke-linecap="round" marker-end="url(#vcs-arrow)">
+              <line x1="60.8" y1="20.4" x2="75.9" y2="32.2" />
+              <line x1="82.1" y1="53.2" x2="76.6" y2="71.7" />
+              <line x1="59.2" y1="84" x2="39.9" y2="84" />
+              <line x1="23.1" y1="70.8" x2="17.6" y2="52.3" />
+              <line x1="24.8" y1="31.6" x2="39.9" y2="19.8" />
+            </g>
           </svg>
 
           <!-- 中心タイトル -->

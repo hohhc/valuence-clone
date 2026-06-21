@@ -1,0 +1,162 @@
+{
+  "url": "https://www.valuence.inc/contact/",
+  "scrollHeight": 2555,
+  "usedClasses": {
+    "way": 1,
+    "txEffect_01": 1,
+    "inputStyle_01": 5,
+    "inputStyle_02": 2,
+    "radioStyle_01": 1,
+    "menuSection": 21,
+    "wpcf7": 1
+  },
+  "fields": [
+    {
+      "tag": "input",
+      "type": "search",
+      "name": "s",
+      "required": false,
+      "placeholder": "Search"
+    },
+    {
+      "tag": "input",
+      "type": "hidden",
+      "name": "_wpcf7",
+      "required": false,
+      "placeholder": ""
+    },
+    {
+      "tag": "input",
+      "type": "hidden",
+      "name": "_wpcf7_version",
+      "required": false,
+      "placeholder": ""
+    },
+    {
+      "tag": "input",
+      "type": "hidden",
+      "name": "_wpcf7_locale",
+      "required": false,
+      "placeholder": ""
+    },
+    {
+      "tag": "input",
+      "type": "hidden",
+      "name": "_wpcf7_unit_tag",
+      "required": false,
+      "placeholder": ""
+    },
+    {
+      "tag": "input",
+      "type": "hidden",
+      "name": "_wpcf7_container_post",
+      "required": false,
+      "placeholder": ""
+    },
+    {
+      "tag": "input",
+      "type": "hidden",
+      "name": "_wpcf7_posted_data_hash",
+      "required": false,
+      "placeholder": ""
+    },
+    {
+      "tag": "select",
+      "type": "select-one",
+      "name": "contact_type",
+      "required": false,
+      "placeholder": "",
+      "optsCount": 8
+    },
+    {
+      "tag": "select",
+      "type": "select-one",
+      "name": "contact_company",
+      "required": false,
+      "placeholder": "",
+      "optsCount": 6
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "name": "contact_name",
+      "required": false,
+      "placeholder": "お名前"
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "name": "company_name",
+      "required": false,
+      "placeholder": "御社名"
+    },
+    {
+      "tag": "input",
+      "type": "tel",
+      "name": "contact_tel",
+      "required": false,
+      "placeholder": "ハイフンなし半角数字"
+    },
+    {
+      "tag": "input",
+      "type": "email",
+      "name": "contact_email",
+      "required": false,
+      "placeholder": "example@valuence.inc"
+    },
+    {
+      "tag": "textarea",
+      "type": "textarea",
+      "name": "contact_body",
+      "required": false,
+      "placeholder": "具体的にお書きください。"
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "name": "acceptance-form",
+      "required": false,
+      "placeholder": ""
+    },
+    {
+      "tag": "input",
+      "type": "submit",
+      "name": "",
+      "required": false,
+      "placeholder": ""
+    },
+    {
+      "tag": "input",
+      "type": "hidden",
+      "name": "_cf7msm_multistep_tag",
+      "required": false,
+      "placeholder": ""
+    },
+    {
+      "tag": "input",
+      "type": "hidden",
+      "name": "cf7msm-no-ss",
+      "required": false,
+      "placeholder": ""
+    }
+  ],
+  "selectOpts": [
+    "選択してください",
+    "当社事業、ビジネスについて",
+    "IR、決算情報について",
+    "取材のご依頼、メディア出演について",
+    "採用について",
+    "外部通報",
+    "資本業務提携、M&Aについて",
+    "その他"
+  ],
+  "labels": [
+    "個人情報の取り扱いについて同意する。"
+  ],
+  "btnInfo": {
+    "text": "",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "0px none rgb(0, 0, 0)",
+    "w": 12
+  }
+}

@@ -92,19 +92,23 @@ const categories: Category[] = [
 
 // カテゴリ → アンカーID（スティッキータブナビ用）
 const catId = (en: string) => en.toLowerCase().replace(/\s+/g, '-')
+
+// 本家のタブナビ順は本文セクション順と異なる（Technologies が Real Estate/Cars より前）
+const NAV_ORDER = ['Purchasing', 'Retail', 'Auction', 'Technologies', 'Real Estate', 'Cars', 'Sports']
+const navCategories = NAV_ORDER.map((en) => categories.find((c) => c.en === en)).filter((c): c is Category => !!c)
 </script>
 
 <template>
   <div>
-    <!-- Hero: 白地に Business 見出し → フル幅 KV 画像 -->
-    <section class="bg-white pt-[140px] md:pt-[186px]">
+    <!-- Hero: 白地に Business 見出し → 左ガター/右ブリードの KV 画像（本家準拠） -->
+    <section class="overflow-hidden bg-white pt-[140px] md:pt-[186px]">
       <div class="container-bleed">
         <h1 class="font-bold leading-none tracking-tight text-val-black text-[44px] md:text-[56.25px]">
           <SplitReveal text="Business" />
         </h1>
         <div
           v-reveal
-          class="mt-[44px] aspect-[1290/509] w-full overflow-hidden rounded-sm bg-cover bg-center"
+          class="mt-[44px] -mr-6 aspect-[1290/509] overflow-hidden rounded-l-sm bg-cover bg-center md:-mr-[70px]"
           :style="{ backgroundImage: `url(${asset('kv_20.webp')})` }"
         />
       </div>
@@ -129,7 +133,7 @@ const catId = (en: string) => en.toLowerCase().replace(/\s+/g, '-')
     <!-- スティッキー・カテゴリタブナビ（menuSection top:100/padT:90 相当） -->
     <nav class="sticky top-[72px] z-30 border-y border-black/10 bg-white/90 backdrop-blur">
       <div class="container-bleed flex flex-wrap gap-x-7 gap-y-2 py-4 text-[13px] text-val-gray">
-        <a v-for="cat in categories" :key="cat.en" :href="`#${catId(cat.en)}`" class="navStyle whitespace-nowrap transition-colors hover:text-val-green">{{ cat.en }}</a>
+        <a v-for="cat in navCategories" :key="cat.en" :href="`#${catId(cat.en)}`" class="navStyle whitespace-nowrap transition-colors hover:text-val-green">{{ cat.en }}</a>
       </div>
     </nav>
 

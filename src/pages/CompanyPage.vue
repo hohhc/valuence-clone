@@ -41,6 +41,15 @@ const history: [string, string][] = [
   ['2004', '6月 ブランドリユース1号店「ナンバdeなんぼ屋」オープン'],
 ]
 
+// 本家の中央軸タイムライン用に「年 → 月別エントリ」へ分解（／区切り、先頭の「N月」を抽出）
+const historyEntries = history.map(([year, ev]) => ({
+  year,
+  months: ev.split('／').map((seg) => {
+    const m = seg.match(/^\s*(\d{1,2}月)\s*(.*)$/)
+    return m ? { month: m[1], text: m[2] } : { month: '', text: seg.trim() }
+  }),
+}))
+
 const selected = ref<Director | null>(null)
 const open = (d: Director) => (selected.value = d)
 const close = () => (selected.value = null)
@@ -49,11 +58,11 @@ const close = () => (selected.value = null)
 <template>
   <div>
     <!-- 本家準拠: 白地に黒見出し＋サブ → 下にフル幅バナー画像 -->
-    <section class="bg-white pt-[140px]">
+    <section class="overflow-hidden bg-white pt-[140px]">
       <div class="container-val">
         <h1 class="font-bold leading-none tracking-tight text-val-black text-[44px] md:text-[56.25px]"><SplitReveal text="Company" /></h1>
         <h2 class="mt-5 text-[20px] font-bold text-val-black">循環をデザインする、企業であること。</h2>
-        <div class="mt-10 aspect-[1290/509] w-full overflow-hidden rounded-sm bg-cover bg-center" :style="{ backgroundImage: `url(${asset('kv_18.webp')})` }" />
+        <div class="mt-10 aspect-[1290/509] overflow-hidden rounded-l-sm bg-cover bg-center md:mr-[calc(50%-50vw)]" :style="{ backgroundImage: `url(${asset('kv_18.webp')})` }" />
       </div>
     </section>
 
@@ -78,16 +87,20 @@ const close = () => (selected.value = null)
       </div>
     </section>
 
-    <!-- CEO -->
-    <section id="ceo" class="bg-[#f7f7f5] py-[88px] md:py-[140px]">
-      <div class="container-val grid items-center gap-12 lg:grid-cols-[440px_1fr]">
-        <div class="aspect-[725/826] overflow-hidden rounded-sm bg-cover bg-center" :style="{ backgroundImage: `url(${asset('kv_19.webp')})` }" />
-        <div>
-          <p class="text-sm font-medium text-val-gray">CEO Message</p>
-          <h2 class="mt-2 font-bold leading-[1.0] tracking-tight text-val-black text-[44px] md:text-[72px] lg:text-[103px] lg:leading-[103px]">
-            <SplitReveal text="Shinsuke Sakimoto Profile" />
+    <!-- CEO（本家: 巨大タイトルが大判写真に重なる editorial レイアウト） -->
+    <section id="ceo" class="overflow-hidden bg-[#f7f7f5] py-[88px] md:py-[140px]">
+      <div class="container-val">
+        <p class="text-sm font-medium text-val-gray">CEO Message</p>
+        <div class="relative mt-6">
+          <!-- 写真（左・大判 725×826相当） -->
+          <div class="aspect-[725/826] w-full max-w-[600px] overflow-hidden rounded-sm bg-cover bg-center" :style="{ backgroundImage: `url(${asset('kv_19.webp')})` }" />
+          <!-- 巨大タイトル: 単語単位で3行（途中改行バグ是正）／lg で写真に重ねる -->
+          <h2 class="mt-6 font-bold leading-[0.98] tracking-tight text-val-black text-[44px] md:text-[80px] lg:absolute lg:left-[330px] lg:top-[48px] lg:z-10 lg:mt-0 lg:max-w-[860px] lg:text-[108px]">
+            <SplitReveal :text="'Shinsuke\nSakimoto\nProfile'" />
           </h2>
-          <p class="mt-6 leading-[2] text-val-muted">
+        </div>
+        <div class="mt-10 lg:ml-auto lg:max-w-[640px]">
+          <p class="leading-[2] text-val-muted">
             私たちは「リユース」を起点に、ものに新たな価値を見出し循環させていきます。一人ひとりが大切なことにフォーカスして生きられる社会へ。人にも地球にもやさしい循環を、デザインの力で世界中に広げてまいります。
           </p>
           <p class="mt-6 text-sm text-val-black">代表取締役社長 CEO　<span class="font-bold">嵜本 晋輔</span></p>
@@ -95,18 +108,21 @@ const close = () => (selected.value = null)
       </div>
     </section>
 
-    <!-- Directors（クリックでモーダル） -->
+    <!-- Directors（本家: 全幅連続グレー帯に大判人物→白地に氏名／クリックでモーダル） -->
     <section id="directors" class="bg-white py-[88px] md:py-[140px]">
       <div class="container-val">
         <h3 class="text-[32px] font-bold leading-none tracking-tight text-val-black"><SplitReveal text="Directors" /></h3>
         <h2 class="mt-3 text-[14px] font-medium text-val-black">役員紹介</h2>
-        <div class="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
-          <button v-for="d in DIRECTORS" :key="d.en" data-director type="button" class="group text-left" @click="open(d)">
-            <div class="aspect-[360/450] overflow-hidden rounded-sm bg-[#e7e7e2] bg-cover bg-center transition-opacity group-hover:opacity-90" :style="d.img ? { backgroundImage: `url(${asset(d.img)})` } : {}" />
-            <p class="mt-3 text-xs text-val-gray">{{ d.role }}</p>
-            <h2 class="text-[12px] font-bold text-val-black">{{ d.ja }} {{ d.en }}</h2>
-          </button>
-        </div>
+      </div>
+      <!-- 全幅: 列間の隙間なしでグレーが連続する帯になる -->
+      <div class="mt-10 grid grid-cols-2 md:grid-cols-4">
+        <button v-for="d in DIRECTORS" :key="d.en" data-director type="button" class="group block text-left" @click="open(d)">
+          <div class="aspect-[360/450] overflow-hidden bg-[#e7e7e2] bg-cover bg-center transition-transform duration-500 group-hover:scale-[1.03]" :style="d.img ? { backgroundImage: `url(${asset(d.img)})` } : {}" />
+          <div class="bg-white px-4 pb-2 pt-3 md:px-6">
+            <p class="text-xs text-val-gray">{{ d.role }}</p>
+            <h2 class="text-[13px] font-bold text-val-black">{{ d.ja }} <span class="text-val-gray">{{ d.en }}</span></h2>
+          </div>
+        </button>
       </div>
     </section>
 
@@ -133,15 +149,35 @@ const close = () => (selected.value = null)
       </div>
     </Teleport>
 
-    <!-- History -->
+    <!-- History（本家: 中央軸の縦タイムライン／年が左右交互・年ノードにドット・月別サブエントリ） -->
     <section id="history" class="bg-[#f7f7f5] py-[88px] md:py-[140px]">
       <div class="container-val">
         <h3 class="text-[32px] font-bold leading-none tracking-tight text-val-black"><SplitReveal text="History" /></h3>
         <h2 class="mt-3 text-[14px] font-medium text-val-black">沿革</h2>
-        <div class="mt-10 border-t border-black/10">
-          <div v-for="[y, ev] in history" :key="y" class="grid gap-2 border-b border-black/10 py-7 md:grid-cols-[160px_1fr] md:gap-10">
-            <h2 class="text-[30px] font-bold leading-none text-val-black">{{ y }}</h2>
-            <p class="leading-[1.9] text-val-muted">{{ ev }}</p>
+
+        <div class="relative mt-12 md:mt-16">
+          <!-- 中央の縦ライン -->
+          <span class="absolute left-4 top-0 h-full w-px bg-black/15 md:left-1/2" aria-hidden="true" />
+          <div class="space-y-12 md:space-y-20">
+            <div
+              v-for="(entry, i) in historyEntries"
+              :key="entry.year"
+              class="relative pl-12 md:grid md:grid-cols-2 md:gap-x-16 md:pl-0"
+              :class="i % 2 === 0 ? 'md:[&>*]:col-start-2' : ''"
+            >
+              <!-- 年ノードのドット -->
+              <span class="absolute left-4 top-2 z-10 h-3 w-3 -translate-x-1/2 rounded-full bg-val-green md:left-1/2" aria-hidden="true" />
+              <!-- 年＋月別エントリ（偶数=右 / 奇数=左 交互） -->
+              <div :class="i % 2 === 0 ? 'md:pl-12' : 'md:pr-12 md:text-right'">
+                <h2 class="text-[40px] font-bold leading-none text-val-black md:text-[48px]">{{ entry.year }}</h2>
+                <dl class="mt-5 space-y-5">
+                  <div v-for="(m, mi) in entry.months" :key="mi" data-history-month>
+                    <dt v-if="m.month" class="text-[15px] font-bold text-val-black">{{ m.month }}</dt>
+                    <dd class="mt-1 text-[13px] leading-[1.8] text-val-muted">{{ m.text }}</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -165,38 +201,44 @@ const close = () => (selected.value = null)
         </div>
 
         <div class="mt-12 space-y-20">
-          <div v-for="g in GROUP_COMPANIES" :id="g.id" :key="g.id" class="scroll-mt-[140px]">
-            <div class="flex flex-col gap-3 border-b border-black/10 pb-6 md:flex-row md:items-end md:justify-between">
+          <div v-for="g in GROUP_COMPANIES" :id="g.id" :key="g.id" class="scroll-mt-[140px] border-t border-black/10 pt-10 lg:grid lg:grid-cols-[280px_1fr] lg:gap-x-12">
+            <!-- 左カラム: ロゴ + Contact ピル（本家配置） -->
+            <div class="flex flex-col items-start gap-5">
               <img :src="asset(g.logo)" :alt="g.name" class="h-9 w-auto object-contain" />
-              <router-link :to="`/contact?${g.contactQuery}`" class="btn-pill h-[40px] w-[160px] border border-val-black text-[12px] text-val-black transition-colors hover:bg-val-black hover:text-white">お問い合わせ</router-link>
-            </div>
-            <p class="mt-6 max-w-3xl leading-[2] text-val-muted">{{ g.description }}</p>
-
-            <!-- ブランドロゴ -->
-            <div v-if="g.brandLogos.length" class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-6">
-              <img v-for="b in g.brandLogos" :key="b" data-brand-logo :src="asset(b)" alt="" class="h-7 w-auto object-contain md:h-8" />
+              <router-link :to="`/contact?${g.contactQuery}`" class="btn-pill h-[40px] w-[160px] border border-val-black text-[12px] text-val-black transition-colors hover:bg-val-black hover:text-white">Contact</router-link>
             </div>
 
-            <!-- 子会社 -->
-            <div v-if="g.subsidiaries" class="mt-8">
-              <h3 class="text-[14px] font-bold text-val-black">子会社</h3>
-              <ul class="mt-3 flex flex-wrap gap-x-8 gap-y-1 text-sm text-val-muted">
-                <li v-for="s in g.subsidiaries" :key="s">{{ s }}</li>
-              </ul>
-            </div>
+            <!-- 右カラム: 社名見出し + 説明 + ブランドロゴ + 拠点 -->
+            <div class="mt-8 lg:mt-0">
+              <h2 class="text-[20px] font-bold text-val-black">{{ g.name }}</h2>
+              <p class="mt-4 max-w-3xl leading-[2] text-val-muted">{{ g.description }}</p>
 
-            <!-- 拠点（Google Maps） -->
-            <div class="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-              <div v-for="o in g.offices" :key="o.name">
-                <h3 class="text-[18px] font-medium text-val-black">{{ o.name }}</h3>
-                <p class="mt-1 text-sm leading-relaxed text-val-muted">{{ o.address }}</p>
-                <iframe
-                  :src="o.map"
-                  class="mt-3 aspect-[4/3] w-full rounded-sm border-0"
-                  loading="lazy"
-                  referrerpolicy="no-referrer-when-downgrade"
-                  :title="`${g.name} ${o.name} 地図`"
-                />
+              <!-- ブランドロゴ -->
+              <div v-if="g.brandLogos.length" class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-6">
+                <img v-for="b in g.brandLogos" :key="b" data-brand-logo :src="asset(b)" alt="" class="h-7 w-auto object-contain md:h-8" />
+              </div>
+
+              <!-- 子会社 -->
+              <div v-if="g.subsidiaries" class="mt-8">
+                <h3 class="text-[14px] font-bold text-val-black">子会社</h3>
+                <ul class="mt-3 flex flex-wrap gap-x-8 gap-y-1 text-sm text-val-muted">
+                  <li v-for="s in g.subsidiaries" :key="s">{{ s }}</li>
+                </ul>
+              </div>
+
+              <!-- 拠点（Google Maps） -->
+              <div class="mt-10 grid gap-8 md:grid-cols-2">
+                <div v-for="o in g.offices" :key="o.name">
+                  <h3 class="text-[18px] font-medium text-val-black">{{ o.name }}</h3>
+                  <p class="mt-1 text-sm leading-relaxed text-val-muted">{{ o.address }}</p>
+                  <iframe
+                    :src="o.map"
+                    class="mt-3 aspect-[4/3] w-full rounded-sm border-0"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    :title="`${g.name} ${o.name} 地図`"
+                  />
+                </div>
               </div>
             </div>
           </div>

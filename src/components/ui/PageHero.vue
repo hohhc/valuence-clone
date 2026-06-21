@@ -6,15 +6,16 @@ defineProps<{ titleEn: string; subtitle?: string; kv?: string }>()
 </script>
 
 <template>
-  <section class="bg-white pt-[140px]">
+  <section class="overflow-hidden bg-white pt-[140px]">
     <div class="container-val">
       <h1 class="font-bold leading-none tracking-tight text-val-black text-[44px] md:text-[56.25px]">
         <SplitReveal :text="titleEn" />
       </h1>
       <p v-if="subtitle" class="mt-4 text-[13px] font-medium tracking-[0.15em] text-val-gray">{{ subtitle }}</p>
+      <!-- 本家: 左ガター/右ブリード（中央寄せコンテナから右端まで伸ばす） -->
       <div
         v-if="kv"
-        class="mt-10 aspect-[1290/509] w-full overflow-hidden rounded-sm bg-cover bg-center"
+        class="mt-10 aspect-[1290/509] overflow-hidden rounded-l-sm bg-cover bg-center md:mr-[calc(50%-50vw)]"
         :style="{ backgroundImage: `url(${kv})` }"
       />
     </div>

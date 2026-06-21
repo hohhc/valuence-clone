@@ -1,0 +1,270 @@
+{
+  "url": "https://www.valuence.inc/philosophy/",
+  "wrapperClass": "pages philosophy philosophyProd setPc scrollUp loaded homeStart loadedDone pages",
+  "scrollHeight": 17023,
+  "usedClasses": {
+    "way": 1,
+    "txEffect_01": 1,
+    "navStyle_01": 1,
+    "rellaxImgWrap": 1,
+    "js-rellax": 4,
+    "menuSection": 21
+  },
+  "sectionCount": 48,
+  "sections": [
+    {
+      "cls": "menuSection",
+      "h": 299,
+      "padT": "90px",
+      "padB": "0px",
+      "mt": "100px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 195,
+      "padT": "90px",
+      "padB": "0px",
+      "mt": "100px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 195,
+      "padT": "90px",
+      "padB": "0px",
+      "mt": "100px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 123,
+      "padT": "90px",
+      "padB": "0px",
+      "mt": "100px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 499,
+      "padT": "90px",
+      "padB": "0px",
+      "mt": "100px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 595,
+      "padT": "90px",
+      "padB": "0px",
+      "mt": "100px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 123,
+      "padT": "90px",
+      "padB": "0px",
+      "mt": "100px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 134,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 134,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 134,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 134,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 134,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 134,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 134,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "state",
+      "h": 970,
+      "padT": "60px",
+      "padB": "60px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "state u-mb300 u-mb-sp188",
+      "h": 823,
+      "padT": "60px",
+      "padB": "60px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "state",
+      "h": 565,
+      "padT": "60px",
+      "padB": "60px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "item style_01 u-mb-sp70",
+      "h": 211,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "121.875px",
+      "mb": "0px"
+    },
+    {
+      "cls": "item style_02 u-mb-sp76",
+      "h": 295,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "37.5px",
+      "mb": "0px"
+    },
+    {
+      "cls": "item style_03",
+      "h": 314,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "18.75px",
+      "mb": "0px"
+    },
+    {
+      "cls": "state mrgStyle_01 u-mb200 u-mb-sp132",
+      "h": 743,
+      "padT": "60px",
+      "padB": "60px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "state mrgStyle_01 u-mb112 u-mb-sp140",
+      "h": 756,
+      "padT": "60px",
+      "padB": "60px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "state mrgStyle_01 u-mb200 u-mb-sp160",
+      "h": 855,
+      "padT": "60px",
+      "padB": "60px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "state u-mb300",
+      "h": 557,
+      "padT": "60px",
+      "padB": "60px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "state mrgStyle_01 is-active is-active-after",
+      "h": 1153,
+      "padT": "60px",
+      "padB": "60px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "sec style_01 pc",
+      "h": 81,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "41.25px"
+    },
+    {
+      "cls": "sec",
+      "h": 87,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "41.25px"
+    },
+    {
+      "cls": "sec style_02",
+      "h": 81,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "41.25px"
+    },
+    {
+      "cls": "sec style_03",
+      "h": 31,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "33.75px"
+    },
+    {
+      "cls": "sec",
+      "h": 31,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "33.75px"
+    }
+  ],
+  "animated": [
+    {
+      "cls": "",
+      "name": "txEffect_01",
+      "dur": "0.8s",
+      "iter": "1"
+    },
+    {
+      "cls": "",
+      "name": "vdm_sphere_01",
+      "dur": "4s",
+      "iter": "infinite"
+    }
+  ]
+}

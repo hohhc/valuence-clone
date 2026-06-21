@@ -46,6 +46,14 @@ const shown = computed(() => {
   }
   return gs
 })
+
+// 本家どおり「All（および各カテゴリ）」は単一フィードの3列グリッド。
+// 全カテゴリの記事を混在させ日付降順に並べる。
+const feed = computed(() =>
+  shown.value
+    .flatMap((g, gi) => g.items.map((a, i) => ({ ...a, cat: g.cat, idx: gi * 100 + i })))
+    .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0)),
+)
 const archives = ['All', '2026', '2025', '2024', '2023', '2022', '2021', '2020', '2019', '2018', '2017', '2016']
 // 本家準拠の実ブランド/カテゴリタグ（15+件）
 const tags = ['なんぼや', 'ALLU', 'BRAND CONCIER', 'STAR BUYERS AUCTION', 'ALLU AUCTION', 'バリュエンスジャパン', 'バリュエンステクノロジーズ', 'Valuence INFINITIES', '南葛SC', 'サステナビリティ', 'IR', 'プレスリリース', 'お知らせ', 'メディア掲載', '採用', 'イベント', 'HATTRICK']
@@ -100,50 +108,27 @@ const tags = ['なんぼや', 'ALLU', 'BRAND CONCIER', 'STAR BUYERS AUCTION', 'A
           </div>
         </aside>
 
-        <!-- main: category card grids -->
-        <div class="min-w-0 space-y-16">
-          <p v-if="!shown.length" class="text-[14px] text-val-gray">該当する記事がありません。</p>
-          <section v-for="g in shown" :key="g.cat">
-            <div class="mb-6 flex items-baseline justify-between border-b border-black/10 pb-3">
-              <h2 class="text-[18px] font-bold text-val-black">{{ g.cat }}</h2>
-              <button class="flex items-center gap-1.5 text-[12px] text-val-gray transition-colors hover:text-val-green" @click="activeCat = g.cat">
-                View More
-                <svg width="14" height="8" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="1"><path d="M0 4h13M10 1l3 3-3 3" /></svg>
-              </button>
-            </div>
-            <!-- 横スクロール(本家のswiper構成): カードを1行で並べスクロールバー表示 -->
-            <div class="news-rail flex snap-x gap-6 overflow-x-auto pb-5">
-              <a v-for="(a, i) in g.items" :key="i" href="#" class="group block w-[260px] shrink-0 snap-start md:w-[290px]">
-                <div class="reveal-img aspect-square w-full overflow-hidden rounded-sm bg-[#eee]" v-reveal>
-                  <div class="h-full w-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105" :style="{ backgroundImage: `url(${thumbFor(g.cat, i)})` }" />
-                </div>
-                <div class="mt-3 flex items-center gap-3">
-                  <span class="inline-block bg-val-black px-2 py-0.5 text-[10px] tracking-wide text-white">{{ g.cat }}</span>
-                  <time class="text-[12px] text-val-gray tabular-nums">{{ a.date }}</time>
-                </div>
-                <h2 class="mt-2 line-clamp-2 text-[14px] font-bold leading-[18px] text-val-black transition-colors group-hover:text-val-green">{{ a.title }}</h2>
-              </a>
-            </div>
-          </section>
+        <!-- main: 本家どおり単一フィードの3列カードグリッド -->
+        <div class="min-w-0">
+          <div class="mb-6 flex items-baseline justify-between border-b border-black/10 pb-3">
+            <h2 class="text-[18px] font-bold text-val-black">{{ activeCat }}</h2>
+            <span class="text-[12px] text-val-gray tabular-nums">{{ feed.length }}件</span>
+          </div>
+          <p v-if="!feed.length" class="text-[14px] text-val-gray">該当する記事がありません。</p>
+          <div data-news-grid class="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            <a v-for="a in feed" :key="a.idx" data-news-card href="#" class="group block">
+              <div class="reveal-img aspect-square w-full overflow-hidden rounded-sm bg-[#eee]" v-reveal>
+                <div class="h-full w-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105" :style="{ backgroundImage: `url(${thumbFor(a.cat, a.idx)})` }" />
+              </div>
+              <div class="mt-3 flex items-center gap-3">
+                <span class="inline-block bg-val-black px-2 py-0.5 text-[10px] tracking-wide text-white">{{ a.cat }}</span>
+                <time class="text-[12px] text-val-gray tabular-nums">{{ a.date }}</time>
+              </div>
+              <h2 class="mt-2 line-clamp-3 text-[14px] font-bold leading-[1.5] text-val-black transition-colors group-hover:text-val-green">{{ a.title }}</h2>
+            </a>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </template>
-
-<style scoped>
-/* 本家swiperのスクロールバー(細い線 + 緑のドラッグ部) */
-.news-rail {
-  scrollbar-width: thin;
-  scrollbar-color: #00883f rgba(0, 0, 0, 0.08);
-}
-.news-rail::-webkit-scrollbar {
-  height: 3px;
-}
-.news-rail::-webkit-scrollbar-track {
-  background: rgba(0, 0, 0, 0.08);
-}
-.news-rail::-webkit-scrollbar-thumb {
-  background: #00883f;
-}
-</style>

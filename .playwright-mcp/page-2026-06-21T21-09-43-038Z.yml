@@ -1,0 +1,395 @@
+- generic [ref=e3]:
+  - generic [ref=e5]: Valuence
+  - banner [ref=e6]:
+    - generic [ref=e7]:
+      - link "Valuence Circular Design Company" [ref=e8] [cursor=pointer]:
+        - /url: /
+        - img [ref=e9]
+      - generic [ref=e13]:
+        - navigation [ref=e14]:
+          - link "Company" [ref=e16] [cursor=pointer]:
+            - /url: /company
+          - link "Philosophy" [ref=e18] [cursor=pointer]:
+            - /url: /philosophy
+          - link "Business" [ref=e20] [cursor=pointer]:
+            - /url: /business
+          - link "News" [ref=e22] [cursor=pointer]:
+            - /url: /news
+          - link "IR" [ref=e24] [cursor=pointer]:
+            - /url: /ir
+          - link "Sustainability" [ref=e26] [cursor=pointer]:
+            - /url: /sustainability
+          - link "Recruit" [ref=e28] [cursor=pointer]:
+            - /url: /recruit
+        - generic [ref=e29]:
+          - link "Contact" [ref=e30] [cursor=pointer]:
+            - /url: /contact
+          - generic [ref=e31]:
+            - link "日本語" [ref=e32] [cursor=pointer]:
+              - /url: /
+              - text: JP
+            - generic [ref=e33]: "|"
+            - link "English" [ref=e34] [cursor=pointer]:
+              - /url: https://www.valuence.inc/en/
+              - text: EN
+          - button "検索" [ref=e35] [cursor=pointer]:
+            - img [ref=e36]
+  - main [ref=e39]:
+    - generic [ref=e40]:
+      - heading "R e c r u i t" [level=1] [ref=e43]:
+        - generic [ref=e45]:
+          - generic [ref=e46]: R
+          - generic [ref=e47]: e
+          - generic [ref=e48]: c
+          - generic [ref=e49]: r
+          - generic [ref=e50]: u
+          - generic [ref=e51]: i
+          - generic [ref=e52]: t
+      - heading "「大切なことにフォーカスして生きる人」を増やしたい。 人生の選択肢が広がる価値提供を目指して。" [level=2] [ref=e56]
+      - generic [ref=e57]:
+        - article [ref=e58]:
+          - link "New Graduates" [ref=e59] [cursor=pointer]:
+            - /url: https://recruit.valuence.inc/
+            - img "New Graduates" [ref=e60]
+          - generic [ref=e61]:
+            - paragraph [ref=e62]: 新卒採用
+            - heading "N e w G r a d u a t e s" [level=2] [ref=e63]:
+              - generic [ref=e65]:
+                - generic [ref=e66]: "N"
+                - generic [ref=e67]: e
+                - generic [ref=e68]: w
+                - generic [ref=e70]: G
+                - generic [ref=e71]: r
+                - generic [ref=e72]: a
+                - generic [ref=e73]: d
+                - generic [ref=e74]: u
+                - generic [ref=e75]: a
+                - generic [ref=e76]: t
+                - generic [ref=e77]: e
+                - generic [ref=e78]: s
+            - heading "求む！サステナブルな 社会を創るメンバー" [level=3] [ref=e79]
+            - paragraph [ref=e80]: リユースのメガベンチャーとしてグローバル展開するバリュエンスでは、活躍のフィールドは無限大。あなたの挑戦したいことを教えてください。
+            - link "View More" [ref=e82] [cursor=pointer]:
+              - /url: https://recruit.valuence.inc/
+              - generic [ref=e83]: View More
+        - article [ref=e87]:
+          - link "Mid-Career Professionals" [ref=e88] [cursor=pointer]:
+            - /url: https://valuence-recruit.snar.jp/index.aspx
+            - img "Mid-Career Professionals" [ref=e89]
+          - generic [ref=e90]:
+            - paragraph [ref=e91]: 中途採用
+            - heading "M i d - C a r e e r P r o f e s s i o n a l s" [level=2] [ref=e92]:
+              - generic [ref=e94]:
+                - generic [ref=e95]: M
+                - generic [ref=e96]: i
+                - generic [ref=e97]: d
+                - generic [ref=e98]: "-"
+                - generic [ref=e99]: C
+                - generic [ref=e100]: a
+                - generic [ref=e101]: r
+                - generic [ref=e102]: e
+                - generic [ref=e103]: e
+                - generic [ref=e104]: r
+                - generic [ref=e106]: P
+                - generic [ref=e107]: r
+                - generic [ref=e108]: o
+                - generic [ref=e109]: f
+                - generic [ref=e110]: e
+                - generic [ref=e111]: s
+                - generic [ref=e112]: s
+                - generic [ref=e113]: i
+                - generic [ref=e114]: o
+                - generic [ref=e115]: "n"
+                - generic [ref=e116]: a
+                - generic [ref=e117]: l
+                - generic [ref=e118]: s
+            - heading "異業種の知識、経験を活かし シナジーを生み出す" [level=3] [ref=e119]
+            - paragraph [ref=e120]: バリュエンスへの中途採用社員は、そのほとんどが異業種からの転職です。リユースの概念にとらわれず、異業種からの新しい視点やアイデアを積極的に取り入れ、相乗効果を生み出しながら成長を続けています。
+            - link "View More" [ref=e122] [cursor=pointer]:
+              - /url: https://valuence-recruit.snar.jp/index.aspx
+              - generic [ref=e123]: View More
+        - article [ref=e127]:
+          - link "Athletes" [ref=e128] [cursor=pointer]:
+            - /url: https://www.wantedly.com/projects/467836
+            - img "Athletes" [ref=e129]
+          - generic [ref=e130]:
+            - paragraph [ref=e131]: アスリート採用
+            - heading "A t h l e t e s" [level=2] [ref=e132]:
+              - generic [ref=e134]:
+                - generic [ref=e135]: A
+                - generic [ref=e136]: t
+                - generic [ref=e137]: h
+                - generic [ref=e138]: l
+                - generic [ref=e139]: e
+                - generic [ref=e140]: t
+                - generic [ref=e141]: e
+                - generic [ref=e142]: s
+            - heading "アスリート活動と キャリアの両立を応援" [level=3] [ref=e143]
+            - paragraph [ref=e144]: バリュエンスでは、アスリートのデュアルキャリア（複業）をサポートする「アスリート採用」を行っています。練習や試合と仕事を両立し、スポーツとキャリア両方の経験を積むアスリートを応援します。
+            - link "View More" [ref=e146] [cursor=pointer]:
+              - /url: https://www.wantedly.com/projects/467836
+              - generic [ref=e147]: View More
+        - article [ref=e151]:
+          - link "Value Designers" [ref=e152] [cursor=pointer]:
+            - /url: https://www.valuence.inc/value_designer/index.html
+            - img "Value Designers" [ref=e153]
+          - generic [ref=e154]:
+            - paragraph [ref=e155]: バリューデザイナー採用
+            - heading "V a l u e D e s i g n e r s" [level=2] [ref=e156]:
+              - generic [ref=e158]:
+                - generic [ref=e159]: V
+                - generic [ref=e160]: a
+                - generic [ref=e161]: l
+                - generic [ref=e162]: u
+                - generic [ref=e163]: e
+                - generic [ref=e165]: D
+                - generic [ref=e166]: e
+                - generic [ref=e167]: s
+                - generic [ref=e168]: i
+                - generic [ref=e169]: g
+                - generic [ref=e170]: "n"
+                - generic [ref=e171]: e
+                - generic [ref=e172]: r
+                - generic [ref=e173]: s
+            - heading "提供するのは 「人生を変える価値」" [level=3] [ref=e174]
+            - paragraph [ref=e175]: バリュエンスのビジネスの起点ともなる「バリューデザイナー」。お客さまの一生に寄り添い、ブランド品や骨董・美術品、車、不動産など、あらゆる実物資産に関する相談窓口として活躍します。
+            - link "View More" [ref=e177] [cursor=pointer]:
+              - /url: https://www.valuence.inc/value_designer/index.html
+              - generic [ref=e178]: View More
+      - generic [ref=e182]:
+        - generic: Recruit
+        - generic [ref=e183]:
+          - heading "V a l u e n c e R e c o r d s" [level=2] [ref=e184]:
+            - generic [ref=e186]:
+              - generic [ref=e187]: V
+              - generic [ref=e188]: a
+              - generic [ref=e189]: l
+              - generic [ref=e190]: u
+              - generic [ref=e191]: e
+              - generic [ref=e192]: "n"
+              - generic [ref=e193]: c
+              - generic [ref=e194]: e
+              - generic [ref=e196]: R
+              - generic [ref=e197]: e
+              - generic [ref=e198]: c
+              - generic [ref=e199]: o
+              - generic [ref=e200]: r
+              - generic [ref=e201]: d
+              - generic [ref=e202]: s
+          - heading "進化し続けるバリュエンスの想いと挑戦の記録" [level=3] [ref=e203]
+          - paragraph [ref=e204]: さまざまな職種で働く個性豊かな社員の仕事や価値観、働き方について紹介します。あなた自身もバリュエンスでどんな挑戦ができそうか、想像を広げてみてください。
+          - heading "循環をデザインする、企業であること。" [level=2] [ref=e205]
+          - link "View More" [ref=e207] [cursor=pointer]:
+            - /url: https://sg.wantedly.com/companies/valuenceinc
+            - generic [ref=e208]: View More
+      - generic [ref=e221]:
+        - heading "C o m p a n y" [level=2] [ref=e222]:
+          - generic [ref=e224]:
+            - generic [ref=e225]: C
+            - generic [ref=e226]: o
+            - generic [ref=e227]: m
+            - generic [ref=e228]: p
+            - generic [ref=e229]: a
+            - generic [ref=e230]: "n"
+            - generic [ref=e231]: "y"
+        - paragraph [ref=e232]: 循環をデザインする、企業であること。
+        - link "Company" [ref=e234] [cursor=pointer]:
+          - /url: /company
+          - generic [ref=e235]: Company
+  - contentinfo [ref=e239]:
+    - generic [ref=e240]:
+      - generic [ref=e241]:
+        - link "Valuence Circular Design Company" [ref=e243] [cursor=pointer]:
+          - /url: /
+          - img [ref=e244]
+        - generic [ref=e248]:
+          - generic [ref=e249]:
+            - generic [ref=e250]:
+              - link "Company" [ref=e251] [cursor=pointer]:
+                - /url: /company
+              - list [ref=e252]:
+                - listitem [ref=e253]:
+                  - link "会社概要" [ref=e254] [cursor=pointer]:
+                    - /url: /company
+                - listitem [ref=e255]:
+                  - link "CEO" [ref=e256] [cursor=pointer]:
+                    - /url: /company
+                - listitem [ref=e257]:
+                  - link "役員紹介" [ref=e258] [cursor=pointer]:
+                    - /url: /company
+                - listitem [ref=e259]:
+                  - link "沿革" [ref=e260] [cursor=pointer]:
+                    - /url: /company
+                - listitem [ref=e261]:
+                  - link "Global Action" [ref=e262] [cursor=pointer]:
+                    - /url: /company
+                - listitem [ref=e263]:
+                  - link "Valuence in Numbers" [ref=e264] [cursor=pointer]:
+                    - /url: /company
+                - listitem [ref=e265]:
+                  - link "Group" [ref=e266] [cursor=pointer]:
+                    - /url: /company
+            - generic [ref=e267]:
+              - link "IR" [ref=e268] [cursor=pointer]:
+                - /url: /ir
+              - list [ref=e269]:
+                - listitem [ref=e270]:
+                  - link "経営方針" [ref=e271] [cursor=pointer]:
+                    - /url: /ir
+                - listitem [ref=e272]:
+                  - link "財務・業績情報" [ref=e273] [cursor=pointer]:
+                    - /url: /ir
+                - listitem [ref=e274]:
+                  - link "投資家の皆さまへ" [ref=e275] [cursor=pointer]:
+                    - /url: /ir
+                - listitem [ref=e276]:
+                  - link "IR Topics" [ref=e277] [cursor=pointer]:
+                    - /url: /ir
+                - listitem [ref=e278]:
+                  - link "IRライブラリ" [ref=e279] [cursor=pointer]:
+                    - /url: /ir
+                - listitem [ref=e280]:
+                  - link "株式・株主情報" [ref=e281] [cursor=pointer]:
+                    - /url: /ir
+                - listitem [ref=e282]:
+                  - link "IRカレンダー" [ref=e283] [cursor=pointer]:
+                    - /url: /ir
+                - listitem [ref=e284]:
+                  - link "株価情報" [ref=e285] [cursor=pointer]:
+                    - /url: /ir
+                - listitem [ref=e286]:
+                  - link "免責事項" [ref=e287] [cursor=pointer]:
+                    - /url: /ir
+                - listitem [ref=e288]:
+                  - link "FAQ" [ref=e289] [cursor=pointer]:
+                    - /url: /ir
+          - generic [ref=e290]:
+            - generic [ref=e291]:
+              - link "Philosophy" [ref=e292] [cursor=pointer]:
+                - /url: /philosophy
+              - list [ref=e293]:
+                - listitem [ref=e294]:
+                  - link "Our Philosophy" [ref=e295] [cursor=pointer]:
+                    - /url: /philosophy
+                - listitem [ref=e296]:
+                  - link "Purpose" [ref=e297] [cursor=pointer]:
+                    - /url: /philosophy
+                - listitem [ref=e298]:
+                  - link "Mission" [ref=e299] [cursor=pointer]:
+                    - /url: /philosophy
+                - listitem [ref=e300]:
+                  - link "Core Value" [ref=e301] [cursor=pointer]:
+                    - /url: /philosophy
+                - listitem [ref=e302]:
+                  - link "Value Design Map" [ref=e303] [cursor=pointer]:
+                    - /url: /philosophy
+                - listitem [ref=e304]:
+                  - link "Value Mind" [ref=e305] [cursor=pointer]:
+                    - /url: /philosophy
+            - generic [ref=e306]:
+              - link "Sustainability" [ref=e307] [cursor=pointer]:
+                - /url: /sustainability
+              - list [ref=e308]:
+                - listitem [ref=e309]:
+                  - link "サステナビリティ" [ref=e310] [cursor=pointer]:
+                    - /url: /sustainability
+                - listitem [ref=e311]:
+                  - link "Environment" [ref=e312] [cursor=pointer]:
+                    - /url: /sustainability
+                - listitem [ref=e313]:
+                  - link "Social" [ref=e314] [cursor=pointer]:
+                    - /url: /sustainability
+                - listitem [ref=e315]:
+                  - link "Governance" [ref=e316] [cursor=pointer]:
+                    - /url: /sustainability
+                - listitem [ref=e317]:
+                  - link "価値創造ストーリー" [ref=e318] [cursor=pointer]:
+                    - /url: /sustainability
+                - listitem [ref=e319]:
+                  - link "ESGデータ" [ref=e320] [cursor=pointer]:
+                    - /url: /sustainability
+                - listitem [ref=e321]:
+                  - link "コミュニティとの共存共栄" [ref=e322] [cursor=pointer]:
+                    - /url: /sustainability
+          - generic [ref=e323]:
+            - generic [ref=e324]:
+              - link "Business" [ref=e325] [cursor=pointer]:
+                - /url: /business
+              - list [ref=e326]:
+                - listitem [ref=e327]:
+                  - link "買取事業" [ref=e328] [cursor=pointer]:
+                    - /url: /business
+                - listitem [ref=e329]:
+                  - link "小売事業" [ref=e330] [cursor=pointer]:
+                    - /url: /business
+                - listitem [ref=e331]:
+                  - link "オークション事業" [ref=e332] [cursor=pointer]:
+                    - /url: /business
+                - listitem [ref=e333]:
+                  - link "不動産事業" [ref=e334] [cursor=pointer]:
+                    - /url: /business
+                - listitem [ref=e335]:
+                  - link "自動車事業" [ref=e336] [cursor=pointer]:
+                    - /url: /business
+                - listitem [ref=e337]:
+                  - link "テクノロジー事業" [ref=e338] [cursor=pointer]:
+                    - /url: /business
+                - listitem [ref=e339]:
+                  - link "スポーツ事業" [ref=e340] [cursor=pointer]:
+                    - /url: /business
+            - generic [ref=e341]:
+              - link "Recruit" [ref=e342] [cursor=pointer]:
+                - /url: /recruit
+              - list [ref=e343]:
+                - listitem [ref=e344]:
+                  - link "新卒採用" [ref=e345] [cursor=pointer]:
+                    - /url: /recruit
+                - listitem [ref=e346]:
+                  - link "中途採用" [ref=e347] [cursor=pointer]:
+                    - /url: /recruit
+                - listitem [ref=e348]:
+                  - link "アスリート採用" [ref=e349] [cursor=pointer]:
+                    - /url: /recruit
+                - listitem [ref=e350]:
+                  - link "バリューデザイナー採用" [ref=e351] [cursor=pointer]:
+                    - /url: /recruit
+                - listitem [ref=e352]:
+                  - link "Valuence Records" [ref=e353] [cursor=pointer]:
+                    - /url: /recruit
+          - generic [ref=e355]:
+            - link "News" [ref=e356] [cursor=pointer]:
+              - /url: /news
+            - list [ref=e357]:
+              - listitem [ref=e358]:
+                - link "All" [ref=e359] [cursor=pointer]:
+                  - /url: /news
+              - listitem [ref=e360]:
+                - link "プレスリリース" [ref=e361] [cursor=pointer]:
+                  - /url: /news
+              - listitem [ref=e362]:
+                - link "お知らせ" [ref=e363] [cursor=pointer]:
+                  - /url: /news
+              - listitem [ref=e364]:
+                - link "メディア掲載" [ref=e365] [cursor=pointer]:
+                  - /url: /news
+      - generic [ref=e366]:
+        - generic [ref=e367]:
+          - img "mark" [ref=e368]
+          - link "南葛SC" [ref=e369] [cursor=pointer]:
+            - /url: https://www.nankatsu-sc.com/
+            - img "南葛SC" [ref=e370]
+          - link "X (旧Twitter)" [ref=e371] [cursor=pointer]:
+            - /url: https://x.com/Valuence_group
+            - img [ref=e372]
+        - generic [ref=e374]:
+          - link "お問い合わせ" [ref=e375] [cursor=pointer]:
+            - /url: /contact
+          - link "プライバシーポリシー" [ref=e376] [cursor=pointer]:
+            - /url: https://www.valuence.inc/privacy/
+          - link "個人情報の取扱いについて" [ref=e377] [cursor=pointer]:
+            - /url: https://www.valuence.inc/explanatory-matter/
+          - link "反社会的勢力排除宣言" [ref=e378] [cursor=pointer]:
+            - /url: https://www.valuence.inc/declaration/
+          - link "外部通報制度" [ref=e379] [cursor=pointer]:
+            - /url: https://www.valuence.inc/external-reporting-system/
+        - paragraph [ref=e380]: © Valuence Holdings Inc.

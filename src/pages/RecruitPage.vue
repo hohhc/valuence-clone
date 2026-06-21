@@ -54,13 +54,13 @@ const recordPhotos = ['recruit-img_05.webp', 'recruit-img_06.webp', 'recruit-img
 <template>
   <div>
     <!-- Hero: 白地に黒見出し → フル幅バナー画像 -->
-    <section class="bg-white pt-[140px]">
+    <section class="overflow-hidden bg-white pt-[140px]">
       <div class="container-val">
         <h1 class="font-bold leading-none tracking-tight text-val-black text-[44px] md:text-[56.25px]">
           <SplitReveal text="Recruit" />
         </h1>
         <div
-          class="mt-9 aspect-[1290/509] w-full overflow-hidden rounded-sm bg-cover bg-center"
+          class="mt-9 aspect-[1290/509] overflow-hidden rounded-l-sm bg-cover bg-center md:mr-[calc(50%-50vw)]"
           :style="{ backgroundImage: `url(${asset('kv_28.webp')})` }"
         />
       </div>

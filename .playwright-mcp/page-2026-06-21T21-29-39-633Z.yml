@@ -1,0 +1,643 @@
+- generic [ref=e3]:
+  - generic [ref=e5]: Valuence
+  - banner [ref=e6]:
+    - generic [ref=e7]:
+      - link "Valuence Circular Design Company" [ref=e8] [cursor=pointer]:
+        - /url: /
+        - img [ref=e9]
+      - generic [ref=e13]:
+        - navigation [ref=e14]:
+          - link "Company" [ref=e16] [cursor=pointer]:
+            - /url: /company
+          - link "Philosophy" [ref=e18] [cursor=pointer]:
+            - /url: /philosophy
+          - link "Business" [ref=e20] [cursor=pointer]:
+            - /url: /business
+          - link "News" [ref=e22] [cursor=pointer]:
+            - /url: /news
+          - link "IR" [ref=e24] [cursor=pointer]:
+            - /url: /ir
+          - link "Sustainability" [ref=e26] [cursor=pointer]:
+            - /url: /sustainability
+          - link "Recruit" [ref=e28] [cursor=pointer]:
+            - /url: /recruit
+        - generic [ref=e29]:
+          - link "Contact" [ref=e30] [cursor=pointer]:
+            - /url: /contact
+          - generic [ref=e31]:
+            - link "日本語" [ref=e32] [cursor=pointer]:
+              - /url: /
+              - text: JP
+            - generic [ref=e33]: "|"
+            - link "English" [ref=e34] [cursor=pointer]:
+              - /url: https://www.valuence.inc/en/
+              - text: EN
+          - button "検索" [ref=e35] [cursor=pointer]:
+            - img [ref=e36]
+  - main [ref=e39]:
+    - generic [ref=e40]:
+      - generic [ref=e42]:
+        - heading "C o m p a n y" [level=1] [ref=e43]:
+          - generic [ref=e45]:
+            - generic [ref=e46]: C
+            - generic [ref=e47]: o
+            - generic [ref=e48]: m
+            - generic [ref=e49]: p
+            - generic [ref=e50]: a
+            - generic [ref=e51]: "n"
+            - generic [ref=e52]: "y"
+        - heading "循環をデザインする、企業であること。" [level=2] [ref=e53]
+      - navigation [ref=e55]:
+        - generic [ref=e56]:
+          - link "Corporate Information" [ref=e57] [cursor=pointer]:
+            - /url: "#holding"
+          - link "CEO" [ref=e58] [cursor=pointer]:
+            - /url: "#ceo"
+          - link "Directors" [ref=e59] [cursor=pointer]:
+            - /url: "#directors"
+          - link "History" [ref=e60] [cursor=pointer]:
+            - /url: "#history"
+          - link "Global Action" [ref=e61] [cursor=pointer]:
+            - /url: "#globalAction"
+          - link "Valuence in Numbers" [ref=e62] [cursor=pointer]:
+            - /url: "#vin"
+          - link "Group" [ref=e63] [cursor=pointer]:
+            - /url: "#group"
+      - generic [ref=e65]:
+        - heading "C o r p o r a t e I n f o r m a t i o n" [level=3] [ref=e66]:
+          - generic [ref=e68]:
+            - generic [ref=e69]: C
+            - generic [ref=e70]: o
+            - generic [ref=e71]: r
+            - generic [ref=e72]: p
+            - generic [ref=e73]: o
+            - generic [ref=e74]: r
+            - generic [ref=e75]: a
+            - generic [ref=e76]: t
+            - generic [ref=e77]: e
+            - generic [ref=e79]: I
+            - generic [ref=e80]: "n"
+            - generic [ref=e81]: f
+            - generic [ref=e82]: o
+            - generic [ref=e83]: r
+            - generic [ref=e84]: m
+            - generic [ref=e85]: a
+            - generic [ref=e86]: t
+            - generic [ref=e87]: i
+            - generic [ref=e88]: o
+            - generic [ref=e89]: "n"
+        - heading "会社情報" [level=2] [ref=e90]
+        - generic [ref=e91]:
+          - generic [ref=e92]:
+            - term [ref=e93]: 社名
+            - definition [ref=e94]: バリュエンスホールディングス株式会社 ／ Valuence Holdings Inc.
+          - generic [ref=e95]:
+            - term [ref=e96]: 設立
+            - definition [ref=e97]: 2011年12月28日
+          - generic [ref=e98]:
+            - term [ref=e99]: 代表取締役
+            - definition [ref=e100]: 嵜本 晋輔
+          - generic [ref=e101]:
+            - term [ref=e102]: 事業内容
+            - definition [ref=e103]: グループ全体の経営・マネジメント強化、戦略立案・策定、企業価値の最大化
+          - generic [ref=e104]:
+            - term [ref=e105]: 東京オフィス
+            - definition [ref=e106]: 〒107-0062 東京都港区南青山5-6-19 MA5 ／ TEL:03-4580-9983
+          - generic [ref=e107]:
+            - term [ref=e108]: 鮫洲オフィス
+            - definition [ref=e109]: 〒140-0012 東京都品川区勝島1-1-1 東京SRC A棟8階
+          - generic [ref=e110]:
+            - term [ref=e111]: 大阪オフィス
+            - definition [ref=e112]: 〒530-0011 大阪府大阪市北区大深町4-20 グランフロント大阪 タワーA 16階 ／ TEL:06-6636-1200
+          - generic [ref=e113]:
+            - term [ref=e114]: アートギャラリー
+            - definition [ref=e115]: VALON BY VALUENCE
+          - generic [ref=e116]:
+            - term [ref=e117]: 資本金
+            - definition [ref=e118]: 1,373百万円（2025年8月末）
+          - generic [ref=e119]:
+            - term [ref=e120]: 従業員数
+            - definition [ref=e121]: 連結：1,124名（2025年8月末）※連結、正社員のみ
+          - generic [ref=e122]:
+            - term [ref=e123]: 売上高
+            - definition [ref=e124]: 連結：84,841百万円（2025年8月期）
+          - generic [ref=e125]:
+            - term [ref=e126]: 関連会社
+            - definition [ref=e127]: 株式会社南葛SC
+          - generic [ref=e128]:
+            - term [ref=e129]: 主要取引銀行
+            - definition [ref=e130]: 株式会社三菱UFJ銀行／株式会社三井住友銀行／株式会社みずほ銀行／株式会社りそな銀行
+      - generic [ref=e134]:
+        - paragraph [ref=e135]: CEO Message
+        - heading "S h i n s u k e S a k i m o t o P r o f i l e" [level=2] [ref=e136]:
+          - generic [ref=e138]:
+            - generic [ref=e139]: S
+            - generic [ref=e140]: h
+            - generic [ref=e141]: i
+            - generic [ref=e142]: "n"
+            - generic [ref=e143]: s
+            - generic [ref=e144]: u
+            - generic [ref=e145]: k
+            - generic [ref=e146]: e
+            - generic [ref=e148]: S
+            - generic [ref=e149]: a
+            - generic [ref=e150]: k
+            - generic [ref=e151]: i
+            - generic [ref=e152]: m
+            - generic [ref=e153]: o
+            - generic [ref=e154]: t
+            - generic [ref=e155]: o
+            - generic [ref=e157]: P
+            - generic [ref=e158]: r
+            - generic [ref=e159]: o
+            - generic [ref=e160]: f
+            - generic [ref=e161]: i
+            - generic [ref=e162]: l
+            - generic [ref=e163]: e
+        - paragraph [ref=e164]: 私たちは「リユース」を起点に、ものに新たな価値を見出し循環させていきます。一人ひとりが大切なことにフォーカスして生きられる社会へ。人にも地球にもやさしい循環を、デザインの力で世界中に広げてまいります。
+        - paragraph [ref=e165]: 代表取締役社長 CEO 嵜本 晋輔
+      - generic [ref=e167]:
+        - heading "D i r e c t o r s" [level=3] [ref=e168]:
+          - generic [ref=e170]:
+            - generic [ref=e171]: D
+            - generic [ref=e172]: i
+            - generic [ref=e173]: r
+            - generic [ref=e174]: e
+            - generic [ref=e175]: c
+            - generic [ref=e176]: t
+            - generic [ref=e177]: o
+            - generic [ref=e178]: r
+            - generic [ref=e179]: s
+        - heading "役員紹介" [level=2] [ref=e180]
+        - generic [ref=e181]:
+          - button "代表取締役 嵜本 晋輔 Shinsuke Sakimoto" [ref=e182] [cursor=pointer]:
+            - paragraph [ref=e184]: 代表取締役
+            - heading "嵜本 晋輔 Shinsuke Sakimoto" [level=2] [ref=e185]
+          - button "取締役 六車 進 Susumu Muguruma" [ref=e186] [cursor=pointer]:
+            - paragraph [ref=e188]: 取締役
+            - heading "六車 進 Susumu Muguruma" [level=2] [ref=e189]
+          - button "取締役 佐藤 慎一郎 Shinichiro Sato" [ref=e190] [cursor=pointer]:
+            - paragraph [ref=e192]: 取締役
+            - heading "佐藤 慎一郎 Shinichiro Sato" [level=2] [ref=e193]
+          - button "取締役 冨田 光俊 Mitsutoshi Tomita" [ref=e194] [cursor=pointer]:
+            - paragraph [ref=e196]: 取締役
+            - heading "冨田 光俊 Mitsutoshi Tomita" [level=2] [ref=e197]
+          - button "取締役（常勤監査等委員） 髙見 健多 Kenta Takami" [ref=e198] [cursor=pointer]:
+            - paragraph [ref=e200]: 取締役（常勤監査等委員）
+            - heading "髙見 健多 Kenta Takami" [level=2] [ref=e201]
+          - button "社外取締役 夫馬 賢治 Kenji Fuma" [ref=e202] [cursor=pointer]:
+            - paragraph [ref=e204]: 社外取締役
+            - heading "夫馬 賢治 Kenji Fuma" [level=2] [ref=e205]
+          - button "社外取締役 平原 依文 Ibun Hirahara" [ref=e206] [cursor=pointer]:
+            - paragraph [ref=e208]: 社外取締役
+            - heading "平原 依文 Ibun Hirahara" [level=2] [ref=e209]
+          - button "社外取締役（監査等委員） 蒲地 正英 Masahide Kamachi" [ref=e210] [cursor=pointer]:
+            - paragraph [ref=e212]: 社外取締役（監査等委員）
+            - heading "蒲地 正英 Masahide Kamachi" [level=2] [ref=e213]
+          - button "社外取締役（監査等委員） 後藤 高志 Takashi Goto" [ref=e214] [cursor=pointer]:
+            - paragraph [ref=e216]: 社外取締役（監査等委員）
+            - heading "後藤 高志 Takashi Goto" [level=2] [ref=e217]
+          - button "社外取締役（監査等委員） 小林 美奈 Mina Kobayashi" [ref=e218] [cursor=pointer]:
+            - paragraph [ref=e220]: 社外取締役（監査等委員）
+            - heading "小林 美奈 Mina Kobayashi" [level=2] [ref=e221]
+      - generic [ref=e223]:
+        - heading "H i s t o r y" [level=3] [ref=e224]:
+          - generic [ref=e226]:
+            - generic [ref=e227]: H
+            - generic [ref=e228]: i
+            - generic [ref=e229]: s
+            - generic [ref=e230]: t
+            - generic [ref=e231]: o
+            - generic [ref=e232]: r
+            - generic [ref=e233]: "y"
+        - heading "沿革" [level=2] [ref=e234]
+        - generic [ref=e235]:
+          - generic [ref=e236]:
+            - heading "2025" [level=2] [ref=e237]
+            - paragraph [ref=e238]: 11月「ALLU」で越境ECサービス「ALLU Global Online Store」開始／10月「STAR BUYERS AUCTION」で「Auction Pay」提供開始／9月 複合施設「Valuence AUTOMOTIVE YOKOHAMA」をグランドオープン
+          - generic [ref=e239]:
+            - heading "2024" [level=2] [ref=e240]
+            - paragraph [ref=e241]: 10月 プレオウンド・ブランドショップ「ALLU SHINJUKU」をオープン／3月「TWISTED JAPAN」をローンチ
+          - generic [ref=e242]:
+            - heading "2023" [level=2] [ref=e243]
+            - paragraph [ref=e244]: 12月「ALLU 心斎橋 ANNEX」オープン／7月「ALLU Fashion Market」提供開始／2月 本社を東京都港区南青山に移転／1月 公開型toCオークション「ALLU AUCTION」開始
+          - generic [ref=e245]:
+            - heading "2022" [level=2] [ref=e246]
+            - paragraph [ref=e247]: 11月 ALLU MEA TRADING L.L.C を設立／10月 海外の「Nanboya」を「ALLU」へ変更、修理サービスを立ち上げ／6月「D.LEAGUE」参入、「Valuence INFINITIES」結成
+          - generic [ref=e248]:
+            - heading "2021" [level=2] [ref=e249]
+            - paragraph [ref=e250]: 10月 三越伊勢丹「I’m green」の買取業務サポートを本格化／7月 株式会社南葛SCを持分法適用関連会社化／5月 リユース事業の環境フットプリント削減貢献量を算出・公開
+          - generic [ref=e251]:
+            - heading "2020" [level=2] [ref=e252]
+            - paragraph [ref=e253]: 11月 ALLU Shanghai を設立／9月 Valuence International UK を設立／6月「なんぼや不動産」開始／3月 持株会社体制へ移行し、バリュエンスホールディングス株式会社に
+          - generic [ref=e254]:
+            - heading "2019" [level=2] [ref=e255]
+            - paragraph [ref=e256]: 12月 ALLU SGP（シンガポール）設立／11月 バリュエンステクノロジーズ設立、システム開発事業を移管／10月 ALLU USA 設立
+          - generic [ref=e257]:
+            - heading "2018" [level=2] [ref=e258]
+            - paragraph [ref=e259]: 3月 東京証券取引所マザーズ市場へ株式上場／骨董品・美術品のオークション「THE EIGHT AUCTION」スタート
+          - generic [ref=e260]:
+            - heading "2017" [level=2] [ref=e261]
+            - paragraph [ref=e262]: 3月「STAR BUYERS AUCTION」香港大会スタート／2月 株式会社古美術八光堂を完全子会社化
+          - generic [ref=e263]:
+            - heading "2016" [level=2] [ref=e264]
+            - paragraph [ref=e265]: 10月 小売ブランド「ALLU」を銀座にオープン
+          - generic [ref=e266]:
+            - heading "2015" [level=2] [ref=e267]
+            - paragraph [ref=e268]: 9月 香港法人 STAR BUYERS LIMITED（現 ALLU Hong Kong Limited）を完全子会社化／3月 業界初「LINEで査定」を提供開始
+          - generic [ref=e269]:
+            - heading "2014" [level=2] [ref=e270]
+            - paragraph [ref=e271]: 12月 予約もできる買取専門店1号店「BRAND CONCIER 銀座店」スタート
+          - generic [ref=e272]:
+            - heading "2013" [level=2] [ref=e273]
+            - paragraph [ref=e274]: 4月 BtoBオークション「東京スターオークション（現 STAR BUYERS AUCTION）」開始
+          - generic [ref=e275]:
+            - heading "2012" [level=2] [ref=e276]
+            - paragraph [ref=e277]: 4月 東京オフィス開設（東京都港区南青山）
+          - generic [ref=e278]:
+            - heading "2011" [level=2] [ref=e279]
+            - paragraph [ref=e280]: 12月 株式会社SOU（現 バリュエンスホールディングス株式会社）を設立（資本金500万円、本社：大阪府大阪市浪速区）
+          - generic [ref=e281]:
+            - heading "2004" [level=2] [ref=e282]
+            - paragraph [ref=e283]: 6月 ブランドリユース1号店「ナンバdeなんぼ屋」オープン
+      - generic [ref=e286]:
+        - heading "G l o b a l A c t i o n" [level=2] [ref=e287]:
+          - generic [ref=e289]:
+            - generic [ref=e290]: G
+            - generic [ref=e291]: l
+            - generic [ref=e292]: o
+            - generic [ref=e293]: b
+            - generic [ref=e294]: a
+            - generic [ref=e295]: l
+            - generic [ref=e297]: A
+            - generic [ref=e298]: c
+            - generic [ref=e299]: t
+            - generic [ref=e300]: i
+            - generic [ref=e301]: o
+            - generic [ref=e302]: "n"
+        - generic [ref=e303]:
+          - paragraph [ref=e304]: 日本から世界へ、私たちの考えるリユースを伝えていきたい。
+          - paragraph [ref=e305]: お客さま一人ひとりがさまざまなライフステージで大切なことにフォーカスしていける環境づくりを目指し、グローバルで新しいチャレンジを続けてまいります。
+          - paragraph [ref=e306]: ※2025年8月末データ
+        - generic [ref=e307]:
+          - img "World map" [ref=e308]
+          - 'button "日本: 144店舗" [ref=e309] [cursor=pointer]'
+          - 'button "韓国: 2店舗" [ref=e314] [cursor=pointer]'
+          - 'button "フィリピン: 5店舗" [ref=e319] [cursor=pointer]'
+          - 'button "香港: 4店舗" [ref=e324] [cursor=pointer]'
+          - 'button "タイ: 2店舗" [ref=e329] [cursor=pointer]'
+          - 'button "シンガポール: 4店舗" [ref=e334] [cursor=pointer]'
+          - 'button "インドネシア: 20店舗" [ref=e339] [cursor=pointer]'
+          - 'button "アラブ首長国連邦: 2店舗" [ref=e344] [cursor=pointer]'
+          - 'button "サウジアラビア: 1店舗" [ref=e349] [cursor=pointer]'
+          - 'button "トルコ: 2店舗" [ref=e354] [cursor=pointer]'
+          - 'button "フランス: 2店舗" [ref=e359] [cursor=pointer]'
+          - 'button "ナイジェリア: 1店舗" [ref=e364] [cursor=pointer]'
+          - 'button "モーリシャス: 1店舗" [ref=e369] [cursor=pointer]'
+          - 'button "カタール: 3店舗" [ref=e374] [cursor=pointer]'
+          - 'button "イギリス: 0店舗" [ref=e379] [cursor=pointer]'
+          - 'button "アメリカ: 0店舗" [ref=e384] [cursor=pointer]'
+      - generic [ref=e391]:
+        - generic [ref=e392]:
+          - heading "V a l u e n c e i n N u m b e r s" [level=2] [ref=e393]:
+            - generic [ref=e395]:
+              - generic [ref=e396]: V
+              - generic [ref=e397]: a
+              - generic [ref=e398]: l
+              - generic [ref=e399]: u
+              - generic [ref=e400]: e
+              - generic [ref=e401]: "n"
+              - generic [ref=e402]: c
+              - generic [ref=e403]: e
+              - generic [ref=e405]: i
+              - generic [ref=e406]: "n"
+              - generic [ref=e408]: "N"
+              - generic [ref=e409]: u
+              - generic [ref=e410]: m
+              - generic [ref=e411]: b
+              - generic [ref=e412]: e
+              - generic [ref=e413]: r
+              - generic [ref=e414]: s
+          - paragraph [ref=e415]: 数字で見るバリュエンス
+        - generic [ref=e416]:
+          - generic [ref=e417]:
+            - heading "Business" [level=3] [ref=e418]
+            - generic [ref=e419]:
+              - generic [ref=e420]:
+                - paragraph [ref=e421]:
+                  - generic [ref=e422]: "848"
+                  - generic [ref=e423]: 億円
+                - paragraph [ref=e424]: 売上高
+                - paragraph [ref=e425]: Net Sales
+              - generic [ref=e426]:
+                - paragraph [ref=e427]:
+                  - generic [ref=e428]: "188"
+                  - generic [ref=e429]: 拠点
+                - paragraph [ref=e430]: 拠点数
+                - paragraph [ref=e431]: Store Locations
+              - generic [ref=e432]:
+                - paragraph [ref=e433]:
+                  - generic [ref=e434]: "14"
+                  - generic [ref=e435]: カ国
+                - paragraph [ref=e436]: 海外展開国数
+                - paragraph [ref=e437]: Countries
+          - generic [ref=e438]:
+            - heading "People" [level=3] [ref=e439]
+            - generic [ref=e440]:
+              - generic [ref=e441]:
+                - paragraph [ref=e442]:
+                  - generic [ref=e443]: 1,124
+                  - generic [ref=e444]: 名
+                - paragraph [ref=e445]: 従業員数
+                - paragraph [ref=e446]: Employees
+              - generic [ref=e447]:
+                - paragraph [ref=e448]:
+                  - generic [ref=e449]: "31.5"
+                  - generic [ref=e450]: 歳
+                - paragraph [ref=e451]: 平均年齢
+                - paragraph [ref=e452]: Average Age
+              - generic [ref=e453]:
+                - paragraph [ref=e454]:
+                  - generic [ref=e455]: "47.8"
+                  - generic [ref=e456]: "%"
+                - paragraph [ref=e457]: 女性比率
+                - paragraph [ref=e458]: Female Ratio
+        - generic [ref=e462]:
+          - link "View More" [ref=e463] [cursor=pointer]:
+            - /url: "#numbers"
+          - paragraph [ref=e464]: ※ FY8/2025実績（2025年8月期）
+      - generic [ref=e466]:
+        - heading "G r o u p" [level=2] [ref=e467]:
+          - generic [ref=e469]:
+            - generic [ref=e470]: G
+            - generic [ref=e471]: r
+            - generic [ref=e472]: o
+            - generic [ref=e473]: u
+            - generic [ref=e474]: p
+        - paragraph [ref=e475]: グループ会社
+        - generic [ref=e477]:
+          - link "バリュエンスジャパン株式会社" [ref=e478] [cursor=pointer]:
+            - /url: "#group_01"
+          - link "ALLU Hong Kong Limited" [ref=e479] [cursor=pointer]:
+            - /url: "#group_02"
+          - link "バリュエンステクノロジーズ株式会社" [ref=e480] [cursor=pointer]:
+            - /url: "#group_03"
+          - link "バリュエンスベンチャーズ株式会社" [ref=e481] [cursor=pointer]:
+            - /url: "#group_04"
+        - generic [ref=e482]:
+          - generic [ref=e483]:
+            - generic [ref=e484]:
+              - img "バリュエンスジャパン株式会社" [ref=e485]
+              - link "お問い合わせ" [ref=e486] [cursor=pointer]:
+                - /url: /contact?company_1
+            - paragraph [ref=e487]: ブランド買取「なんぼや」「BRAND CONCIER」、BtoBネットオークション「STAR BUYERS AUCTION」、プレオウンド・ブランドショップ「ALLU」を運営し、日本国内でのブランド品、時計、宝石、貴金属などのリユース事業をコアに、不動産・自動車などの実物資産についても取り扱っております。
+            - generic [ref=e489]:
+              - generic [ref=e490]:
+                - heading "Tokyo Head Office" [level=3] [ref=e491]
+                - paragraph [ref=e492]: 〒107-0062 東京都港区南青山5-6-19 MA5
+                - iframe [ref=e493]:
+                  
+              - generic [ref=e494]:
+                - heading "Tokyo Samezu Office" [level=3] [ref=e495]
+                - paragraph [ref=e496]: 〒140-0012 東京都品川区勝島1-1-1 東京SRC A棟8階
+                - iframe [ref=e497]
+              - generic [ref=e498]:
+                - heading "Osaka Office" [level=3] [ref=e499]
+                - paragraph [ref=e500]: 〒530-0011 大阪府大阪市北区大深町4-20 グランフロント大阪 タワーA 16階
+                - iframe [ref=e501]
+          - generic [ref=e502]:
+            - generic [ref=e503]:
+              - img "ALLU Hong Kong Limited" [ref=e504]
+              - link "お問い合わせ" [ref=e505] [cursor=pointer]:
+                - /url: /contact?company_2
+            - paragraph [ref=e506]: 香港でのブランド買取「ALLU」や「STAR BUYERS AUCTION 香港」の運営のほか、シンガポール、アメリカ、フランス、上海、UAEのグループ企業と連携を取り、各国での「ALLU」の展開やオークションパートナーの開拓を担っています。
+            - generic [ref=e508]:
+              - heading "子会社" [level=3] [ref=e509]
+              - list [ref=e510]:
+                - listitem [ref=e511]: ALLU USA Inc.
+                - listitem [ref=e512]: ALLU Europe S.A.S.
+                - listitem [ref=e513]: ALLU Shanghai Co.,Ltd.
+                - listitem [ref=e514]: ALLU SGP PTE. LTD.
+                - listitem [ref=e515]: ALLU MEA TRADING L.L.C
+            - generic [ref=e517]:
+              - heading "Head Office" [level=3] [ref=e518]
+              - paragraph [ref=e519]: Unit A110, 16/F, Tower 5, The Gateway Harbour City, Kowloon, Hong Kong
+              - iframe [ref=e520]
+          - generic [ref=e521]:
+            - generic [ref=e522]:
+              - img "バリュエンステクノロジーズ株式会社" [ref=e523]
+              - link "お問い合わせ" [ref=e524] [cursor=pointer]:
+                - /url: /contact?company_3
+            - paragraph [ref=e525]: バリュエンスグループ全体の膨大な取引データを集約する「Valuence Brain」の各システムを構築。ブランド品のAI査定なども開発し、外部企業のAI導入支援も行っています。
+            - generic [ref=e528]:
+              - heading "Tokyo Head Office" [level=3] [ref=e529]
+              - paragraph [ref=e530]: 〒107-0062 東京都港区南青山5-6-19 MA5
+              - iframe [ref=e531]
+          - generic [ref=e532]:
+            - generic [ref=e533]:
+              - img "バリュエンスベンチャーズ株式会社" [ref=e534]
+              - link "お問い合わせ" [ref=e535] [cursor=pointer]:
+                - /url: /contact?company_4
+            - paragraph [ref=e536]: バリュエンスグループと同じ志を持つ企業の成長と育成を促進していきます。
+            - generic [ref=e538]:
+              - heading "Tokyo Head Office" [level=3] [ref=e539]
+              - paragraph [ref=e540]: 〒107-0062 東京都港区南青山5-6-19 MA5
+              - iframe [ref=e541]:
+                
+  - contentinfo [ref=e542]:
+    - generic [ref=e543]:
+      - generic [ref=e544]:
+        - link "Valuence Circular Design Company" [ref=e546] [cursor=pointer]:
+          - /url: /
+          - img [ref=e547]
+        - generic [ref=e551]:
+          - generic [ref=e552]:
+            - generic [ref=e553]:
+              - link "Company" [ref=e554] [cursor=pointer]:
+                - /url: /company
+              - list [ref=e555]:
+                - listitem [ref=e556]:
+                  - link "会社概要" [ref=e557] [cursor=pointer]:
+                    - /url: /company
+                - listitem [ref=e558]:
+                  - link "CEO" [ref=e559] [cursor=pointer]:
+                    - /url: /company
+                - listitem [ref=e560]:
+                  - link "役員紹介" [ref=e561] [cursor=pointer]:
+                    - /url: /company
+                - listitem [ref=e562]:
+                  - link "沿革" [ref=e563] [cursor=pointer]:
+                    - /url: /company
+                - listitem [ref=e564]:
+                  - link "Global Action" [ref=e565] [cursor=pointer]:
+                    - /url: /company
+                - listitem [ref=e566]:
+                  - link "Valuence in Numbers" [ref=e567] [cursor=pointer]:
+                    - /url: /company
+                - listitem [ref=e568]:
+                  - link "Group" [ref=e569] [cursor=pointer]:
+                    - /url: /company
+            - generic [ref=e570]:
+              - link "IR" [ref=e571] [cursor=pointer]:
+                - /url: /ir
+              - list [ref=e572]:
+                - listitem [ref=e573]:
+                  - link "経営方針" [ref=e574] [cursor=pointer]:
+                    - /url: /ir
+                - listitem [ref=e575]:
+                  - link "財務・業績情報" [ref=e576] [cursor=pointer]:
+                    - /url: /ir
+                - listitem [ref=e577]:
+                  - link "投資家の皆さまへ" [ref=e578] [cursor=pointer]:
+                    - /url: /ir
+                - listitem [ref=e579]:
+                  - link "IR Topics" [ref=e580] [cursor=pointer]:
+                    - /url: /ir
+                - listitem [ref=e581]:
+                  - link "IRライブラリ" [ref=e582] [cursor=pointer]:
+                    - /url: /ir
+                - listitem [ref=e583]:
+                  - link "株式・株主情報" [ref=e584] [cursor=pointer]:
+                    - /url: /ir
+                - listitem [ref=e585]:
+                  - link "IRカレンダー" [ref=e586] [cursor=pointer]:
+                    - /url: /ir
+                - listitem [ref=e587]:
+                  - link "株価情報" [ref=e588] [cursor=pointer]:
+                    - /url: /ir
+                - listitem [ref=e589]:
+                  - link "免責事項" [ref=e590] [cursor=pointer]:
+                    - /url: /ir
+                - listitem [ref=e591]:
+                  - link "FAQ" [ref=e592] [cursor=pointer]:
+                    - /url: /ir
+          - generic [ref=e593]:
+            - generic [ref=e594]:
+              - link "Philosophy" [ref=e595] [cursor=pointer]:
+                - /url: /philosophy
+              - list [ref=e596]:
+                - listitem [ref=e597]:
+                  - link "Our Philosophy" [ref=e598] [cursor=pointer]:
+                    - /url: /philosophy
+                - listitem [ref=e599]:
+                  - link "Purpose" [ref=e600] [cursor=pointer]:
+                    - /url: /philosophy
+                - listitem [ref=e601]:
+                  - link "Mission" [ref=e602] [cursor=pointer]:
+                    - /url: /philosophy
+                - listitem [ref=e603]:
+                  - link "Core Value" [ref=e604] [cursor=pointer]:
+                    - /url: /philosophy
+                - listitem [ref=e605]:
+                  - link "Value Design Map" [ref=e606] [cursor=pointer]:
+                    - /url: /philosophy
+                - listitem [ref=e607]:
+                  - link "Value Mind" [ref=e608] [cursor=pointer]:
+                    - /url: /philosophy
+            - generic [ref=e609]:
+              - link "Sustainability" [ref=e610] [cursor=pointer]:
+                - /url: /sustainability
+              - list [ref=e611]:
+                - listitem [ref=e612]:
+                  - link "サステナビリティ" [ref=e613] [cursor=pointer]:
+                    - /url: /sustainability
+                - listitem [ref=e614]:
+                  - link "Environment" [ref=e615] [cursor=pointer]:
+                    - /url: /sustainability
+                - listitem [ref=e616]:
+                  - link "Social" [ref=e617] [cursor=pointer]:
+                    - /url: /sustainability
+                - listitem [ref=e618]:
+                  - link "Governance" [ref=e619] [cursor=pointer]:
+                    - /url: /sustainability
+                - listitem [ref=e620]:
+                  - link "価値創造ストーリー" [ref=e621] [cursor=pointer]:
+                    - /url: /sustainability
+                - listitem [ref=e622]:
+                  - link "ESGデータ" [ref=e623] [cursor=pointer]:
+                    - /url: /sustainability
+                - listitem [ref=e624]:
+                  - link "コミュニティとの共存共栄" [ref=e625] [cursor=pointer]:
+                    - /url: /sustainability
+          - generic [ref=e626]:
+            - generic [ref=e627]:
+              - link "Business" [ref=e628] [cursor=pointer]:
+                - /url: /business
+              - list [ref=e629]:
+                - listitem [ref=e630]:
+                  - link "買取事業" [ref=e631] [cursor=pointer]:
+                    - /url: /business
+                - listitem [ref=e632]:
+                  - link "小売事業" [ref=e633] [cursor=pointer]:
+                    - /url: /business
+                - listitem [ref=e634]:
+                  - link "オークション事業" [ref=e635] [cursor=pointer]:
+                    - /url: /business
+                - listitem [ref=e636]:
+                  - link "不動産事業" [ref=e637] [cursor=pointer]:
+                    - /url: /business
+                - listitem [ref=e638]:
+                  - link "自動車事業" [ref=e639] [cursor=pointer]:
+                    - /url: /business
+                - listitem [ref=e640]:
+                  - link "テクノロジー事業" [ref=e641] [cursor=pointer]:
+                    - /url: /business
+                - listitem [ref=e642]:
+                  - link "スポーツ事業" [ref=e643] [cursor=pointer]:
+                    - /url: /business
+            - generic [ref=e644]:
+              - link "Recruit" [ref=e645] [cursor=pointer]:
+                - /url: /recruit
+              - list [ref=e646]:
+                - listitem [ref=e647]:
+                  - link "新卒採用" [ref=e648] [cursor=pointer]:
+                    - /url: /recruit
+                - listitem [ref=e649]:
+                  - link "中途採用" [ref=e650] [cursor=pointer]:
+                    - /url: /recruit
+                - listitem [ref=e651]:
+                  - link "アスリート採用" [ref=e652] [cursor=pointer]:
+                    - /url: /recruit
+                - listitem [ref=e653]:
+                  - link "バリューデザイナー採用" [ref=e654] [cursor=pointer]:
+                    - /url: /recruit
+                - listitem [ref=e655]:
+                  - link "Valuence Records" [ref=e656] [cursor=pointer]:
+                    - /url: /recruit
+          - generic [ref=e658]:
+            - link "News" [ref=e659] [cursor=pointer]:
+              - /url: /news
+            - list [ref=e660]:
+              - listitem [ref=e661]:
+                - link "All" [ref=e662] [cursor=pointer]:
+                  - /url: /news
+              - listitem [ref=e663]:
+                - link "プレスリリース" [ref=e664] [cursor=pointer]:
+                  - /url: /news
+              - listitem [ref=e665]:
+                - link "お知らせ" [ref=e666] [cursor=pointer]:
+                  - /url: /news
+              - listitem [ref=e667]:
+                - link "メディア掲載" [ref=e668] [cursor=pointer]:
+                  - /url: /news
+      - generic [ref=e669]:
+        - generic [ref=e670]:
+          - img "mark" [ref=e671]
+          - link "南葛SC" [ref=e672] [cursor=pointer]:
+            - /url: https://www.nankatsu-sc.com/
+            - img "南葛SC" [ref=e673]
+          - link "X (旧Twitter)" [ref=e674] [cursor=pointer]:
+            - /url: https://x.com/Valuence_group
+            - img [ref=e675]
+        - generic [ref=e677]:
+          - link "お問い合わせ" [ref=e678] [cursor=pointer]:
+            - /url: /contact
+          - link "プライバシーポリシー" [ref=e679] [cursor=pointer]:
+            - /url: https://www.valuence.inc/privacy/
+          - link "個人情報の取扱いについて" [ref=e680] [cursor=pointer]:
+            - /url: https://www.valuence.inc/explanatory-matter/
+          - link "反社会的勢力排除宣言" [ref=e681] [cursor=pointer]:
+            - /url: https://www.valuence.inc/declaration/
+          - link "外部通報制度" [ref=e682] [cursor=pointer]:
+            - /url: https://www.valuence.inc/external-reporting-system/
+        - paragraph [ref=e683]: © Valuence Holdings Inc.

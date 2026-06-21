@@ -1,0 +1,367 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - banner:
+      - generic:
+        - generic:
+          - link "Valuance Circular Design Company" [ref=e4] [cursor=pointer]:
+            - /url: https://www.valuence.inc
+            - img "Valuance Circular Design Company" [ref=e5]
+          - generic [ref=e6]:
+            - navigation [ref=e8]:
+              - list [ref=e9]:
+                - listitem [ref=e10]:
+                  - link "Company" [ref=e11] [cursor=pointer]:
+                    - /url: https://www.valuence.inc/company/
+                - listitem [ref=e12]:
+                  - link "Philosophy" [ref=e13] [cursor=pointer]:
+                    - /url: https://www.valuence.inc/philosophy/
+                - listitem [ref=e14]:
+                  - link "Business" [ref=e15] [cursor=pointer]:
+                    - /url: https://www.valuence.inc/business/
+                - listitem [ref=e16]:
+                  - link "News" [ref=e17] [cursor=pointer]:
+                    - /url: https://www.valuence.inc/news/news-pickup/
+                - listitem [ref=e18]:
+                  - link "IR" [ref=e19] [cursor=pointer]:
+                    - /url: https://www.valuence.inc/ir/
+                - listitem [ref=e20]:
+                  - link "Sustainability" [ref=e21] [cursor=pointer]:
+                    - /url: https://www.valuence.inc/sustainability/
+                - listitem [ref=e22]:
+                  - link "Recruit" [ref=e23] [cursor=pointer]:
+                    - /url: https://www.valuence.inc/recruit/
+                - listitem [ref=e24]:
+                  - link "Contact":
+                    - /url: https://www.valuence.inc/contact/
+            - list [ref=e26]:
+              - listitem [ref=e27]:
+                - text: 🇺🇸
+                - link "EN" [ref=e29] [cursor=pointer]:
+                  - /url: https://www.valuence.inc/en/contact/
+              - listitem [ref=e30]:
+                - text: 🇯🇵
+                - generic [ref=e31]:
+                  - link "JP":
+                    - /url: https://www.valuence.inc/contact/
+                - text: "|"
+            - search [ref=e34]:
+              - searchbox "Search"
+              - button [ref=e35] [cursor=pointer]:
+                - generic [ref=e37]: 
+              - text: 
+    - generic [ref=e39]:
+      - navigation [ref=e42]:
+        - list [ref=e43]:
+          - listitem [ref=e44]:
+            - generic [ref=e48]:
+              - link "Company" [ref=e49] [cursor=pointer]:
+                - /url: https://www.valuence.inc/company/
+                - paragraph [ref=e50]: Company
+              - generic [ref=e51] [cursor=pointer]:  
+          - listitem [ref=e52]:
+            - generic [ref=e56]:
+              - link "Philosophy" [ref=e57] [cursor=pointer]:
+                - /url: https://www.valuence.inc/philosophy/
+                - paragraph [ref=e58]: Philosophy
+              - generic [ref=e59] [cursor=pointer]:  
+          - listitem [ref=e60]:
+            - generic [ref=e64]:
+              - link "Business" [ref=e65] [cursor=pointer]:
+                - /url: https://www.valuence.inc/business/
+                - paragraph [ref=e66]: Business
+              - generic [ref=e67] [cursor=pointer]:  
+          - listitem [ref=e68]:
+            - generic [ref=e72]:
+              - link "News" [ref=e73] [cursor=pointer]:
+                - /url: https://www.valuence.inc/news/news-pickup/
+                - paragraph [ref=e74]: News
+              - generic [ref=e75] [cursor=pointer]:  
+          - listitem [ref=e76]:
+            - generic [ref=e80]:
+              - link "Investor Relations" [ref=e81] [cursor=pointer]:
+                - /url: https://www.valuence.inc/ir/
+                - paragraph [ref=e82]: Investor Relations
+              - generic [ref=e83] [cursor=pointer]:  
+          - listitem [ref=e84]:
+            - generic [ref=e88]:
+              - link "Sustainability" [ref=e89] [cursor=pointer]:
+                - /url: https://www.valuence.inc/sustainability/
+                - paragraph [ref=e90]: Sustainability
+              - generic [ref=e91] [cursor=pointer]:  
+          - listitem [ref=e92]:
+            - generic [ref=e96]:
+              - link "Recruit" [ref=e97] [cursor=pointer]:
+                - /url: https://www.valuence.inc/recruit/
+                - heading "Recruit" [level=2] [ref=e98]
+              - generic [ref=e99] [cursor=pointer]:  
+          - listitem [ref=e100]:
+            - link "Contact" [ref=e101] [cursor=pointer]:
+              - /url: https://www.valuence.inc/contact/
+      - generic [ref=e102]:
+        - list [ref=e104]:
+          - listitem [ref=e105]:
+            - link [ref=e106] [cursor=pointer]:
+              - /url: https://x.com/Valuence_group
+              - generic [ref=e108]: 
+        - generic [ref=e109]: © Valuence Holdings Inc.
+    - generic [ref=e110]:
+      - main [ref=e111]:
+        - generic [ref=e115]:
+          - heading "C o n t a c t" [level=1] [ref=e118]:
+            - generic [ref=e119]:
+              - generic [ref=e120]: C
+              - generic [ref=e121]: o
+              - generic [ref=e122]: "n"
+              - generic [ref=e123]: t
+              - generic [ref=e124]: a
+              - generic [ref=e125]: c
+              - generic [ref=e126]: t
+          - generic [ref=e128]:
+            - generic [ref=e129]:
+              - status
+              - list
+            - form "コンタクトフォーム" [ref=e130]:
+              - generic [ref=e132]:
+                - generic [ref=e133]:
+                  - generic [ref=e135]:
+                    - term [ref=e136]: お問い合わせの種類*
+                    - definition [ref=e137]:
+                      - generic [ref=e139]:
+                        - text: 
+                        - combobox [ref=e141]:
+                          - option "選択してください" [selected]
+                          - option "当社事業、ビジネスについて"
+                          - option "IR、決算情報について"
+                          - option "取材のご依頼、メディア出演について"
+                          - option "採用について"
+                          - option "外部通報"
+                          - option "資本業務提携、M&Aについて"
+                          - option "その他"
+                  - generic [ref=e143]:
+                    - term [ref=e144]: お問い合わせ企業*
+                    - definition [ref=e145]:
+                      - generic [ref=e147]:
+                        - text: 
+                        - combobox [ref=e149]:
+                          - option "選択してください" [selected]
+                          - option "バリュエンスホールディングス"
+                          - option "バリュエンスジャパン"
+                          - option "アリューホンコン"
+                          - option "バリュエンステクノロジーズ"
+                          - option "バリュエンスベンチャーズ"
+                  - generic [ref=e151]:
+                    - term [ref=e152]: お名前*
+                    - definition [ref=e153]:
+                      - textbox "お名前" [ref=e157]
+                  - generic [ref=e159]:
+                    - term [ref=e160]: 御社名
+                    - definition [ref=e161]:
+                      - textbox "御社名" [ref=e165]
+                  - generic [ref=e167]:
+                    - term [ref=e168]: お電話番号
+                    - definition [ref=e169]:
+                      - textbox "ハイフンなし半角数字" [ref=e173]
+                  - generic [ref=e175]:
+                    - term [ref=e176]: メールアドレス*
+                    - definition [ref=e177]:
+                      - textbox "example@valuence.inc" [ref=e181]
+                  - generic [ref=e183]:
+                    - term [ref=e184]: お問い合わせ内容*
+                    - definition [ref=e185]:
+                      - generic [ref=e187]:
+                        - textbox "具体的にお書きください。" [ref=e189]
+                        - paragraph [ref=e190]: 0文字/250文字以内
+                - generic [ref=e191]:
+                  - heading "注意事項" [level=2] [ref=e192]
+                  - paragraph [ref=e194]:
+                    - text: 個人的なトラブルによるもの、誹謗・中傷や嫌がらせに該当するもの、バリュエンスグループに無関係な事項、各種サービスの宣伝・勧誘、具体的根拠に乏しいものなどでの通報はご遠慮ください。
+                    - text: 上記に該当すると判断した場合には、バリュエンスグループとして対応を行わず、ご通報いただいた内容に関する受領についてのご返信も行いませんので、その旨をご承知おきください。
+                    - text: 特にご希望があれば匿名でのご相談・ご通報もお受けいたしますが、その場合には、十分な事実確認・調査を行うことができない可能性があるとともに、是正措置にも限界があること、更には、調査結果や再発防止策などのご回答が行えないことなどをご承知おきください。
+                    - text: ご通報者に関する情報やご通報内容は、バリュエンスグループの規程に則り厳正に管理し、ご通報内容の事実確認・調査および是正措置などの実施以外の用途で、ご通報者の同意を得ずに他に開示することはありません（法令などにより開示を求められる場合を除きます）。
+                - generic [ref=e195]:
+                  - paragraph [ref=e197]:
+                    - text: お問い合わせの際には
+                    - link "個人情報の取り扱いについて" [ref=e198] [cursor=pointer]:
+                      - /url: /explanatory-matter/
+                    - text: をお読みいただき、予め同意の上、お問い合わせください。
+                  - generic [ref=e205] [cursor=pointer]: 個人情報の取り扱いについて同意する。 
+                - generic [ref=e206]:
+                  - button "確認する":
+                    - generic: 確認する
+      - contentinfo [ref=e208]:
+        - generic [ref=e209]:
+          - navigation [ref=e210]:
+            - generic [ref=e211]:
+              - link "Valuance Circular Design Company" [ref=e213] [cursor=pointer]:
+                - /url: https://www.valuence.inc
+                - img "Valuance Circular Design Company" [ref=e214]
+              - list [ref=e216]:
+                - listitem [ref=e217]:
+                  - link "Company" [ref=e218] [cursor=pointer]:
+                    - /url: https://www.valuence.inc/company/
+                  - generic [ref=e220]:
+                    - text:  
+                    - generic [ref=e222]:
+                      - link "会社概要" [ref=e225] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/company/#holding
+                        - generic [ref=e226]: 会社概要
+                      - link "CEO" [ref=e229] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/company/#ceo
+                      - link "役員紹介" [ref=e232] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/company/#directors
+                      - link "沿革" [ref=e235] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/company/#history
+                      - link "Global Action" [ref=e238] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/company/#globalAction
+                      - link "Valuence in Numbers" [ref=e241] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/company/#vin
+                      - link "Group" [ref=e244] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/company/#group
+                - listitem [ref=e245]:
+                  - link "Philosophy" [ref=e246] [cursor=pointer]:
+                    - /url: https://www.valuence.inc/philosophy/
+                  - generic [ref=e248]:
+                    - text:  
+                    - generic [ref=e250]:
+                      - link "Our Philosophy" [ref=e253] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/philosophy/#philosophy
+                      - link "Purpose" [ref=e256] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/philosophy/#purpose
+                      - link "Mission" [ref=e259] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/philosophy/#mission
+                      - link "Core Value" [ref=e262] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/philosophy/#coreValue
+                      - link "Value Design Map" [ref=e265] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/philosophy/#valueDesignMap
+                      - link "Value Mind" [ref=e268] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/philosophy/#valueMind
+                - listitem [ref=e269]:
+                  - link "Business" [ref=e270] [cursor=pointer]:
+                    - /url: https://www.valuence.inc/business/
+                  - generic [ref=e272]:
+                    - text:  
+                    - generic [ref=e274]:
+                      - link "買取事業" [ref=e277] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/business/purchasing/
+                      - link "小売事業" [ref=e280] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/business/retail/
+                      - link "オークション事業" [ref=e283] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/business/auction/
+                      - link "不動産事業" [ref=e286] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/business/realestate/
+                      - link "自動車事業" [ref=e289] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/business/cars/
+                      - link "テクノロジー事業" [ref=e292] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/business/technologies/
+                      - link "スポーツ事業" [ref=e295] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/business/sports/
+                - listitem [ref=e296]:
+                  - link "News" [ref=e297] [cursor=pointer]:
+                    - /url: https://www.valuence.inc/news/news-pickup/
+                  - generic [ref=e299]:
+                    - text:  
+                    - generic [ref=e301]:
+                      - link "All" [ref=e304] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/news/
+                      - link "プレスリリース" [ref=e307] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/news/category/news/
+                      - link "お知らせ" [ref=e310] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/news/category/notice/
+                      - link "メディア掲載" [ref=e313] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/news/category/media/
+                - listitem [ref=e314]:
+                  - link "IR" [ref=e315] [cursor=pointer]:
+                    - /url: https://www.valuence.inc/ir/
+                  - generic [ref=e317]:
+                    - text:  
+                    - generic [ref=e319]:
+                      - link "経営方針" [ref=e322] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/ir/management/
+                      - link "財務・業績情報" [ref=e325] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/ir/finance/
+                      - link "投資家の皆さまへ" [ref=e328] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/ir/investor/
+                      - link "IR Topics" [ref=e331] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/ir/news/
+                      - link "IRライブラリ" [ref=e334] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/ir/library/
+                      - link "株式・株主情報" [ref=e337] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/ir/stock/
+                      - link "IRカレンダー" [ref=e340] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/ir/calendar/
+                      - link "株価情報" [ref=e343] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/ir/stock/price/
+                      - link "免責事項" [ref=e346] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/ir/legalnotice/
+                      - link "FAQ" [ref=e349] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/ir/faq/
+                - listitem [ref=e350]:
+                  - link "Sustainability" [ref=e351] [cursor=pointer]:
+                    - /url: https://www.valuence.inc/sustainability/
+                  - generic [ref=e353]:
+                    - text:  
+                    - generic [ref=e355]:
+                      - link "サステナビリティ" [ref=e358] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/sustainability/
+                      - link "Environment" [ref=e361] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/sustainability/sustainability-detail/
+                      - link "Social" [ref=e364] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/sustainability/sustainability-detail/#social
+                      - link "Governance" [ref=e367] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/sustainability/sustainability-detail/#governance
+                      - link "価値創造ストーリー" [ref=e370] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/sustainability/value-creation-story/
+                      - link "ESGデータ" [ref=e373] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/sustainability/data/
+                      - link "コミュニティとの共存共栄" [ref=e376] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/sustainability/#corporatePhilanthropy
+                - listitem [ref=e377]:
+                  - link "Recruit" [ref=e378] [cursor=pointer]:
+                    - /url: https://www.valuence.inc/recruit/
+                  - generic [ref=e380]:
+                    - text:  
+                    - generic [ref=e382]:
+                      - link "新卒採用" [ref=e385] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/recruit/#cont_01
+                      - link "中途採用" [ref=e388] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/recruit/#cont_02
+                      - link "アスリート採用" [ref=e391] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/recruit/#cont_03
+                      - link "バリューデザイナー採用" [ref=e394] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/recruit/#cont_04
+                      - link "Valuence Records" [ref=e397] [cursor=pointer]:
+                        - /url: https://www.valuence.inc/recruit/#cont_05
+                - text: 
+          - generic [ref=e398]:
+            - list [ref=e400]:
+              - listitem [ref=e401]
+              - listitem [ref=e403]:
+                - link [ref=e404] [cursor=pointer]:
+                  - /url: https://www.nankatsu-sc.com/
+              - listitem [ref=e406]:
+                - link [ref=e407] [cursor=pointer]:
+                  - /url: https://x.com/Valuence_group
+                  - generic [ref=e409]: 
+            - generic [ref=e410]:
+              - navigation [ref=e412]:
+                - list [ref=e413]:
+                  - listitem [ref=e414]:
+                    - link "お問い合わせ":
+                      - /url: https://www.valuence.inc/contact/
+                  - listitem [ref=e415]:
+                    - link "プライバシーポリシー" [ref=e416] [cursor=pointer]:
+                      - /url: https://www.valuence.inc/privacy/
+                  - listitem [ref=e417]:
+                    - link "個人情報の取扱いについて" [ref=e418] [cursor=pointer]:
+                      - /url: https://www.valuence.inc/explanatory-matter/
+                  - listitem [ref=e419]:
+                    - link "反社会的勢力排除宣言" [ref=e420] [cursor=pointer]:
+                      - /url: https://www.valuence.inc/declaration/
+                  - listitem [ref=e421]:
+                    - link "外部通報制度" [ref=e422] [cursor=pointer]:
+                      - /url: https://www.valuence.inc/external-reporting-system/
+              - generic [ref=e423]:
+                - text: 
+                - generic [ref=e424]: © Valuence Holdings Inc.
+  - generic: 
+  - generic:  

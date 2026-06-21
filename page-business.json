@@ -1,0 +1,246 @@
+{
+  "url": "https://www.valuence.inc/business/",
+  "wrapperClass": "pages business setPc scrollUp loaded homeStart loadedDone pagesDelay loadedStart",
+  "scrollHeight": 8408,
+  "usedClasses": {
+    "way": 17,
+    "txEffect_01": 8,
+    "navStyle_01": 1,
+    "menuSection": 21
+  },
+  "sectionCount": 28,
+  "sections": [
+    {
+      "cls": "menuSection",
+      "h": 299,
+      "padT": "90px",
+      "padB": "0px",
+      "mt": "100px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 195,
+      "padT": "90px",
+      "padB": "0px",
+      "mt": "100px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 195,
+      "padT": "90px",
+      "padB": "0px",
+      "mt": "100px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 123,
+      "padT": "90px",
+      "padB": "0px",
+      "mt": "100px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 499,
+      "padT": "90px",
+      "padB": "0px",
+      "mt": "100px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 595,
+      "padT": "90px",
+      "padB": "0px",
+      "mt": "100px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 123,
+      "padT": "90px",
+      "padB": "0px",
+      "mt": "100px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 134,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 134,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 134,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 134,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 134,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 134,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 134,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "articleStyle_12 u-mb80 u-mb-sp72 way",
+      "h": 810,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "80px"
+    },
+    {
+      "cls": "articleStyle_12 u-mb80 u-mb-sp72 way",
+      "h": 810,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "80px"
+    },
+    {
+      "cls": "articleStyle_12 u-mb80 u-mb-sp72 way",
+      "h": 810,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "80px"
+    },
+    {
+      "cls": "articleStyle_12 u-mb80 u-mb-sp72 way",
+      "h": 788,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "80px"
+    },
+    {
+      "cls": "articleStyle_12 u-mb80 u-mb-sp72 way",
+      "h": 788,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "80px"
+    },
+    {
+      "cls": "articleStyle_12 u-mb80 u-mb-sp72 way",
+      "h": 832,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "80px"
+    },
+    {
+      "cls": "articleStyle_12 u-mb80 u-mb-sp72 way",
+      "h": 788,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "80px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 132,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 112,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 132,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 72,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 192,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 132,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    },
+    {
+      "cls": "menuSection",
+      "h": 92,
+      "padT": "0px",
+      "padB": "0px",
+      "mt": "0px",
+      "mb": "0px"
+    }
+  ],
+  "animated": [
+    {
+      "cls": "",
+      "name": "txEffect_01",
+      "dur": "0.8s",
+      "iter": "1"
+    }
+  ]
+}

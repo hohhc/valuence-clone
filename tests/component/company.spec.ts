@@ -55,4 +55,23 @@ describe('Company — S8 完全再現（実データ）', () => {
       expect(w.find(id).exists()).toBe(true)
     }
   })
+
+  it('CEOプロフィール見出しは単語単位の3行（単語途中で改行しない）', () => {
+    const w = mount(CompanyPage, opts)
+    const ceo = w.find('#ceo')
+    const lines = ceo.findAll('.sr-root .block')
+    expect(lines.length).toBe(3)
+  })
+
+  it('Group の問い合わせピルは "Contact" 表記', () => {
+    const w = mount(CompanyPage, opts)
+    const pill = w.find('#group_01 a[href*="company_1"]')
+    expect(pill.text()).toBe('Contact')
+  })
+
+  it('History は月別サブエントリに分解される（中央軸タイムライン）', () => {
+    const w = mount(CompanyPage, opts)
+    const months = w.findAll('#history [data-history-month]')
+    expect(months.length).toBeGreaterThan(30)
+  })
 })
