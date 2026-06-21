@@ -35,6 +35,13 @@ const pillars = [
   },
 ] as const
 
+// 企業理念の関係図（現状→Mission→理想 を球サイズで階層表現・本家準拠）
+const rinenPillars = [
+  { en: 'Core Value', ja: 'コアバリュー', badge: '現状', size: 112, desc: 'お客さまに提供する、<br />私たちの核となる価値や信念。' },
+  { en: 'Mission', ja: 'ミッション', badge: '', size: 152, desc: '事業を通じて目指す、<br />私たちの中長期的な使命。' },
+  { en: 'Purpose', ja: 'パーパス', badge: '理想', size: 200, desc: '世界に対して掲げる、<br />私たちの存在意義。' },
+]
+
 // Value Design Map 左カラム（理念 → コアバリュー）
 const vdmConcepts = [
   { en: 'Purpose', ja: 'Circular Design\nfor the Earth and Us' },
@@ -105,21 +112,23 @@ const valueMind = [
         <h3 class="text-center text-[14px] font-medium leading-[1.6] text-val-black">
           Valuenceグループの企業理念は、<br class="sm:hidden" />パーパス、ミッション、コアバリューの大切な３つから構成されています。
         </h3>
-        <div class="mt-[60px] grid gap-10 text-center sm:grid-cols-3">
-          <div>
-            <h2 class="text-[22px] font-semibold text-val-green">Core Value</h2>
-            <p class="mt-1 text-[12px] text-val-gray">コアバリュー</p>
-            <p class="mt-4 text-[13px] leading-[1.9] text-val-gray">お客さまに提供する、<br />私たちの核となる価値や信念。</p>
-          </div>
-          <div>
-            <h2 class="text-[22px] font-semibold text-val-green">Mission</h2>
-            <p class="mt-1 text-[12px] text-val-gray">ミッション</p>
-            <p class="mt-4 text-[13px] leading-[1.9] text-val-gray">事業を通じて目指す、<br />私たちの中長期的な使命。</p>
-          </div>
-          <div>
-            <h2 class="text-[22px] font-semibold text-val-green">Purpose</h2>
-            <p class="mt-1 text-[12px] text-val-gray">パーパス</p>
-            <p class="mt-4 text-[13px] leading-[1.9] text-val-gray">世界に対して掲げる、<br />私たちの存在意義。</p>
+        <!-- 関係図: 現状(Core Value)→Mission→理想(Purpose) を球サイズで階層化、破線で連結 -->
+        <div class="relative mt-[60px]">
+          <svg class="pointer-events-none absolute inset-x-0 top-0 hidden h-[230px] w-full sm:block" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M16,32 Q50,4 84,18" stroke="rgba(0,136,63,0.4)" stroke-width="0.4" stroke-dasharray="1.2 1.2" fill="none" />
+          </svg>
+          <div class="grid gap-10 text-center sm:grid-cols-3">
+            <div v-for="p in rinenPillars" :key="p.en">
+              <div class="relative flex h-[150px] items-end justify-center sm:h-[230px]">
+                <div class="philo-badge flex items-center justify-center rounded-full text-white" :style="{ width: p.size + 'px', height: p.size + 'px' }">
+                  <span v-if="p.badge" class="text-[15px] font-medium">{{ p.badge }}</span>
+                </div>
+              </div>
+              <h2 class="mt-5 text-[22px] font-semibold text-val-green">{{ p.en }}</h2>
+              <p class="mt-1 text-[12px] text-val-gray">{{ p.ja }}</p>
+              <!-- eslint-disable-next-line vue/no-v-html -->
+              <p class="mt-4 text-[13px] leading-[1.9] text-val-gray" v-html="p.desc" />
+            </div>
           </div>
         </div>
       </div>
