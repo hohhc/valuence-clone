@@ -13,10 +13,12 @@ CustomEase.create(TX_EASE, 'M0,0 C0.445,0.05 0.55,0.95 1,1')
  * 本家 txEffect_01 を再現: 見出しを1文字ずつ
  * opacity 0→1 / top -0.2em→0 を 0.8s cubic-bezier(0.445,0.05,0.55,0.95)、
  * 0.04s ずつ遅延で発火する。発火は IntersectionObserver で行う。
- * text 内の "\n" は改行。`start` は IO の rootMargin 相当（offset%）。
+ * text 内の "\n" は改行。`start` は発火位置(%)。85=要素が下から入り画面の85%に達した時点で発火。
+ * （旧デフォルト15は rootMargin -85% で画面上部15%でしか発火せず、スクロール中の中段見出しが
+ *  読んでいる位置で opacity:0 のまま残るバグの一因だった）
  */
 const props = withDefaults(defineProps<{ text: string; manual?: boolean; start?: number }>(), {
-  start: 15,
+  start: 85,
 })
 
 const lines = computed(() => props.text.split('\n').map((line) => Array.from(line)))
