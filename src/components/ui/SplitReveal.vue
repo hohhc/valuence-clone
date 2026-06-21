@@ -29,6 +29,16 @@ const reduced = () =>
 
 const chars = () => root.value?.querySelectorAll<HTMLElement>('.sr-char') ?? ([] as unknown as NodeListOf<HTMLElement>)
 
+// マウント時点で既にビューポート内（above the fold）かどうか。
+// rootMargin はスクロール中の発火用で、ロード時に画面上部にあるヒーロー見出しを
+// 拾えない（first-paint バグ）。初期表示で見えている見出しは即発火させる。
+const inViewportNow = () => {
+  const el = root.value
+  if (!el || typeof window === 'undefined') return false
+  const r = el.getBoundingClientRect()
+  return r.top < window.innerHeight && r.bottom > 0
+}
+
 const play = () => {
   if (played) return
   played = true
@@ -55,6 +65,11 @@ onMounted(() => {
   if (props.manual) return // 外部 play() に任せる（ピン留め内など）
 
   if (typeof IntersectionObserver === 'undefined') {
+    play()
+    return
+  }
+  // 初期表示で既に画面内のヒーロー見出しは IO を待たず即発火（first-paint バグ是正）
+  if (inViewportNow()) {
     play()
     return
   }
