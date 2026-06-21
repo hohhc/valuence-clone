@@ -41,6 +41,14 @@ describe('Sustainability — S7 完全再現（実データ）', () => {
     expect(table.text()).toContain('株主・投資家')
   })
 
+  it('マテリアリティ・マトリクスが17項目を軸付きでプロットする', () => {
+    const w = mount(SustainabilityPage, opts)
+    const items = w.findAll('[data-mm-item]')
+    expect(items.length).toBe(17)
+    expect(w.text()).toContain('地球・社会への影響度')
+    expect(w.text()).toContain('事業への影響度')
+  })
+
   it('Governance 基本方針リストが人権方針・行動規範を含む7件', () => {
     const w = mount(SustainabilityPage, opts)
     const text = w.find('#basicPolicy').text()
