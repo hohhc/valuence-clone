@@ -6,3 +6,11 @@ dist-ssr
 coverage
 *.log
 specs/
+
+# 作業用・ツール生成物（監査スクショ/実測スナップショット/インストール済みスキル）
+.agents/
+.playwright-mcp/
+.claude/skills/
+audit/
+page-*.json
+skills-lock.json
