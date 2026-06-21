@@ -1,0 +1,1261 @@
+- generic [ref=e3]:
+  - generic [ref=e5]: Valuence
+  - banner [ref=e6]:
+    - generic [ref=e7]:
+      - link "Valuence Circular Design Company" [ref=e8] [cursor=pointer]:
+        - /url: /
+        - img [ref=e9]
+      - generic [ref=e13]:
+        - navigation [ref=e14]:
+          - link "Company" [ref=e16] [cursor=pointer]:
+            - /url: /company
+          - link "Philosophy" [ref=e18] [cursor=pointer]:
+            - /url: /philosophy
+          - link "Business" [ref=e20] [cursor=pointer]:
+            - /url: /business
+          - link "News" [ref=e22] [cursor=pointer]:
+            - /url: /news
+          - link "IR" [ref=e24] [cursor=pointer]:
+            - /url: /ir
+          - link "Sustainability" [ref=e26] [cursor=pointer]:
+            - /url: /sustainability
+          - link "Recruit" [ref=e28] [cursor=pointer]:
+            - /url: /recruit
+        - generic [ref=e29]:
+          - link "Contact" [ref=e30] [cursor=pointer]:
+            - /url: /contact
+          - generic [ref=e31]:
+            - link "日本語" [ref=e32] [cursor=pointer]:
+              - /url: /
+              - text: JP
+            - generic [ref=e33]: "|"
+            - link "English" [ref=e34] [cursor=pointer]:
+              - /url: https://www.valuence.inc/en/
+              - text: EN
+          - button "検索" [ref=e35] [cursor=pointer]:
+            - img [ref=e36]
+  - main [ref=e39]:
+    - generic [ref=e40]:
+      - generic [ref=e43]:
+        - heading "S u s t a i n a b i l i t y" [level=1] [ref=e44]:
+          - generic [ref=e46]:
+            - generic [ref=e47]: S
+            - generic [ref=e48]: u
+            - generic [ref=e49]: s
+            - generic [ref=e50]: t
+            - generic [ref=e51]: a
+            - generic [ref=e52]: i
+            - generic [ref=e53]: "n"
+            - generic [ref=e54]: a
+            - generic [ref=e55]: b
+            - generic [ref=e56]: i
+            - generic [ref=e57]: l
+            - generic [ref=e58]: i
+            - generic [ref=e59]: t
+            - generic [ref=e60]: "y"
+        - heading "物質的な豊かさから、生き方の豊かさへ。" [level=2] [ref=e61]
+      - navigation [ref=e62]:
+        - generic [ref=e63]:
+          - link "Sustainability News" [ref=e64] [cursor=pointer]:
+            - /url: "#sustainabilityNews"
+          - link "Message" [ref=e65] [cursor=pointer]:
+            - /url: "#message"
+          - link "Key Themes and Our Aim to be" [ref=e66] [cursor=pointer]:
+            - /url: "#keyThemes"
+          - link "Materiality and its Process of Identification" [ref=e67] [cursor=pointer]:
+            - /url: "#materialityProcess"
+          - link "Indicators, targets and their progress" [ref=e68] [cursor=pointer]:
+            - /url: "#indicators"
+          - link "Value Creation Story" [ref=e69] [cursor=pointer]:
+            - /url: "#vcs"
+          - link "Basic Policy" [ref=e70] [cursor=pointer]:
+            - /url: "#basicPolicy"
+          - link "Promotion System" [ref=e71] [cursor=pointer]:
+            - /url: "#promotionSystem"
+          - link "Corporate Philanthropy" [ref=e72] [cursor=pointer]:
+            - /url: "#corporatePhilanthropy"
+          - link "ESG Data" [ref=e73] [cursor=pointer]:
+            - /url: "#esgData"
+      - generic [ref=e75]:
+        - generic [ref=e76]:
+          - heading "S u s t a i n a b i l i t y N e w s" [level=2] [ref=e77]:
+            - generic [ref=e79]:
+              - generic [ref=e80]: S
+              - generic [ref=e81]: u
+              - generic [ref=e82]: s
+              - generic [ref=e83]: t
+              - generic [ref=e84]: a
+              - generic [ref=e85]: i
+              - generic [ref=e86]: "n"
+              - generic [ref=e87]: a
+              - generic [ref=e88]: b
+              - generic [ref=e89]: i
+              - generic [ref=e90]: l
+              - generic [ref=e91]: i
+              - generic [ref=e92]: t
+              - generic [ref=e93]: "y"
+              - generic [ref=e95]: "N"
+              - generic [ref=e96]: e
+              - generic [ref=e97]: w
+              - generic [ref=e98]: s
+          - link "View More" [ref=e99] [cursor=pointer]:
+            - /url: "#"
+            - generic [ref=e100]: View More
+        - generic [ref=e104]:
+          - link "バリュエンス、ブランドリセールの環境価値を可視化 「Resale Impact」の算定方法を更新、2025年度実績も開示 2026.04.10 バリュエンス、ブランドリセールの環境価値を可視化 「Resale Impact」の算定方法を更新、2025年度実績も開示" [ref=e105] [cursor=pointer]:
+            - /url: "#"
+            - img "バリュエンス、ブランドリセールの環境価値を可視化 「Resale Impact」の算定方法を更新、2025年度実績も開示" [ref=e107]
+            - time [ref=e108]: 2026.04.10
+            - heading "バリュエンス、ブランドリセールの環境価値を可視化 「Resale Impact」の算定方法を更新、2025年度実績も開示" [level=2] [ref=e109]
+          - link "2025年度の環境関連指標の進捗状況を公開 2026.01.09 2025年度の環境関連指標の進捗状況を公開" [ref=e110] [cursor=pointer]:
+            - /url: "#"
+            - img "2025年度の環境関連指標の進捗状況を公開" [ref=e112]
+            - time [ref=e113]: 2026.01.09
+            - heading "2025年度の環境関連指標の進捗状況を公開" [level=2] [ref=e114]
+          - link "2024年度の温室効果ガス排出量を算定 2025.03.21 2024年度の温室効果ガス排出量を算定" [ref=e115] [cursor=pointer]:
+            - /url: "#"
+            - img "2024年度の温室効果ガス排出量を算定" [ref=e117]
+            - time [ref=e118]: 2025.03.21
+            - heading "2024年度の温室効果ガス排出量を算定" [level=2] [ref=e119]
+          - link "バリュエンス、2024年度の環境負荷の削減貢献量を算出！リユースによるCO₂排出削減貢献量は531万トン 2025.01.10 バリュエンス、2024年度の環境負荷の削減貢献量を算出！リユースによるCO₂排出削減貢献量は531万トン" [ref=e120] [cursor=pointer]:
+            - /url: "#"
+            - img "バリュエンス、2024年度の環境負荷の削減貢献量を算出！リユースによるCO₂排出削減貢献量は531万トン" [ref=e122]
+            - time [ref=e123]: 2025.01.10
+            - heading "バリュエンス、2024年度の環境負荷の削減貢献量を算出！リユースによるCO₂排出削減貢献量は531万トン" [level=2] [ref=e124]
+          - link "2023年度の温室効果ガス排出量を算定 2024.04.12 2023年度の温室効果ガス排出量を算定" [ref=e125] [cursor=pointer]:
+            - /url: "#"
+            - img "2023年度の温室効果ガス排出量を算定" [ref=e127]
+            - time [ref=e128]: 2024.04.12
+            - heading "2023年度の温室効果ガス排出量を算定" [level=2] [ref=e129]
+          - link "バリュエンス、2023年度の環境負荷の削減貢献量を算出！リユースによるCO₂排出削減貢献量は482万トン 2024.01.12 バリュエンス、2023年度の環境負荷の削減貢献量を算出！リユースによるCO₂排出削減貢献量は482万トン" [ref=e130] [cursor=pointer]:
+            - /url: "#"
+            - img "バリュエンス、2023年度の環境負荷の削減貢献量を算出！リユースによるCO₂排出削減貢献量は482万トン" [ref=e132]
+            - time [ref=e133]: 2024.01.12
+            - heading "バリュエンス、2023年度の環境負荷の削減貢献量を算出！リユースによるCO₂排出削減貢献量は482万トン" [level=2] [ref=e134]
+      - generic [ref=e139]:
+        - heading "S u s t a i n a b i l i t y a t V a l u e n c e" [level=3] [ref=e140]:
+          - generic [ref=e142]:
+            - generic [ref=e143]: S
+            - generic [ref=e144]: u
+            - generic [ref=e145]: s
+            - generic [ref=e146]: t
+            - generic [ref=e147]: a
+            - generic [ref=e148]: i
+            - generic [ref=e149]: "n"
+            - generic [ref=e150]: a
+            - generic [ref=e151]: b
+            - generic [ref=e152]: i
+            - generic [ref=e153]: l
+            - generic [ref=e154]: i
+            - generic [ref=e155]: t
+            - generic [ref=e156]: "y"
+            - generic [ref=e158]: a
+            - generic [ref=e159]: t
+            - generic [ref=e161]: V
+            - generic [ref=e162]: a
+            - generic [ref=e163]: l
+            - generic [ref=e164]: u
+            - generic [ref=e165]: e
+            - generic [ref=e166]: "n"
+            - generic [ref=e167]: c
+            - generic [ref=e168]: e
+        - heading "バリュエンスのサステナビリティ" [level=2] [ref=e169]
+        - paragraph [ref=e170]: 「リユース」は循環型社会における主要な取り組みの一つであり、当社の中核をなすリユース事業をグローバルに展開していくことが、持続可能な社会の実現につながると考えています。さらにESG課題に積極的に取り組み、すべてのステークホルダーが本当に必要なものを絞り込むことで、当社のミッションである「大切なことにフォーカスして生きる人を増やす」ことができる世界の実現を目指していきます。
+      - generic [ref=e173]:
+        - heading "M e s s a g e" [level=3] [ref=e174]:
+          - generic [ref=e176]:
+            - generic [ref=e177]: M
+            - generic [ref=e178]: e
+            - generic [ref=e179]: s
+            - generic [ref=e180]: s
+            - generic [ref=e181]: a
+            - generic [ref=e182]: g
+            - generic [ref=e183]: e
+        - paragraph [ref=e184]: 私たちは、誰かの不要なモノを、誰かの必要なモノへとつないでいく、リユースをコア事業に、さまざまな社会課題の解決に挑んでいます。物質的な豊かさだけではなく、人間一人ひとりの生き方の豊かさを追求する、「大切なことにフォーカスして生きる」こと。そして、人と地球がともに豊かに、幸せになりつづける、循環型の事業活動をデザインすることが、これからの世界の幸せに繋がると考えています。
+        - paragraph [ref=e185]:
+          - text: バリュエンスホールディングス株式会社
+          - text: 代表取締役
+        - paragraph [ref=e186]: 嵜本 晋輔
+      - generic [ref=e189]:
+        - heading "K e y T h e m e s a n d O u r A i m t o b e" [level=3] [ref=e190]:
+          - generic [ref=e192]:
+            - generic [ref=e193]: K
+            - generic [ref=e194]: e
+            - generic [ref=e195]: "y"
+            - generic [ref=e197]: T
+            - generic [ref=e198]: h
+            - generic [ref=e199]: e
+            - generic [ref=e200]: m
+            - generic [ref=e201]: e
+            - generic [ref=e202]: s
+            - generic [ref=e204]: a
+            - generic [ref=e205]: "n"
+            - generic [ref=e206]: d
+            - generic [ref=e208]: O
+            - generic [ref=e209]: u
+            - generic [ref=e210]: r
+            - generic [ref=e212]: A
+            - generic [ref=e213]: i
+            - generic [ref=e214]: m
+            - generic [ref=e216]: t
+            - generic [ref=e217]: o
+            - generic [ref=e219]: b
+            - generic [ref=e220]: e
+        - heading "重点テーマとめざす姿" [level=2] [ref=e221]
+        - paragraph [ref=e222]: "バリュエンスグループは、2030年の目指す姿「Circular Design Company」の実現に向け、新中期経営計画「To the Next Stage : For 2030 Revival Vision」を策定しました。また、本計画の策定にあたりマテリアリティを見直し、新たにバリュエンスグループが取り組むべき4つの重点テーマと指標・目標を設定しました。"
+        - generic [ref=e223]:
+          - generic [ref=e224]:
+            - paragraph [ref=e225]: Purpose
+            - paragraph [ref=e226]: 「Circular Design for the Earth and Us」の実現
+          - generic [ref=e227]:
+            - paragraph [ref=e228]: Mission
+            - paragraph [ref=e229]: 「大切なことにフォーカスする人を増やす」の達成
+        - generic [ref=e230]:
+          - generic [ref=e231]:
+            - paragraph [ref=e232]: "01"
+            - heading "⼈⽣の選択肢が広がる価値提供" [level=3] [ref=e233]
+            - paragraph [ref=e234]: 人々が「大切なことにフォーカスして生きていける」未来をつくるためには、一人ひとりが自分にとっての豊かな生き方について追求する必要があります。バリュエンスは、お客さまの人生で起こるさまざまな選択や場面に寄り添い、豊かさを育み、人生における選択肢が広がる商品・サービスを提供することを目指します。
+          - generic [ref=e235]:
+            - paragraph [ref=e236]: "02"
+            - heading "モノと思いが循環するグローバル経済圏" [level=3] [ref=e237]
+            - paragraph [ref=e238]: 世界中の人々が「大切なことにフォーカス」できるようになる結果、人と地球がともに豊かになりつづけ、世界の幸せにつながると考えています。バリュエンスは、すべての人が安心して利用できるマーケットプレイスのもと、コミュニティとの共存共栄を通じて、実物資産の循環と心の豊かさが波及するグローバル経済圏を構築し、拡大させることを目指します。
+          - generic [ref=e239]:
+            - paragraph [ref=e240]: "03"
+            - heading "Value Designの源泉となる文化と人材力" [level=3] [ref=e241]
+            - paragraph [ref=e242]: 従業員一人ひとりが、夢やキャリアを追求し、可能性を広げていくアクションを模索しつづけることが、Valuenceに関わるすべての人が大切なことにフォーカスするためのValue Designの起点となります。バリュエンスは、従業員一人ひとりが心身ともに健康で、個性や才能を発揮できるような応援やサポートと、全員が居場所を感じられる文化の醸成を目指します。
+          - generic [ref=e243]:
+            - paragraph [ref=e244]: "04"
+            - heading "地球・社会にとって誠実な事業運営" [level=3] [ref=e245]
+            - paragraph [ref=e246]: 私たちが中長期にわたり循環をデザインするためには、豊かな地球環境や社会のもと、強靭なガバナンス体制を構築し持続的に企業を成長させることが必要不可欠です。バリュエンスは、地球環境、社会を含むステークホルダーと誠実に向き合いながら、倫理的かつ公正な判断のもとで事業を運営することを目指します。
+      - generic [ref=e248]:
+        - generic [ref=e251]:
+          - heading "M a t e r i a l i t y a n d i t s P r o c e s s o f I d e n t i f i c a t i o n" [level=3] [ref=e252]:
+            - generic [ref=e254]:
+              - generic [ref=e255]: M
+              - generic [ref=e256]: a
+              - generic [ref=e257]: t
+              - generic [ref=e258]: e
+              - generic [ref=e259]: r
+              - generic [ref=e260]: i
+              - generic [ref=e261]: a
+              - generic [ref=e262]: l
+              - generic [ref=e263]: i
+              - generic [ref=e264]: t
+              - generic [ref=e265]: "y"
+              - generic [ref=e267]: a
+              - generic [ref=e268]: "n"
+              - generic [ref=e269]: d
+              - generic [ref=e271]: i
+              - generic [ref=e272]: t
+              - generic [ref=e273]: s
+              - generic [ref=e275]: P
+              - generic [ref=e276]: r
+              - generic [ref=e277]: o
+              - generic [ref=e278]: c
+              - generic [ref=e279]: e
+              - generic [ref=e280]: s
+              - generic [ref=e281]: s
+              - generic [ref=e283]: o
+              - generic [ref=e284]: f
+              - generic [ref=e286]: I
+              - generic [ref=e287]: d
+              - generic [ref=e288]: e
+              - generic [ref=e289]: "n"
+              - generic [ref=e290]: t
+              - generic [ref=e291]: i
+              - generic [ref=e292]: f
+              - generic [ref=e293]: i
+              - generic [ref=e294]: c
+              - generic [ref=e295]: a
+              - generic [ref=e296]: t
+              - generic [ref=e297]: i
+              - generic [ref=e298]: o
+              - generic [ref=e299]: "n"
+          - heading "マテリアリティ特定のプロセス" [level=2] [ref=e300]
+        - generic [ref=e301]:
+          - generic [ref=e302]:
+            - paragraph [ref=e303]: STEP 1
+            - heading "ESG課題／機会の把握と抽出" [level=3] [ref=e304]
+            - paragraph [ref=e305]: ESGに関連する国際的なガイドライン、評価機関などを参考に、マテリアリティの候補となるESG課題／機会を抽出しました。
+          - generic [ref=e306]:
+            - paragraph [ref=e307]: STEP 2
+            - heading "ステークホルダーの声の収集" [level=3] [ref=e308]
+            - paragraph [ref=e309]: 顧客及び海外を含む全従業員にアンケートを実施し、当社に期待する課題を評価してもらいました。
+          - generic [ref=e310]:
+            - paragraph [ref=e311]: STEP 3
+            - heading "マテリアリティの特定" [level=3] [ref=e312]
+            - paragraph [ref=e313]: 経営陣及び有志社員によるワークショップを開催し、重要度の評価を行いました。それらの結果をもとに、マテリアリティ・マトリックスにマッピングし、17のマテリアリティを特定しました。
+          - generic [ref=e314]:
+            - paragraph [ref=e315]: STEP 4
+            - heading "承認と分科会の設置" [level=3] [ref=e316]
+            - paragraph [ref=e317]: 17のマテリアリティはESG推進委員会で審議し、取締役会で承認しました。これに基づき、マテリアリティを４つの重点テーマに整理しました。各テーマごとに分科会を設置し、ESG推進委員を責任者として選任しています。
+          - generic [ref=e318]:
+            - paragraph [ref=e319]: STEP 5
+            - heading "指標、目標、アクションプランの策定" [level=3] [ref=e320]
+            - paragraph [ref=e321]: 関連部門から選出された代表者で構成される各分科会では、マテリアリティごとに達成度を測るための指標と目標、およびアクションプランを策定しました。目標の達成に向け、ESG推進委員会と関連部門との連携を深めていきます。
+        - generic [ref=e323]:
+          - generic [ref=e324]:
+            - generic [ref=e326]: 地球・社会への影響度
+            - generic [ref=e327]:
+              - generic [ref=e328]:
+                - generic [ref=e329]: 重大
+                - generic [ref=e330]:
+                  - list
+                - list [ref=e332]:
+                  - listitem [ref=e333]:
+                    - generic [ref=e334]: "10."
+                    - generic [ref=e335]: ◆
+                    - generic [ref=e336]: コミュニティとの共存共栄
+                - list [ref=e338]:
+                  - listitem [ref=e339]:
+                    - generic [ref=e340]: "1."
+                    - generic [ref=e341]: ●
+                    - generic [ref=e342]: 持続可能な消費の促進
+                  - listitem [ref=e343]:
+                    - generic [ref=e344]: "2."
+                    - generic [ref=e345]: ●
+                    - generic [ref=e346]: 人生の選択肢が広がる商品とサービスの提供
+                  - listitem [ref=e347]:
+                    - generic [ref=e348]: "3."
+                    - generic [ref=e349]: ◆
+                    - generic [ref=e350]: 革新的・創造的なマーケットのデザイン
+                  - listitem [ref=e351]:
+                    - generic [ref=e352]: "4."
+                    - generic [ref=e353]: ▲
+                    - generic [ref=e354]: ガバナンス・コンプライアンス・ビジネス倫理
+                  - listitem [ref=e355]:
+                    - generic [ref=e356]: "5."
+                    - generic [ref=e357]: ●
+                    - generic [ref=e358]: 顧客のファン化と長期的な顧客関係
+                - generic [ref=e359]: 大
+                - generic [ref=e360]:
+                  - list
+                - list [ref=e362]:
+                  - listitem [ref=e363]:
+                    - generic [ref=e364]: "11."
+                    - generic [ref=e365]: ▲
+                    - generic [ref=e366]: 気候変動対策
+                  - listitem [ref=e367]:
+                    - generic [ref=e368]: "12."
+                    - generic [ref=e369]: ▲
+                    - generic [ref=e370]: ステークホルダー・エンゲージメント
+                  - listitem [ref=e371]:
+                    - generic [ref=e372]: "13."
+                    - generic [ref=e373]: ◆
+                    - generic [ref=e374]: 責任あるマーケティングと消費者意識
+                  - listitem [ref=e375]:
+                    - generic [ref=e376]: "14."
+                    - generic [ref=e377]: ■
+                    - generic [ref=e378]: DEIB
+                - list [ref=e380]:
+                  - listitem [ref=e381]:
+                    - generic [ref=e382]: "6."
+                    - generic [ref=e383]: ▲
+                    - generic [ref=e384]: 人権尊重
+                  - listitem [ref=e385]:
+                    - generic [ref=e386]: "7."
+                    - generic [ref=e387]: ◆
+                    - generic [ref=e388]: データプライバシーとサイバーセキュリティ
+                  - listitem [ref=e389]:
+                    - generic [ref=e390]: "8."
+                    - generic [ref=e391]: ■
+                    - generic [ref=e392]: 労働安全衛生と従業員のウェルビーイング
+                - generic [ref=e393]: 中
+                - list [ref=e395]:
+                  - listitem [ref=e396]:
+                    - generic [ref=e397]: "17."
+                    - generic [ref=e398]: ▲
+                    - generic [ref=e399]: 生物多様性
+                - list [ref=e401]:
+                  - listitem [ref=e402]:
+                    - generic [ref=e403]: "15."
+                    - generic [ref=e404]: ▲
+                    - generic [ref=e405]: 廃棄物管理
+                  - listitem [ref=e406]:
+                    - generic [ref=e407]: "16."
+                    - generic [ref=e408]: ▲
+                    - generic [ref=e409]: 水資源管理
+                - list [ref=e411]:
+                  - listitem [ref=e412]:
+                    - generic [ref=e413]: "9."
+                    - generic [ref=e414]: ■
+                    - generic [ref=e415]: 人材獲得・定着・人材開発
+              - generic [ref=e416]:
+                - generic [ref=e418]: 中
+                - generic [ref=e419]: 大
+                - generic [ref=e420]: 重大
+              - generic [ref=e423]: 事業への影響度
+          - generic [ref=e424]:
+            - generic [ref=e425]: 重点テーマ：
+            - generic [ref=e426]:
+              - generic [ref=e427]: ●
+              - text: 人生の選択肢が広がる価値提供
+            - generic [ref=e428]:
+              - generic [ref=e429]: ◆
+              - text: モノと思いが循環するグローバル経済圏
+            - generic [ref=e430]:
+              - generic [ref=e431]: ■
+              - text: Value Designの源泉となる文化と人材力
+            - generic [ref=e432]:
+              - generic [ref=e433]: ▲
+              - text: 地球・社会にとって誠実な事業運営
+      - generic [ref=e435]:
+        - heading "I n d i c a t o r s , t a r g e t s a n d t h e i r p r o g r e s s" [level=3] [ref=e436]:
+          - generic [ref=e438]:
+            - generic [ref=e439]: I
+            - generic [ref=e440]: "n"
+            - generic [ref=e441]: d
+            - generic [ref=e442]: i
+            - generic [ref=e443]: c
+            - generic [ref=e444]: a
+            - generic [ref=e445]: t
+            - generic [ref=e446]: o
+            - generic [ref=e447]: r
+            - generic [ref=e448]: s
+            - generic [ref=e449]: ","
+            - generic [ref=e451]: t
+            - generic [ref=e452]: a
+            - generic [ref=e453]: r
+            - generic [ref=e454]: g
+            - generic [ref=e455]: e
+            - generic [ref=e456]: t
+            - generic [ref=e457]: s
+            - generic [ref=e459]: a
+            - generic [ref=e460]: "n"
+            - generic [ref=e461]: d
+            - generic [ref=e463]: t
+            - generic [ref=e464]: h
+            - generic [ref=e465]: e
+            - generic [ref=e466]: i
+            - generic [ref=e467]: r
+            - generic [ref=e469]: p
+            - generic [ref=e470]: r
+            - generic [ref=e471]: o
+            - generic [ref=e472]: g
+            - generic [ref=e473]: r
+            - generic [ref=e474]: e
+            - generic [ref=e475]: s
+            - generic [ref=e476]: s
+        - heading "指標と目標と進捗状況" [level=2] [ref=e477]
+        - paragraph [ref=e478]: "各マテリアリティに対して、評価指標および一部の数値目標を設定しました。数値目標は、新中期経営計画「To the Next Stage : For 2030 Revival Vision」実行年である2027年と、「Circular Design Company」の実現年である2030年をターゲットにしています。各重点テーマの分科会責任者の管理のもと、関連部門は設定された指標と目標に基づいて活動計画を策定し、ESG施策を実行・推進します。各目標の進捗や達成状況については、ESG推進委員会で毎月確認し、取締役会に報告することで、PDCAサイクルを着実に回しています。"
+        - table [ref=e480]:
+          - rowgroup [ref=e481]:
+            - row "重点テーマ マテリアリティ 指標 中期目標 （FY27） 目標 （FY30） FY24実績 FY25実績" [ref=e482]:
+              - columnheader "重点テーマ" [ref=e483]
+              - columnheader "マテリアリティ" [ref=e484]
+              - columnheader "指標" [ref=e485]
+              - columnheader "中期目標 （FY27）" [ref=e486]:
+                - text: 中期目標
+                - text: （FY27）
+              - columnheader "目標 （FY30）" [ref=e487]:
+                - text: 目標
+                - text: （FY30）
+              - columnheader "FY24実績" [ref=e488]
+              - columnheader "FY25実績" [ref=e489]
+          - rowgroup [ref=e490]:
+            - row "01. ⼈⽣の選択肢が広がる価値提供 1. 持続可能な消費の促進 Resale Impact（GHG排出削減貢献量）※1 - - - 7,486 t-CO₂e" [ref=e491]:
+              - rowheader "01. ⼈⽣の選択肢が広がる価値提供" [ref=e492]
+              - rowheader "1. 持続可能な消費の促進" [ref=e493]
+              - cell "Resale Impact（GHG排出削減貢献量）※1" [ref=e494]
+              - cell "-" [ref=e495]
+              - cell "-" [ref=e496]
+              - cell "-" [ref=e497]
+              - cell "7,486 t-CO₂e" [ref=e498]
+            - row "リペアサービス提供件数 5万件以上 約4万件 約4.5万件" [ref=e499]:
+              - cell "リペアサービス提供件数" [ref=e500]
+              - cell "5万件以上" [ref=e501]
+              - cell [ref=e502]
+              - cell "約4万件" [ref=e503]
+              - cell "約4.5万件" [ref=e504]
+            - row "2. 人生の選択肢が広がる商品とサービスの提供 なんぼや以外（海外含む）の仕入高比率 25%以上 16.1% 18.4%" [ref=e505]:
+              - rowheader "2. 人生の選択肢が広がる商品とサービスの提供" [ref=e506]
+              - cell "なんぼや以外（海外含む）の仕入高比率" [ref=e507]
+              - cell "25%以上" [ref=e508]
+              - cell [ref=e509]
+              - cell "16.1%" [ref=e510]
+              - cell "18.4%" [ref=e511]
+            - row "5. 顧客のファン化と長期的な顧客関係 買取顧客リピーター比率※2 50%以上 46.8% 49.3%" [ref=e512]:
+              - rowheader "5. 顧客のファン化と長期的な顧客関係" [ref=e513]
+              - cell "買取顧客リピーター比率※2" [ref=e514]
+              - cell "50%以上" [ref=e515]
+              - cell [ref=e516]
+              - cell "46.8%" [ref=e517]
+              - cell "49.3%" [ref=e518]
+            - row "02. モノと思いが循環するグローバル経済圏 3. 革新的・創造的なマーケットのデザイン オークション委託比率 40%以上 29.0% 38.3%" [ref=e519]:
+              - rowheader "02. モノと思いが循環するグローバル経済圏" [ref=e520]
+              - rowheader "3. 革新的・創造的なマーケットのデザイン" [ref=e521]
+              - cell "オークション委託比率" [ref=e522]
+              - cell "40%以上" [ref=e523]
+              - cell [ref=e524]
+              - cell "29.0%" [ref=e525]
+              - cell "38.3%" [ref=e526]
+            - row "小売売上高比率 25%以上 16.7% 20.6%" [ref=e527]:
+              - cell "小売売上高比率" [ref=e528]
+              - cell "25%以上" [ref=e529]
+              - cell [ref=e530]
+              - cell "16.7%" [ref=e531]
+              - cell "20.6%" [ref=e532]
+            - row "海外仕入高成長率 CAGR 25%以上 - -" [ref=e533]:
+              - cell "海外仕入高成長率" [ref=e534]
+              - cell "CAGR 25%以上" [ref=e535]
+              - cell [ref=e536]
+              - cell "-" [ref=e537]
+              - cell "-" [ref=e538]
+            - row "7. データプライバシーとサイバーセキュリティ 情報セキュリティに関する従業員研修の実施率 100% 100%継続 95% 95%" [ref=e539]:
+              - rowheader "7. データプライバシーとサイバーセキュリティ" [ref=e540]
+              - cell "情報セキュリティに関する従業員研修の実施率" [ref=e541]
+              - cell "100%" [ref=e542]
+              - cell "100%継続" [ref=e543]
+              - cell "95%" [ref=e544]
+              - cell "95%" [ref=e545]
+            - row "個人情報漏洩に関するヒューマンエラー件数 0件 0件継続 5件 5件" [ref=e546]:
+              - cell "個人情報漏洩に関するヒューマンエラー件数" [ref=e547]
+              - cell "0件" [ref=e548]
+              - cell "0件継続" [ref=e549]
+              - cell "5件" [ref=e550]
+              - cell "5件" [ref=e551]
+            - row "10. コミュニティとの共存共栄 事業活動と社会貢献活動を通じたコミュニティエンゲージメント状況 - - 地域の子供たちを対象にしたお仕事体験ワークショップの実施（なんぼや鹿児島センテラス天文館店）／Valuence INFINITIESを通じたダンス業界のエンパワーメント／社会貢献活動 地域の子供たちを対象にしたお仕事体験ワークショップの実施（11件）／Valuence INFINITIESを通じたダンス業界のエンパワーメント／HATTRICK Auctionを通じたチャリティオークションの開催（106件）" [ref=e552]:
+              - rowheader "10. コミュニティとの共存共栄" [ref=e553]
+              - cell "事業活動と社会貢献活動を通じたコミュニティエンゲージメント状況" [ref=e554]
+              - cell "-" [ref=e555]
+              - cell "-" [ref=e556]
+              - cell "地域の子供たちを対象にしたお仕事体験ワークショップの実施（なんぼや鹿児島センテラス天文館店）／Valuence INFINITIESを通じたダンス業界のエンパワーメント／社会貢献活動" [ref=e557]
+              - cell "地域の子供たちを対象にしたお仕事体験ワークショップの実施（11件）／Valuence INFINITIESを通じたダンス業界のエンパワーメント／HATTRICK Auctionを通じたチャリティオークションの開催（106件）" [ref=e558]
+            - row "13. 責任あるマーケティングと消費者意識 法令を遵守したマーケティングと消費者への有用な情報提供状況 - - グリーンクレームに関する従業員研修の実施 当社グループのすべてのマーケティングコミュニケーションを対象とした「責任あるマーケティング方針」の策定／責任あるマーケティング方針" [ref=e559]:
+              - rowheader "13. 責任あるマーケティングと消費者意識" [ref=e560]
+              - cell "法令を遵守したマーケティングと消費者への有用な情報提供状況" [ref=e561]
+              - cell "-" [ref=e562]
+              - cell "-" [ref=e563]
+              - cell "グリーンクレームに関する従業員研修の実施" [ref=e564]
+              - cell "当社グループのすべてのマーケティングコミュニケーションを対象とした「責任あるマーケティング方針」の策定／責任あるマーケティング方針" [ref=e565]
+            - row "03. Value Designの源泉となる文化と人材力 8. 労働安全衛生と従業員のウェルビーイング 従業員エンゲージメントスコア 4.0 4.2 3.6 3.7" [ref=e566]:
+              - rowheader "03. Value Designの源泉となる文化と人材力" [ref=e567]
+              - rowheader "8. 労働安全衛生と従業員のウェルビーイング" [ref=e568]
+              - cell "従業員エンゲージメントスコア" [ref=e569]
+              - cell "4.0" [ref=e570]
+              - cell "4.2" [ref=e571]
+              - cell "3.6" [ref=e572]
+              - cell "3.7" [ref=e573]
+            - row "9. 人材獲得・定着・人材開発 eNPS -50 -40 -63 -62" [ref=e574]:
+              - rowheader "9. 人材獲得・定着・人材開発" [ref=e575]
+              - cell "eNPS" [ref=e576]
+              - cell "-50" [ref=e577]
+              - cell "-40" [ref=e578]
+              - cell "-63" [ref=e579]
+              - cell "-62" [ref=e580]
+            - row "離職率 14% 12% 16.1% 15.4%" [ref=e581]:
+              - cell "離職率" [ref=e582]
+              - cell "14%" [ref=e583]
+              - cell "12%" [ref=e584]
+              - cell "16.1%" [ref=e585]
+              - cell "15.4%" [ref=e586]
+            - row "一人あたり教育時間 80時間 90時間 74時間 63時間" [ref=e587]:
+              - cell "一人あたり教育時間" [ref=e588]
+              - cell "80時間" [ref=e589]
+              - cell "90時間" [ref=e590]
+              - cell "74時間" [ref=e591]
+              - cell "63時間" [ref=e592]
+            - row "My Missionの設定率 100% 100％継続 86% 92%" [ref=e593]:
+              - cell "My Missionの設定率" [ref=e594]
+              - cell "100%" [ref=e595]
+              - cell "100％継続" [ref=e596]
+              - cell "86%" [ref=e597]
+              - cell "92%" [ref=e598]
+            - row "14. DEIB 女性管理職比率※3 25% 30% 13.6% 14.6%" [ref=e599]:
+              - rowheader "14. DEIB" [ref=e600]
+              - cell "女性管理職比率※3" [ref=e601]
+              - cell "25%" [ref=e602]
+              - cell "30%" [ref=e603]
+              - cell "13.6%" [ref=e604]
+              - cell "14.6%" [ref=e605]
+            - row "女性取締役比率 - 30% 16.7% 18.2%" [ref=e606]:
+              - cell "女性取締役比率" [ref=e607]
+              - cell "-" [ref=e608]
+              - cell "30%" [ref=e609]
+              - cell "16.7%" [ref=e610]
+              - cell "18.2%" [ref=e611]
+            - row "男性育休取得率 80% 100% 76.9% 100%" [ref=e612]:
+              - cell "男性育休取得率" [ref=e613]
+              - cell "80%" [ref=e614]
+              - cell "100%" [ref=e615]
+              - cell "76.9%" [ref=e616]
+              - cell "100%" [ref=e617]
+            - row "男女間賃金格差※4 80% 85% 70.9% 72.8%" [ref=e618]:
+              - cell "男女間賃金格差※4" [ref=e619]
+              - cell "80%" [ref=e620]
+              - cell "85%" [ref=e621]
+              - cell "70.9%" [ref=e622]
+              - cell "72.8%" [ref=e623]
+            - row "04. 地球・社会にとって誠実な事業運営 4. ガバナンス・コンプライアンス・ビジネス倫理 グループ行動規範の従業員研修受講率 100% 100%継続 - 100%" [ref=e624]:
+              - rowheader "04. 地球・社会にとって誠実な事業運営" [ref=e625]
+              - rowheader "4. ガバナンス・コンプライアンス・ビジネス倫理" [ref=e626]
+              - cell "グループ行動規範の従業員研修受講率" [ref=e627]
+              - cell "100%" [ref=e628]
+              - cell "100%継続" [ref=e629]
+              - cell "-" [ref=e630]
+              - cell "100%" [ref=e631]
+            - row "CGコード※プライム基準 - 全項目コンプライ - -" [ref=e632]:
+              - cell "CGコード※プライム基準" [ref=e633]
+              - cell "-" [ref=e634]
+              - cell "全項目コンプライ" [ref=e635]
+              - cell "-" [ref=e636]
+              - cell "-" [ref=e637]
+            - row "6. 人権尊重 人権デューデリジェンスの仕組みの構築状況 - - グループ人権方針策定／人権に関する従業員研修の実施 人権に関する従業員研修の継続" [ref=e638]:
+              - rowheader "6. 人権尊重" [ref=e639]
+              - cell "人権デューデリジェンスの仕組みの構築状況" [ref=e640]
+              - cell "-" [ref=e641]
+              - cell "-" [ref=e642]
+              - cell "グループ人権方針策定／人権に関する従業員研修の実施" [ref=e643]
+              - cell "人権に関する従業員研修の継続" [ref=e644]
+            - row "11. 気候変動対策 GHG排出量削減率（スコープ1,2）（基準年：FY23） 50% 90% 13.4%増 22.2%増" [ref=e645]:
+              - rowheader "11. 気候変動対策" [ref=e646]
+              - cell "GHG排出量削減率（スコープ1,2）（基準年：FY23）" [ref=e647]
+              - cell "50%" [ref=e648]
+              - cell "90%" [ref=e649]
+              - cell "13.4%増" [ref=e650]
+              - cell "22.2%増" [ref=e651]
+            - row "再生可能エネルギー電力比率 50% 100% 1.3% 12.8%" [ref=e652]:
+              - cell "再生可能エネルギー電力比率" [ref=e653]
+              - cell "50%" [ref=e654]
+              - cell "100%" [ref=e655]
+              - cell "1.3%" [ref=e656]
+              - cell "12.8%" [ref=e657]
+            - row "GHG排出量（スコープ1,2,3） - カーボンニュートラル 96,416 t-CO₂e 89,420 t-CO₂e" [ref=e658]:
+              - cell "GHG排出量（スコープ1,2,3）" [ref=e659]
+              - cell "-" [ref=e660]
+              - cell "カーボンニュートラル" [ref=e661]
+              - cell "96,416 t-CO₂e" [ref=e662]
+              - cell "89,420 t-CO₂e" [ref=e663]
+            - row "12. ステークホルダーエンゲージメント ステークホルダーエンゲージメントを経営に反映させるための仕組みの構築状況 - - - 当社事業活動への影響度評価を踏まえ、8つの主要なステークホルダーを特定／ステークホルダーエンゲージメント" [ref=e664]:
+              - rowheader "12. ステークホルダーエンゲージメント" [ref=e665]
+              - cell "ステークホルダーエンゲージメントを経営に反映させるための仕組みの構築状況" [ref=e666]
+              - cell "-" [ref=e667]
+              - cell "-" [ref=e668]
+              - cell "-" [ref=e669]
+              - cell "当社事業活動への影響度評価を踏まえ、8つの主要なステークホルダーを特定／ステークホルダーエンゲージメント" [ref=e670]
+            - row "15. 廃棄物管理 プラスチック梱包材におけるリサイクル素材使用比率※5 - 50% - 65%" [ref=e671]:
+              - rowheader "15. 廃棄物管理" [ref=e672]
+              - cell "プラスチック梱包材におけるリサイクル素材使用比率※5" [ref=e673]
+              - cell "-" [ref=e674]
+              - cell "50%" [ref=e675]
+              - cell "-" [ref=e676]
+              - cell "65%" [ref=e677]
+            - row "16. 水資源管理 水使用量・排水量把握状況※6 - - - 水使用量 61,709㎥" [ref=e678]:
+              - rowheader "16. 水資源管理" [ref=e679]
+              - cell "水使用量・排水量把握状況※6" [ref=e680]
+              - cell "-" [ref=e681]
+              - cell "-" [ref=e682]
+              - cell "-" [ref=e683]
+              - cell "水使用量 61,709㎥" [ref=e684]
+            - row "17. 生物多様性 生物多様性への対応状況 - - - 自然資本との関係を評価するため枠組・手法等の情報収集の実施" [ref=e685]:
+              - rowheader "17. 生物多様性" [ref=e686]
+              - cell "生物多様性への対応状況" [ref=e687]
+              - cell "-" [ref=e688]
+              - cell "-" [ref=e689]
+              - cell "-" [ref=e690]
+              - cell "自然資本との関係を評価するため枠組・手法等の情報収集の実施" [ref=e691]
+        - paragraph [ref=e692]: ※1 Resale Impact（GHG排出削減貢献量） ※2 買取顧客リピーター比率 ※3 女性管理職比率 ※4 男女間賃金格差 ※5 プラスチック梱包材におけるリサイクル素材使用比率 ※6 水使用量・排水量把握状況
+      - generic [ref=e694]:
+        - heading "F Y 2 5 P r o g r e s s a n d I n i t i a t i v e s" [level=1] [ref=e695]:
+          - generic [ref=e697]:
+            - generic [ref=e698]: F
+            - generic [ref=e699]: "Y"
+            - generic [ref=e700]: "2"
+            - generic [ref=e701]: "5"
+            - generic [ref=e703]: P
+            - generic [ref=e704]: r
+            - generic [ref=e705]: o
+            - generic [ref=e706]: g
+            - generic [ref=e707]: r
+            - generic [ref=e708]: e
+            - generic [ref=e709]: s
+            - generic [ref=e710]: s
+            - generic [ref=e712]: a
+            - generic [ref=e713]: "n"
+            - generic [ref=e714]: d
+            - generic [ref=e716]: I
+            - generic [ref=e717]: "n"
+            - generic [ref=e718]: i
+            - generic [ref=e719]: t
+            - generic [ref=e720]: i
+            - generic [ref=e721]: a
+            - generic [ref=e722]: t
+            - generic [ref=e723]: i
+            - generic [ref=e724]: v
+            - generic [ref=e725]: e
+            - generic [ref=e726]: s
+        - heading "FY25進捗状況と取り組み" [level=2] [ref=e727]
+        - generic [ref=e728]:
+          - heading "⼈⽣の選択肢が広がる価値提供" [level=2] [ref=e729]
+          - generic [ref=e730]:
+            - heading "1. 持続可能な消費の促進" [level=3] [ref=e731]
+            - paragraph [ref=e732]: リユース事業に加え、リペアサービスにおいてもUX/UIの改善や査定スタッフの育成に取り組み、約4万5千件の利用を実現しました。リユースによる環境フットプリント削減貢献量を可視化した「Resale Impact」では算定方法を見直し、7,486t-CO₂eの削減貢献量を算出しました。新規出店した店舗ではすべて環境に配慮した素材を採用し、役目を終えたスポーツユニフォームやイベント資材をファッションプロダクトへとアップサイクルする取り組みは、環境省より評価されています。
+      - generic [ref=e735]:
+        - img
+        - generic [ref=e736]:
+          - paragraph [ref=e737]:
+            - text: Value
+            - text: Creation Story
+          - heading "価値創造ストーリー" [level=2] [ref=e738]
+        - generic [ref=e739]:
+          - img "Input" [ref=e740]
+          - generic [ref=e741]: "1"
+          - generic [ref=e742]: Input
+        - generic [ref=e743]:
+          - img "Business activities" [ref=e744]
+          - generic [ref=e745]: "2"
+          - generic [ref=e746]: Business activities
+        - generic [ref=e747]:
+          - img "Output" [ref=e748]
+          - generic [ref=e749]: "3"
+          - generic [ref=e750]: Output
+        - generic [ref=e751]:
+          - img "Outcome" [ref=e752]
+          - generic [ref=e753]: "4"
+          - generic [ref=e754]: Outcome
+        - generic [ref=e755]:
+          - img "Circular Design for the Earth and Us" [ref=e756]
+          - generic [ref=e757]: "5"
+          - generic [ref=e758]: Circular Design for the Earth and Us
+      - generic [ref=e760]:
+        - heading "S t a k e h o l d e r e n g a g e m e n t" [level=1] [ref=e761]:
+          - generic [ref=e763]:
+            - generic [ref=e764]: S
+            - generic [ref=e765]: t
+            - generic [ref=e766]: a
+            - generic [ref=e767]: k
+            - generic [ref=e768]: e
+            - generic [ref=e769]: h
+            - generic [ref=e770]: o
+            - generic [ref=e771]: l
+            - generic [ref=e772]: d
+            - generic [ref=e773]: e
+            - generic [ref=e774]: r
+            - generic [ref=e776]: e
+            - generic [ref=e777]: "n"
+            - generic [ref=e778]: g
+            - generic [ref=e779]: a
+            - generic [ref=e780]: g
+            - generic [ref=e781]: e
+            - generic [ref=e782]: m
+            - generic [ref=e783]: e
+            - generic [ref=e784]: "n"
+            - generic [ref=e785]: t
+        - heading "ステークホルダーエンゲージメント" [level=2] [ref=e786]
+        - paragraph [ref=e787]: バリュエンスグループは、一人ひとりの人生の選択肢が広がる価値を創出し、物質的価値の循環とともに心の豊かさが波及していく社会の実現を目指しています。しかし、これは私たちだけで実現できるものではありません。自社の利益を追求するだけでなく、多様なステークホルダーの皆さまと協働することではじめて実現できるものだと認識しています。こうした考えのもと、皆様の声を事業活動に反映させる体制を整え、各ステークホルダーの皆さまに対し、誠実さと透明性のあるエンゲージメントを実施してまいります。
+        - table [ref=e789]:
+          - rowgroup [ref=e790]:
+            - row "ステークホルダー 提供価値 主な対話方法" [ref=e791]:
+              - columnheader "ステークホルダー" [ref=e792]
+              - columnheader "提供価値" [ref=e793]
+              - columnheader "主な対話方法" [ref=e794]
+          - rowgroup [ref=e795]:
+            - row "お客さま ⼈⽣の選択肢が広がる商品・サービスの提供／対話を通じたご要望やニーズの把握と満足度の向上／安心して利用できるグローバルプラットフォームの提供／サステナビリティに関する意識啓発 お客さまアンケート／営業活動、カスタマーサービス、口コミ等による日々の対話／ホームページやメディア等での情報発信" [ref=e796]:
+              - rowheader "お客さま" [ref=e797]
+              - cell "⼈⽣の選択肢が広がる商品・サービスの提供／対話を通じたご要望やニーズの把握と満足度の向上／安心して利用できるグローバルプラットフォームの提供／サステナビリティに関する意識啓発" [ref=e798]
+              - cell "お客さまアンケート／営業活動、カスタマーサービス、口コミ等による日々の対話／ホームページやメディア等での情報発信" [ref=e799]
+            - row "従業員 企業理念の浸透／人権尊重と多様性を大切にする職場環境の形成／透明性のある公平・公正な人事評価／個性や才能を発揮し、成長できる教育体制の整備／夢やキャリアを追求し、新たな可能性に挑戦できる環境の整備 従業員エンゲージメント調査／社内イントラサイトでの情報発信／各種研修・セミナーを通じた能力開発機会の提供と事後アンケートの実施／経営層による理念浸透研修・四半期報告会" [ref=e800]:
+              - rowheader "従業員" [ref=e801]
+              - cell "企業理念の浸透／人権尊重と多様性を大切にする職場環境の形成／透明性のある公平・公正な人事評価／個性や才能を発揮し、成長できる教育体制の整備／夢やキャリアを追求し、新たな可能性に挑戦できる環境の整備" [ref=e802]
+              - cell "従業員エンゲージメント調査／社内イントラサイトでの情報発信／各種研修・セミナーを通じた能力開発機会の提供と事後アンケートの実施／経営層による理念浸透研修・四半期報告会" [ref=e803]
+            - row "株主・投資家/金融機関 経営戦略の妥当性と一貫性／適切な株主還元／透明性と信頼性のある情報開示 株主総会、決算説明会、個別ミーティング／ホームページ、株主通信、各種説明会資料等の情報発信／ESG等に関連する評価・調査機関からのアンケート対応／取引金融機関との定期的な対話・関係構築" [ref=e804]:
+              - rowheader "株主・投資家/金融機関" [ref=e805]
+              - cell "経営戦略の妥当性と一貫性／適切な株主還元／透明性と信頼性のある情報開示" [ref=e806]
+              - cell "株主総会、決算説明会、個別ミーティング／ホームページ、株主通信、各種説明会資料等の情報発信／ESG等に関連する評価・調査機関からのアンケート対応／取引金融機関との定期的な対話・関係構築" [ref=e807]
+            - row "ビジネスパートナー 公正で公平な取引関係の構築／リユース業界の発展への貢献／サステナビリティに関する意識啓発 日々の対話、個別ミーティング／ホームページやメディア等での情報発信" [ref=e808]:
+              - rowheader "ビジネスパートナー" [ref=e809]
+              - cell "公正で公平な取引関係の構築／リユース業界の発展への貢献／サステナビリティに関する意識啓発" [ref=e810]
+              - cell "日々の対話、個別ミーティング／ホームページやメディア等での情報発信" [ref=e811]
+            - row "政府関係機関 各種関係法令、規制の遵守及び報告・届け出 専門・関係部署を通じた対話／業界団体を通じた政策提言" [ref=e812]:
+              - rowheader "政府関係機関" [ref=e813]
+              - cell "各種関係法令、規制の遵守及び報告・届け出" [ref=e814]
+              - cell "専門・関係部署を通じた対話／業界団体を通じた政策提言" [ref=e815]
+            - row "地域社会 地域の社会課題解決への貢献 地元コミュニティとの対話" [ref=e816]:
+              - rowheader "地域社会" [ref=e817]
+              - cell "地域の社会課題解決への貢献" [ref=e818]
+              - cell "地元コミュニティとの対話" [ref=e819]
+            - row "業界団体 リユース業界の変革推進／気候変動、生物多様性などの課題に対する自社及び業界全体の意識向上と対応の推進 業界団体の活動・勉強会等への参画" [ref=e820]:
+              - rowheader "業界団体" [ref=e821]
+              - cell "リユース業界の変革推進／気候変動、生物多様性などの課題に対する自社及び業界全体の意識向上と対応の推進" [ref=e822]
+              - cell "業界団体の活動・勉強会等への参画" [ref=e823]
+            - row "Mission「大切なことにフォーカスして生きる人を増やす」の体現者 人々の心を動かし、理念への共感と行動を生み出す活動の支援 南葛SCへの運営支援／Valuence INFINITIESやデュアルキャリアメンバーとの日々の対話、理念浸透研修" [ref=e824]:
+              - rowheader "Mission「大切なことにフォーカスして生きる人を増やす」の体現者" [ref=e825]
+              - cell "人々の心を動かし、理念への共感と行動を生み出す活動の支援" [ref=e826]
+              - cell "南葛SCへの運営支援／Valuence INFINITIESやデュアルキャリアメンバーとの日々の対話、理念浸透研修" [ref=e827]
+      - generic [ref=e829]:
+        - heading "C o l l a b o r a t i o n N e t w o r k s a n d E x t e r n a l E v a l u a t i o n s" [level=1] [ref=e830]:
+          - generic [ref=e832]:
+            - generic [ref=e833]: C
+            - generic [ref=e834]: o
+            - generic [ref=e835]: l
+            - generic [ref=e836]: l
+            - generic [ref=e837]: a
+            - generic [ref=e838]: b
+            - generic [ref=e839]: o
+            - generic [ref=e840]: r
+            - generic [ref=e841]: a
+            - generic [ref=e842]: t
+            - generic [ref=e843]: i
+            - generic [ref=e844]: o
+            - generic [ref=e845]: "n"
+            - generic [ref=e847]: "N"
+            - generic [ref=e848]: e
+            - generic [ref=e849]: t
+            - generic [ref=e850]: w
+            - generic [ref=e851]: o
+            - generic [ref=e852]: r
+            - generic [ref=e853]: k
+            - generic [ref=e854]: s
+            - generic [ref=e856]: a
+            - generic [ref=e857]: "n"
+            - generic [ref=e858]: d
+            - generic [ref=e860]: E
+            - generic [ref=e861]: x
+            - generic [ref=e862]: t
+            - generic [ref=e863]: e
+            - generic [ref=e864]: r
+            - generic [ref=e865]: "n"
+            - generic [ref=e866]: a
+            - generic [ref=e867]: l
+            - generic [ref=e869]: E
+            - generic [ref=e870]: v
+            - generic [ref=e871]: a
+            - generic [ref=e872]: l
+            - generic [ref=e873]: u
+            - generic [ref=e874]: a
+            - generic [ref=e875]: t
+            - generic [ref=e876]: i
+            - generic [ref=e877]: o
+            - generic [ref=e878]: "n"
+            - generic [ref=e879]: s
+        - heading "コラボレーションネットワークと外部評価" [level=2] [ref=e880]
+        - paragraph [ref=e881]: 気候変動や生物多様性といった喫緊の課題において、その解決には企業単体だけではなく産業界や自治体、団体等との連携が不可欠です。関連イニシアチブへの加盟を通じて他企業や団体との協働を推進するとともに、外部評価機関からの客観的な評価とフィードバックを企業活動に反映し、社会価値と企業価値の最大化に努めてまいります。
+        - heading "イニシアチブ" [level=3] [ref=e882]
+        - generic [ref=e883]:
+          - generic [ref=e884]:
+            - img "Japan Sustainable Fashion Alliance" [ref=e886]
+            - heading "Japan Sustainable Fashion Alliance" [level=2] [ref=e887]
+          - generic [ref=e888]:
+            - img "Ellen MacArthur Foundation" [ref=e890]
+            - heading "Ellen MacArthur Foundation" [level=2] [ref=e891]
+          - generic [ref=e892]:
+            - img "The Fashion Pact" [ref=e894]
+            - heading "The Fashion Pact" [level=2] [ref=e895]
+          - generic [ref=e896]:
+            - img "GX フューチャー・コンソーシアム" [ref=e898]
+            - heading "GX フューチャー・コンソーシアム" [level=2] [ref=e899]
+        - heading "外部評価" [level=3] [ref=e900]
+        - generic [ref=e901]:
+          - generic [ref=e902]:
+            - img "CDP「気候変動」分野でB評価を獲得" [ref=e904]
+            - heading "CDP「気候変動」分野でB評価を獲得" [level=2] [ref=e905]
+          - generic [ref=e906]:
+            - img "日経SDGs経営調査で★3評価を獲得" [ref=e908]
+            - heading "日経SDGs経営調査で★3評価を獲得" [level=2] [ref=e909]
+          - generic [ref=e910]:
+            - img "健康経営優良法人2026（大規模法人部門）に認定" [ref=e912]
+            - heading "健康経営優良法人2026（大規模法人部門）に認定" [level=2] [ref=e913]
+      - generic [ref=e914]:
+        - generic [ref=e917]:
+          - heading "Environment" [level=2] [ref=e918]
+          - paragraph [ref=e919]: バリュエンスグループは循環型経済への移行、気候変動の抑制、自然との共生を環境課題と認識し、環境基本方針を定めました。さらに、リユースによる環境フットプリントの削減貢献量を可視化した「Resale Impact」の開発や国内外イニシアチブへの加盟、2030年までのカーボンニュートラル実現に向けた活動など、脱炭素と環境負荷の低減に取り組んでいます。
+          - link "View More" [ref=e920] [cursor=pointer]:
+            - /url: "#"
+            - generic [ref=e921]: View More
+        - generic [ref=e927]:
+          - heading "Social" [level=2] [ref=e928]
+          - paragraph [ref=e929]: バリュエンスグループの理念および中期ビジョンの達成に向けて、人材の専門性の強化と組織の多様性の確保に取り組み、人材の価値を最大限に引き出すことは、バリュエンスにとって最も重要な経営課題の一つであると考えています。「労働安全衛生と従業員のウェルビーイング」「人材獲得・定着・人材開発」「DEIB」を人的資本に関するマテリアリティとして、さまざまな取り組みを推進しています。
+          - link "View More" [ref=e930] [cursor=pointer]:
+            - /url: "#"
+            - generic [ref=e931]: View More
+        - generic [ref=e937]:
+          - heading "Governance" [level=2] [ref=e938]
+          - paragraph [ref=e939]: バリュエンスグループは、コーポレートガバナンスの充実、強化を重要課題の１つとして掲げており、各種方針のもと、経営の効率性、透明性を高め、迅速かつ公正な意思決定を確保し、持続的な企業価値向上を目指しています。
+          - link "View More" [ref=e940] [cursor=pointer]:
+            - /url: "#"
+            - generic [ref=e941]: View More
+      - generic [ref=e946]:
+        - heading "B a s i c P o l i c y" [level=3] [ref=e947]:
+          - generic [ref=e949]:
+            - generic [ref=e950]: B
+            - generic [ref=e951]: a
+            - generic [ref=e952]: s
+            - generic [ref=e953]: i
+            - generic [ref=e954]: c
+            - generic [ref=e956]: P
+            - generic [ref=e957]: o
+            - generic [ref=e958]: l
+            - generic [ref=e959]: i
+            - generic [ref=e960]: c
+            - generic [ref=e961]: "y"
+        - heading "基本方針" [level=2] [ref=e962]
+        - generic [ref=e963]:
+          - generic [ref=e965]:
+            - heading "環境" [level=2] [ref=e966]
+            - paragraph [ref=e967]: Environment
+            - list [ref=e968]:
+              - listitem [ref=e969]:
+                - link "環境基本方針" [ref=e970] [cursor=pointer]:
+                  - /url: "#"
+          - generic [ref=e972]:
+            - heading "社会" [level=2] [ref=e973]
+            - paragraph [ref=e974]: Social
+            - list [ref=e975]:
+              - listitem [ref=e976]:
+                - link "ダイバーシティポリシー" [ref=e977] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=e978]:
+                - link "人材育成方針" [ref=e979] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=e980]:
+                - link "社会貢献活動方針" [ref=e981] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=e982]:
+                - link "カスタマーハラスメントに対する基本方針" [ref=e983] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=e984]:
+                - link "責任あるマーケティング方針" [ref=e985] [cursor=pointer]:
+                  - /url: "#"
+          - generic [ref=e987]:
+            - heading "ガバナンス" [level=2] [ref=e988]
+            - paragraph [ref=e989]: Governance
+            - list [ref=e990]:
+              - listitem [ref=e991]:
+                - link "コーポレート・ガバナンス基本方針" [ref=e992] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=e993]:
+                - link "社外取締役の独立性判断基準" [ref=e994] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=e995]:
+                - link "内部統制システムの基本方針" [ref=e996] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=e997]:
+                - link "サプライヤー行動規範" [ref=e998] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=e999]:
+                - link "情報セキュリティポリシー" [ref=e1000] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=e1001]:
+                - link "人権方針" [ref=e1002] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=e1003]:
+                - link "行動規範" [ref=e1004] [cursor=pointer]:
+                  - /url: "#"
+      - generic [ref=e1006]:
+        - generic [ref=e1007]:
+          - heading "P r o m o t i o n S y s t e m" [level=3] [ref=e1008]:
+            - generic [ref=e1010]:
+              - generic [ref=e1011]: P
+              - generic [ref=e1012]: r
+              - generic [ref=e1013]: o
+              - generic [ref=e1014]: m
+              - generic [ref=e1015]: o
+              - generic [ref=e1016]: t
+              - generic [ref=e1017]: i
+              - generic [ref=e1018]: o
+              - generic [ref=e1019]: "n"
+              - generic [ref=e1021]: S
+              - generic [ref=e1022]: "y"
+              - generic [ref=e1023]: s
+              - generic [ref=e1024]: t
+              - generic [ref=e1025]: e
+              - generic [ref=e1026]: m
+          - heading "推進体制" [level=2] [ref=e1027]
+          - paragraph [ref=e1028]: サステナビリティへの取り組みはバリュエンスグループにとって重要な経営課題であると考え、取締役会の監督のもと、さまざまな施策を推進しています。取締役会の支援機関としてESG推進委員会を設置し、ESGに関する方針や活動計画、施策等の審議・管理を行います。ESG推進委員会は、委員長であるESG推進担当取締役が指名する委員で構成されています。また、4つの重点テーマごとに分科会を設置して、ESG推進委員を責任者として選任しています。各責任者のもと、関連部門と連携し、バリュエンスグループ全体のESG施策を実行・推進しています。サステナビリティに関するリスクについては、全社のコンプライアンス及びリスク情報の収集と分析を行い、リスクを網羅的・包括的に管理するリスクマネジメント委員会とESG推進委員会が連携して管理を行っています。
+        - img "推進体制図" [ref=e1030]
+      - generic [ref=e1032]:
+        - heading "C o e x i s t e n c e a n d c o - p r o s p e r i t y w i t h c o m m u n i t i e s" [level=3] [ref=e1033]:
+          - generic [ref=e1035]:
+            - generic [ref=e1036]: C
+            - generic [ref=e1037]: o
+            - generic [ref=e1038]: e
+            - generic [ref=e1039]: x
+            - generic [ref=e1040]: i
+            - generic [ref=e1041]: s
+            - generic [ref=e1042]: t
+            - generic [ref=e1043]: e
+            - generic [ref=e1044]: "n"
+            - generic [ref=e1045]: c
+            - generic [ref=e1046]: e
+            - generic [ref=e1048]: a
+            - generic [ref=e1049]: "n"
+            - generic [ref=e1050]: d
+            - generic [ref=e1052]: c
+            - generic [ref=e1053]: o
+            - generic [ref=e1054]: "-"
+            - generic [ref=e1055]: p
+            - generic [ref=e1056]: r
+            - generic [ref=e1057]: o
+            - generic [ref=e1058]: s
+            - generic [ref=e1059]: p
+            - generic [ref=e1060]: e
+            - generic [ref=e1061]: r
+            - generic [ref=e1062]: i
+            - generic [ref=e1063]: t
+            - generic [ref=e1064]: "y"
+            - generic [ref=e1066]: w
+            - generic [ref=e1067]: i
+            - generic [ref=e1068]: t
+            - generic [ref=e1069]: h
+            - generic [ref=e1071]: c
+            - generic [ref=e1072]: o
+            - generic [ref=e1073]: m
+            - generic [ref=e1074]: m
+            - generic [ref=e1075]: u
+            - generic [ref=e1076]: "n"
+            - generic [ref=e1077]: i
+            - generic [ref=e1078]: t
+            - generic [ref=e1079]: i
+            - generic [ref=e1080]: e
+            - generic [ref=e1081]: s
+        - heading "コミュニティとの共存共栄" [level=2] [ref=e1082]
+        - paragraph [ref=e1083]: バリュエンスグループは、社会貢献活動を通じた社会課題の解決にも取り組んでいます。また、活動の推進にあたっては、従業員の参加を積極的に支援しています。
+        - link "社会貢献活動方針" [ref=e1084] [cursor=pointer]:
+          - /url: "#"
+        - generic [ref=e1085]:
+          - generic [ref=e1086]:
+            - img "BLUE BATON 子どもたちと地球のために、 今すぐできること" [ref=e1088]
+            - heading "BLUE BATON 子どもたちと地球のために、 今すぐできること" [level=2] [ref=e1089]
+            - paragraph [ref=e1090]: 2018年5月5日、子どもの日にスタートした、すべての子どもが平等にチャンスを得られる社会を願う寄付プログラム。お客さまの着なくなった服の売上全額を、「公益社団法人チャンス・フォー・チルドレン」へ寄付し、日本の子どもの貧困連鎖をくいとめる活動に貢献します。
+            - link "BLUE BATON" [ref=e1091] [cursor=pointer]:
+              - /url: "#"
+          - generic [ref=e1092]:
+            - img "査定士のおしごと体験会 小学生とその保護者を対象に、 親子で楽しめるおしごと体験会を開催" [ref=e1094]
+            - heading "査定士のおしごと体験会 小学生とその保護者を対象に、 親子で楽しめるおしごと体験会を開催" [level=2] [ref=e1095]
+            - paragraph [ref=e1096]: 「なんぼや」の査定士になりきり、本物の金や宝石を鑑定しながら、リユースを楽しく学べる機会を提供し、「モノを大切に使い続けること」を伝えています。2025年までに全国12か所で開催し、今後も継続的に多くの子どもたちに学びの機会を届けていきます。
+          - generic [ref=e1097]:
+            - img "教育支援（2026年） 学校法人花沢学園 明聖高等学校 ダンス教育パートナーシップ" [ref=e1099]
+            - heading "教育支援（2026年） 学校法人花沢学園 明聖高等学校 ダンス教育パートナーシップ" [level=2] [ref=e1100]
+            - paragraph [ref=e1101]: 「Valuence INFINITIES」のダンサーが特別授業を担当。ダンスを通じた身体表現により、生徒の表現力・コミュニケーション力・協調性を育み、一人ひとりの個性と可能性の開花をサポートしています。
+            - link "Valuence INFINITIES × 明聖高等学校 ダンスカリキュラム 成果発表会を開催" [ref=e1102] [cursor=pointer]:
+              - /url: "#"
+          - generic [ref=e1103]:
+            - img "教育支援（2026年） テキサス・クリスチャン大学 国際ビジネス講義" [ref=e1105]
+            - heading "教育支援（2026年） テキサス・クリスチャン大学 国際ビジネス講義" [level=2] [ref=e1106]
+            - paragraph [ref=e1107]: MBAの学生を対象に、日本のラグジュアリーリユース市場とサーキュラーなサプライチェーン戦略についてのディスカッションや講義を実施しました。
+            - link "Texas Christian University" [ref=e1108] [cursor=pointer]:
+              - /url: "#"
+          - generic [ref=e1109]:
+            - img "教育支援（2025年） 多摩美術大学 統合デザイン学科 「物質と価値の循環デザイン」授業" [ref=e1111]
+            - heading "教育支援（2025年） 多摩美術大学 統合デザイン学科 「物質と価値の循環デザイン」授業" [level=2] [ref=e1112]
+            - paragraph [ref=e1113]: 当社の施設を訪問し、リユースやアップサイクルの現場を体感しながら、循環型の価値創造の可能性について探究する授業を実施しました。
+            - link "多摩美術大学 統合デザイン学科" [ref=e1114] [cursor=pointer]:
+              - /url: "#"
+          - generic [ref=e1115]:
+            - img "教育支援（2025年） ノーステキサス大学 国際ビジネス講義" [ref=e1117]
+            - heading "教育支援（2025年） ノーステキサス大学 国際ビジネス講義" [level=2] [ref=e1118]
+            - paragraph [ref=e1119]: マーチャンダイジングを専門とする教員に対し、日本のラグジュアリーリユース市場とサーキュラーエコノミーのビジネスモデルについて講義を行いました。
+            - link "University of North Texas" [ref=e1120] [cursor=pointer]:
+              - /url: "#"
+      - generic [ref=e1122]:
+        - heading "E S G D a t a" [level=2] [ref=e1123]:
+          - generic [ref=e1125]:
+            - generic [ref=e1126]: E
+            - generic [ref=e1127]: S
+            - generic [ref=e1128]: G
+            - generic [ref=e1130]: D
+            - generic [ref=e1131]: a
+            - generic [ref=e1132]: t
+            - generic [ref=e1133]: a
+        - paragraph [ref=e1134]:
+          - text: バリュエンスグループの事業活動における主な
+          - text: ESG（環境・社会・ガバナンス）データを一覧で開示しています。
+        - link "View More" [ref=e1136] [cursor=pointer]:
+          - /url: "#"
+  - contentinfo [ref=e1137]:
+    - generic [ref=e1138]:
+      - generic [ref=e1139]:
+        - link "Valuence Circular Design Company" [ref=e1141] [cursor=pointer]:
+          - /url: /
+          - img [ref=e1142]
+        - generic [ref=e1146]:
+          - generic [ref=e1147]:
+            - generic [ref=e1148]:
+              - link "Company" [ref=e1149] [cursor=pointer]:
+                - /url: /company
+              - list [ref=e1150]:
+                - listitem [ref=e1151]:
+                  - link "会社概要" [ref=e1152] [cursor=pointer]:
+                    - /url: /company
+                - listitem [ref=e1153]:
+                  - link "CEO" [ref=e1154] [cursor=pointer]:
+                    - /url: /company
+                - listitem [ref=e1155]:
+                  - link "役員紹介" [ref=e1156] [cursor=pointer]:
+                    - /url: /company
+                - listitem [ref=e1157]:
+                  - link "沿革" [ref=e1158] [cursor=pointer]:
+                    - /url: /company
+                - listitem [ref=e1159]:
+                  - link "Global Action" [ref=e1160] [cursor=pointer]:
+                    - /url: /company
+                - listitem [ref=e1161]:
+                  - link "Valuence in Numbers" [ref=e1162] [cursor=pointer]:
+                    - /url: /company
+                - listitem [ref=e1163]:
+                  - link "Group" [ref=e1164] [cursor=pointer]:
+                    - /url: /company
+            - generic [ref=e1165]:
+              - link "IR" [ref=e1166] [cursor=pointer]:
+                - /url: /ir
+              - list [ref=e1167]:
+                - listitem [ref=e1168]:
+                  - link "経営方針" [ref=e1169] [cursor=pointer]:
+                    - /url: /ir
+                - listitem [ref=e1170]:
+                  - link "財務・業績情報" [ref=e1171] [cursor=pointer]:
+                    - /url: /ir
+                - listitem [ref=e1172]:
+                  - link "投資家の皆さまへ" [ref=e1173] [cursor=pointer]:
+                    - /url: /ir
+                - listitem [ref=e1174]:
+                  - link "IR Topics" [ref=e1175] [cursor=pointer]:
+                    - /url: /ir
+                - listitem [ref=e1176]:
+                  - link "IRライブラリ" [ref=e1177] [cursor=pointer]:
+                    - /url: /ir
+                - listitem [ref=e1178]:
+                  - link "株式・株主情報" [ref=e1179] [cursor=pointer]:
+                    - /url: /ir
+                - listitem [ref=e1180]:
+                  - link "IRカレンダー" [ref=e1181] [cursor=pointer]:
+                    - /url: /ir
+                - listitem [ref=e1182]:
+                  - link "株価情報" [ref=e1183] [cursor=pointer]:
+                    - /url: /ir
+                - listitem [ref=e1184]:
+                  - link "免責事項" [ref=e1185] [cursor=pointer]:
+                    - /url: /ir
+                - listitem [ref=e1186]:
+                  - link "FAQ" [ref=e1187] [cursor=pointer]:
+                    - /url: /ir
+          - generic [ref=e1188]:
+            - generic [ref=e1189]:
+              - link "Philosophy" [ref=e1190] [cursor=pointer]:
+                - /url: /philosophy
+              - list [ref=e1191]:
+                - listitem [ref=e1192]:
+                  - link "Our Philosophy" [ref=e1193] [cursor=pointer]:
+                    - /url: /philosophy
+                - listitem [ref=e1194]:
+                  - link "Purpose" [ref=e1195] [cursor=pointer]:
+                    - /url: /philosophy
+                - listitem [ref=e1196]:
+                  - link "Mission" [ref=e1197] [cursor=pointer]:
+                    - /url: /philosophy
+                - listitem [ref=e1198]:
+                  - link "Core Value" [ref=e1199] [cursor=pointer]:
+                    - /url: /philosophy
+                - listitem [ref=e1200]:
+                  - link "Value Design Map" [ref=e1201] [cursor=pointer]:
+                    - /url: /philosophy
+                - listitem [ref=e1202]:
+                  - link "Value Mind" [ref=e1203] [cursor=pointer]:
+                    - /url: /philosophy
+            - generic [ref=e1204]:
+              - link "Sustainability" [ref=e1205] [cursor=pointer]:
+                - /url: /sustainability
+              - list [ref=e1206]:
+                - listitem [ref=e1207]:
+                  - link "サステナビリティ" [ref=e1208] [cursor=pointer]:
+                    - /url: /sustainability
+                - listitem [ref=e1209]:
+                  - link "Environment" [ref=e1210] [cursor=pointer]:
+                    - /url: /sustainability
+                - listitem [ref=e1211]:
+                  - link "Social" [ref=e1212] [cursor=pointer]:
+                    - /url: /sustainability
+                - listitem [ref=e1213]:
+                  - link "Governance" [ref=e1214] [cursor=pointer]:
+                    - /url: /sustainability
+                - listitem [ref=e1215]:
+                  - link "価値創造ストーリー" [ref=e1216] [cursor=pointer]:
+                    - /url: /sustainability
+                - listitem [ref=e1217]:
+                  - link "ESGデータ" [ref=e1218] [cursor=pointer]:
+                    - /url: /sustainability
+                - listitem [ref=e1219]:
+                  - link "コミュニティとの共存共栄" [ref=e1220] [cursor=pointer]:
+                    - /url: /sustainability
+          - generic [ref=e1221]:
+            - generic [ref=e1222]:
+              - link "Business" [ref=e1223] [cursor=pointer]:
+                - /url: /business
+              - list [ref=e1224]:
+                - listitem [ref=e1225]:
+                  - link "買取事業" [ref=e1226] [cursor=pointer]:
+                    - /url: /business
+                - listitem [ref=e1227]:
+                  - link "小売事業" [ref=e1228] [cursor=pointer]:
+                    - /url: /business
+                - listitem [ref=e1229]:
+                  - link "オークション事業" [ref=e1230] [cursor=pointer]:
+                    - /url: /business
+                - listitem [ref=e1231]:
+                  - link "不動産事業" [ref=e1232] [cursor=pointer]:
+                    - /url: /business
+                - listitem [ref=e1233]:
+                  - link "自動車事業" [ref=e1234] [cursor=pointer]:
+                    - /url: /business
+                - listitem [ref=e1235]:
+                  - link "テクノロジー事業" [ref=e1236] [cursor=pointer]:
+                    - /url: /business
+                - listitem [ref=e1237]:
+                  - link "スポーツ事業" [ref=e1238] [cursor=pointer]:
+                    - /url: /business
+            - generic [ref=e1239]:
+              - link "Recruit" [ref=e1240] [cursor=pointer]:
+                - /url: /recruit
+              - list [ref=e1241]:
+                - listitem [ref=e1242]:
+                  - link "新卒採用" [ref=e1243] [cursor=pointer]:
+                    - /url: /recruit
+                - listitem [ref=e1244]:
+                  - link "中途採用" [ref=e1245] [cursor=pointer]:
+                    - /url: /recruit
+                - listitem [ref=e1246]:
+                  - link "アスリート採用" [ref=e1247] [cursor=pointer]:
+                    - /url: /recruit
+                - listitem [ref=e1248]:
+                  - link "バリューデザイナー採用" [ref=e1249] [cursor=pointer]:
+                    - /url: /recruit
+                - listitem [ref=e1250]:
+                  - link "Valuence Records" [ref=e1251] [cursor=pointer]:
+                    - /url: /recruit
+          - generic [ref=e1253]:
+            - link "News" [ref=e1254] [cursor=pointer]:
+              - /url: /news
+            - list [ref=e1255]:
+              - listitem [ref=e1256]:
+                - link "All" [ref=e1257] [cursor=pointer]:
+                  - /url: /news
+              - listitem [ref=e1258]:
+                - link "プレスリリース" [ref=e1259] [cursor=pointer]:
+                  - /url: /news
+              - listitem [ref=e1260]:
+                - link "お知らせ" [ref=e1261] [cursor=pointer]:
+                  - /url: /news
+              - listitem [ref=e1262]:
+                - link "メディア掲載" [ref=e1263] [cursor=pointer]:
+                  - /url: /news
+      - generic [ref=e1264]:
+        - generic [ref=e1265]:
+          - img "mark" [ref=e1266]
+          - link "南葛SC" [ref=e1267] [cursor=pointer]:
+            - /url: https://www.nankatsu-sc.com/
+            - img "南葛SC" [ref=e1268]
+          - link "X (旧Twitter)" [ref=e1269] [cursor=pointer]:
+            - /url: https://x.com/Valuence_group
+            - img [ref=e1270]
+        - generic [ref=e1272]:
+          - link "お問い合わせ" [ref=e1273] [cursor=pointer]:
+            - /url: /contact
+          - link "プライバシーポリシー" [ref=e1274] [cursor=pointer]:
+            - /url: https://www.valuence.inc/privacy/
+          - link "個人情報の取扱いについて" [ref=e1275] [cursor=pointer]:
+            - /url: https://www.valuence.inc/explanatory-matter/
+          - link "反社会的勢力排除宣言" [ref=e1276] [cursor=pointer]:
+            - /url: https://www.valuence.inc/declaration/
+          - link "外部通報制度" [ref=e1277] [cursor=pointer]:
+            - /url: https://www.valuence.inc/external-reporting-system/
+        - paragraph [ref=e1278]: © Valuence Holdings Inc.

@@ -58,11 +58,11 @@ const close = () => (selected.value = null)
 <template>
   <div>
     <!-- 本家準拠: 白地に黒見出し＋サブ → 下にフル幅バナー画像 -->
-    <section class="bg-white pt-[140px]">
+    <section class="overflow-hidden bg-white pt-[140px]">
       <div class="container-val">
         <h1 class="font-bold leading-none tracking-tight text-val-black text-[44px] md:text-[56.25px]"><SplitReveal text="Company" /></h1>
         <h2 class="mt-5 text-[20px] font-bold text-val-black">循環をデザインする、企業であること。</h2>
-        <div class="mt-10 aspect-[1290/509] w-full overflow-hidden rounded-sm bg-cover bg-center" :style="{ backgroundImage: `url(${asset('kv_18.webp')})` }" />
+        <div class="mt-10 aspect-[1290/509] overflow-hidden rounded-l-sm bg-cover bg-center md:mr-[calc(50%-50vw)]" :style="{ backgroundImage: `url(${asset('kv_18.webp')})` }" />
       </div>
     </section>
 
