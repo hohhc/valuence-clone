@@ -18,11 +18,16 @@ describe('News — S12 仕上げ', () => {
     expect(archive).toContain('All')
   })
 
-  it('hero 見出しが SplitReveal、カードサムネは正方形 reveal', () => {
+  it('hero 見出しが SplitReveal、All は単一グリッドで全カテゴリ混在・正方形サムネ', () => {
     const w = mount(NewsPage, opts)
     expect(w.find('h1').text()).toContain('News')
-    const thumbs = w.findAll('.news-rail .reveal-img')
-    expect(thumbs.length).toBeGreaterThan(0)
-    expect(thumbs[0].classes()).toContain('aspect-square')
+    // 本家どおり All は単一の3列グリッド（カテゴリ別横スクロールではない）
+    const grid = w.find('[data-news-grid]')
+    expect(grid.exists()).toBe(true)
+    const cards = w.findAll('[data-news-card]')
+    expect(cards.length).toBeGreaterThan(8)
+    const thumb = cards[0].find('.reveal-img')
+    expect(thumb.exists()).toBe(true)
+    expect(thumb.classes()).toContain('aspect-square')
   })
 })
