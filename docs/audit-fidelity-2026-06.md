@@ -13,11 +13,15 @@
 - KV画像 左ガター/右ブリード（Company/IR/Recruit）
 - QA: vue-tsc+build緑 / vitest 107緑 / 全8ページ hero表示・横スクロール無し
 
-⏸ **データ/アセット待ち（要スクレイプ）**
-- News: 実記事サムネ・実リンク・カード下タグ（全記事メタ要）
-- IR: 静的株価画像・記事/DL実リンク
-- Company History: 13サムネイル画像
-- Sustainability/IR/News: `href="#"` の実URL化
+✅ **実記事メタ スクレイプ反映済み（2026-06-22 追加）**
+- News: 本家/news/(90件)から実記事を取得 → 実サムネ74枚をローカルDL(public/assets/v/news/)、`src/data/newsArchive.ts`(NEWS_ITEMS)生成、NewsPageを実サムネ/実リンク(別タブ)/実タグ/フィルタに
+- IR: 本家IRナビ実URL + 適時開示実データ反映 → サイドバー/カード/IR Topics の `href="#"` を全廃し実URL(本家ページ/実PDF)へ
+- News/IR にデッドリンク0の回帰テスト追加（vitest 109緑）
+
+⏸ **残り データ/アセット待ち**
+- Company History: 各エントリの13サムネイル画像（per-entry画像URLの紐付けが要・別途）
+- Sustainability News/外部イニシアチブ: `href="#"`（個別記事URL要）
+- IR: 静的株価画像（現状はライブ株価カードで代替・実用上は良好）
 
 ⏭ **据え置き（評価済み良好 or 高リスク）**
 - Philosophy VDMジャーニーのスクロール尺圧縮（canvas/keyframes依存）
