@@ -1,5 +1,31 @@
 # 忠実度監査レポート — 本家 valuence.inc vs ローカルクローン
 
+## 実装ステータス（2026-06-22 / branch: feature/fidelity-audit-fixes）
+
+✅ **対応済み**
+- ヒーロー first-paint バグ（6ページ）: SplitReveal を「初期表示で画面内なら即発火」に是正
+- SplitReveal 発火位置: default start 15→85（中段見出しが読んでいる位置で未発火だったのを是正・全ページ波及）
+- Company: CEO重ね演出＋折返しバグ是正 / Directors全幅グレー帯 / History中央軸タイムライン（月別サブエントリ）/ Group Contactピル・2列配置
+- Sustainability: マテリアリティ・マトリクス（空→17項目プロット＋凡例）/ VCS連結を破線→ソリッド緑矢印
+- News: All単一3列グリッド化 / 大見出し表示
+- Business: タブナビ順（Technologies位置）/ 大型EN見出し表示 / KV右ブリード
+- Philosophy: 3本柱関係図（現状→Mission→理想）追加
+- KV画像 左ガター/右ブリード（Company/IR/Recruit）
+- QA: vue-tsc+build緑 / vitest 107緑 / 全8ページ hero表示・横スクロール無し
+
+⏸ **データ/アセット待ち（要スクレイプ）**
+- News: 実記事サムネ・実リンク・カード下タグ（全記事メタ要）
+- IR: 静的株価画像・記事/DL実リンク
+- Company History: 13サムネイル画像
+- Sustainability/IR/News: `href="#"` の実URL化
+
+⏭ **据え置き（評価済み良好 or 高リスク）**
+- Philosophy VDMジャーニーのスクロール尺圧縮（canvas/keyframes依存）
+- Philosophy 大型アウトライン見出し → 本家に text-stroke 要素なしと実測確認（対応不要）
+
+---
+
+
 > 実施: 2026-06-22 / 手法: Playwright で本家(www.valuence.inc) と localhost:5173 を同一ビューポート(1440×900)でレンダリングし、全高・見出し構造・画像点数・リンク・sticky/pin・フォーム等を実測比較。
 > 凡例: 【大】=設計思想/挙動が別物・主要欠陥 / 【中】=明確な差 / 【小】=微差
 
