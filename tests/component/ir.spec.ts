@@ -18,4 +18,12 @@ describe('IR — S13 仕上げ', () => {
     const cards = w.findAll('a.reveal-img')
     expect(cards.length).toBeGreaterThanOrEqual(3)
   })
+
+  it('デッドリンク(href="#")が無く、IR Topics/カードが実URLを持つ', () => {
+    const w = mount(IrPage, opts)
+    const dead = w.findAll('a').filter((a) => a.attributes('href') === '#')
+    expect(dead.length).toBe(0)
+    expect(w.html()).toContain('ssl4.eir-parts.net')
+    expect(w.html()).toContain('/ir/management/message/')
+  })
 })
