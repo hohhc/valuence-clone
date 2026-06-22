@@ -85,7 +85,7 @@ const close = () => (selected.value = null)
     <!-- 企業内アンカーナビ（menuSection / sticky） -->
     <nav class="sticky top-[72px] z-30 border-y border-black/10 bg-white/90 backdrop-blur">
       <div class="container-val flex flex-wrap gap-x-7 gap-y-2 py-4 text-[12px] text-val-gray">
-        <a v-for="n in COMPANY_NAV" :key="n.href" :href="n.href" class="transition-colors hover:text-val-green">{{ n.label }}</a>
+        <a v-for="n in COMPANY_NAV" :key="n.href" :href="n.href" class="lk-underline transition-colors hover:text-val-green">{{ n.label }}</a>
       </div>
     </nav>
 
@@ -222,7 +222,7 @@ const close = () => (selected.value = null)
 
         <!-- グループサブナビ -->
         <div class="mt-10 flex flex-wrap gap-x-6 gap-y-2 border-y border-black/10 py-4 text-[13px] text-val-gray">
-          <a v-for="g in GROUP_COMPANIES" :key="g.id" :href="`#${g.id}`" class="transition-colors hover:text-val-green">{{ g.name }}</a>
+          <a v-for="g in GROUP_COMPANIES" :key="g.id" :href="`#${g.id}`" class="lk-underline transition-colors hover:text-val-green">{{ g.name }}</a>
         </div>
 
         <div class="mt-12 space-y-20">
