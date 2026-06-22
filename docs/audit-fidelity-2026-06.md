@@ -18,10 +18,16 @@
 - IR: 本家IRナビ実URL + 適時開示実データ反映 → サイドバー/カード/IR Topics の `href="#"` を全廃し実URL(本家ページ/実PDF)へ
 - News/IR にデッドリンク0の回帰テスト追加（vitest 109緑）
 
-⏸ **残り データ/アセット待ち**
-- Company History: 各エントリの13サムネイル画像（per-entry画像URLの紐付けが要・別途）
-- Sustainability News/外部イニシアチブ: `href="#"`（個別記事URL要）
-- IR: 静的株価画像（現状はライブ株価カードで代替・実用上は良好）
+✅ **A/C/D 追加対応済み（2026-06-22）**
+- A: Company沿革に per-entry 実サムネ11枚をDL+年月で紐付け描画(10件表示) / Sustainability News 6件・外部イニシアチブ4件を実URL化
+- C: モバイル(390px)監査=全8ページ横溢れ0、カスタム部の縦積み確認、Newsカードを本家準拠の2列に是正 / a11y点検(lang/alt/アクセシブル名/focus-visible/h1) + News検索・Contactフォームのラベル紐付け(WCAG3.3.2)
+- D: 残3見出し(CompanySection/RecruitCTA/RecruitPage)の :start を是正
+
+⏸ **残り（任意・低優先）**
+- IR 静的株価画像（現状ライブ株価カードで代替・実用上良好）
+- Philosophy VDMジャーニーのスクロール尺（canvas/keyframes依存・高リスク）
+- ホーム(/)のモバイル細部（ヘッダ透過/JP・EN等。今回の8ページ監査スコープ外）
+- モバイルの各セクション pixel 完全一致（横溢れ・主要レイアウトは確認済、微細詰めは別途）
 
 ⏭ **据え置き（評価済み良好 or 高リスク）**
 - Philosophy VDMジャーニーのスクロール尺圧縮（canvas/keyframes依存）
