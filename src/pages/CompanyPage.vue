@@ -111,7 +111,7 @@ const close = () => (selected.value = null)
           <!-- 写真（左・大判 725×826相当） -->
           <div class="aspect-[725/826] w-full max-w-[600px] overflow-hidden rounded-sm bg-cover bg-center" :style="{ backgroundImage: `url(${asset('kv_19.webp')})` }" />
           <!-- 巨大タイトル: 単語単位で3行（途中改行バグ是正）／lg で写真に重ねる -->
-          <h2 class="mt-6 font-bold leading-[0.98] tracking-tight text-val-black text-[44px] md:text-[80px] lg:absolute lg:left-[330px] lg:top-[48px] lg:z-10 lg:mt-0 lg:max-w-[860px] lg:text-[108px]">
+          <h2 class="mt-6 font-bold leading-[0.98] tracking-tight text-val-black text-[40px] md:text-[80px] lg:absolute lg:left-[330px] lg:top-[48px] lg:z-10 lg:mt-0 lg:max-w-[860px] lg:text-[108px]">
             <SplitReveal :text="'Shinsuke\nSakimoto\nProfile'" />
           </h2>
         </div>
@@ -185,7 +185,7 @@ const close = () => (selected.value = null)
               <span class="absolute left-4 top-2 z-10 h-3 w-3 -translate-x-1/2 rounded-full bg-val-green md:left-1/2" aria-hidden="true" />
               <!-- 年＋月別エントリ（偶数=右 / 奇数=左 交互） -->
               <div :class="i % 2 === 0 ? 'md:pl-12' : 'md:pr-12 md:text-right'">
-                <h2 class="text-[40px] font-bold leading-none text-val-black md:text-[48px]">{{ entry.year }}</h2>
+                <h2 class="text-[32px] font-bold leading-none text-val-black md:text-[48px]">{{ entry.year }}</h2>
                 <dl class="mt-5 space-y-5">
                   <div v-for="(m, mi) in entry.months" :key="mi" data-history-month>
                     <dt v-if="m.month" class="text-[15px] font-bold text-val-black">{{ m.month }}</dt>
