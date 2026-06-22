@@ -86,7 +86,7 @@ const feed = computed(() => {
             <span class="text-[12px] text-val-gray tabular-nums">{{ feed.length }}件</span>
           </div>
           <p v-if="!feed.length" class="text-[14px] text-val-gray">該当する記事がありません。</p>
-          <div data-news-grid class="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          <div data-news-grid class="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-3">
             <a
               v-for="a in feed"
               :key="a.url"
