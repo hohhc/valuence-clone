@@ -23,9 +23,14 @@
 - C: モバイル(390px)監査=全8ページ横溢れ0、カスタム部の縦積み確認、Newsカードを本家準拠の2列に是正 / a11y点検(lang/alt/アクセシブル名/focus-visible/h1) + News検索・Contactフォームのラベル紐付け(WCAG3.3.2)
 - D: 残3見出し(CompanySection/RecruitCTA/RecruitPage)の :start を是正
 
+✅ **デザイン/アニメーション追加対応済み（2026-06-23）**
+- Business 各事業見出しの sticky ピン留め（本家.col-side, top:150px・本家も短ピン仕様を忠実再現）
+- アンカーナビ(Company/Group/Business)に下線伸長hover（.lk-underline=本家navStyle_02）/ ArrowLink 0.6s
+- グローバルhover(a opacity/translateX, a img, focus-visible)・reveal(.way 1s)はS5一致を再確認
+- **Philosophy VDMジャーニーを長尺化**: circular/rinen/vdm/valuemind を md:h-[220〜260vh]＋内側 sticky ピン留めで scrollytelling 化。全高 10801→15586px（本家17361に接近）。コンテンツ静止＋緑球スクラブを再現
+
 ⏸ **残り（任意・低優先）**
 - IR 静的株価画像（現状ライブ株価カードで代替・実用上良好）
-- Philosophy VDMジャーニーのスクロール尺（canvas/keyframes依存・高リスク）
 - ホーム(/)のモバイル細部（ヘッダ透過/JP・EN等。今回の8ページ監査スコープ外）
 - モバイルの各セクション pixel 完全一致（横溢れ・主要レイアウトは確認済、微細詰めは別途）
 
