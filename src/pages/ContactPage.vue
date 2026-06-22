@@ -103,38 +103,38 @@ const inputCls = 'w-full border border-black/15 bg-white px-4 py-3 text-sm outli
             </p>
 
             <div>
-              <label class="mb-2 block text-sm font-medium text-val-black">お問い合わせの種類<span>*</span></label>
-              <select v-model="form.type" :class="inputCls">
+              <label for="cf-type" class="mb-2 block text-sm font-medium text-val-black">お問い合わせの種類<span>*</span></label>
+              <select id="cf-type" v-model="form.type" :class="inputCls">
                 <option value="" disabled>選択してください</option>
                 <option v-for="t in CONTACT_TYPES" :key="t" :value="t">{{ t }}</option>
               </select>
             </div>
             <div>
-              <label class="mb-2 block text-sm font-medium text-val-black">お問い合わせ企業<span>*</span></label>
-              <select v-model="form.company" :class="inputCls">
+              <label for="cf-company" class="mb-2 block text-sm font-medium text-val-black">お問い合わせ企業<span>*</span></label>
+              <select id="cf-company" v-model="form.company" :class="inputCls">
                 <option value="" disabled>選択してください</option>
                 <option v-for="c in CONTACT_COMPANIES" :key="c" :value="c">{{ c }}</option>
               </select>
             </div>
             <div>
-              <label class="mb-2 block text-sm font-medium text-val-black">お名前<span>*</span></label>
-              <input v-model="form.name" placeholder="お名前" :class="inputCls" />
+              <label for="cf-name" class="mb-2 block text-sm font-medium text-val-black">お名前<span>*</span></label>
+              <input id="cf-name" v-model="form.name" placeholder="お名前" :class="inputCls" />
             </div>
             <div>
-              <label class="mb-2 block text-sm font-medium text-val-black">御社名</label>
-              <input v-model="form.yourCompany" placeholder="御社名" :class="inputCls" />
+              <label for="cf-yourcompany" class="mb-2 block text-sm font-medium text-val-black">御社名</label>
+              <input id="cf-yourcompany" v-model="form.yourCompany" placeholder="御社名" :class="inputCls" />
             </div>
             <div>
-              <label class="mb-2 block text-sm font-medium text-val-black">お電話番号</label>
-              <input v-model="form.phone" inputmode="tel" placeholder="ハイフンなし半角数字" :class="inputCls" />
+              <label for="cf-phone" class="mb-2 block text-sm font-medium text-val-black">お電話番号</label>
+              <input id="cf-phone" v-model="form.phone" inputmode="tel" placeholder="ハイフンなし半角数字" :class="inputCls" />
             </div>
             <div>
-              <label class="mb-2 block text-sm font-medium text-val-black">メールアドレス<span>*</span></label>
-              <input v-model="form.email" type="email" placeholder="example@valuence.inc" :class="inputCls" />
+              <label for="cf-email" class="mb-2 block text-sm font-medium text-val-black">メールアドレス<span>*</span></label>
+              <input id="cf-email" v-model="form.email" type="email" placeholder="example@valuence.inc" :class="inputCls" />
             </div>
             <div>
-              <label class="mb-2 block text-sm font-medium text-val-black">お問い合わせ内容<span>*</span></label>
-              <textarea v-model="form.message" rows="6" :maxlength="MAX_MESSAGE" placeholder="具体的にお書きください。" :class="inputCls" />
+              <label for="cf-message" class="mb-2 block text-sm font-medium text-val-black">お問い合わせ内容<span>*</span></label>
+              <textarea id="cf-message" v-model="form.message" rows="6" :maxlength="MAX_MESSAGE" placeholder="具体的にお書きください。" :class="inputCls" />
               <p class="mt-1 text-right text-xs text-val-gray">{{ charCount }}文字/{{ MAX_MESSAGE }}文字以内</p>
             </div>
 

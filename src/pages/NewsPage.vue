@@ -48,6 +48,7 @@ const feed = computed(() => {
                 v-model="keyword"
                 type="text"
                 placeholder="Search"
+                aria-label="記事を検索"
                 class="w-full bg-transparent text-[13px] text-val-black outline-none placeholder:text-val-gray/60"
               />
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 text-val-gray"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></svg>
