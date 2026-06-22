@@ -91,9 +91,9 @@ const valueMind = [
       </nav>
     </section>
 
-    <!-- Circular Design for the Earth and Us -->
-    <section data-sphere="circular" class="relative z-10 flex min-h-screen flex-col justify-center overflow-hidden py-[120px] md:py-[180px]">
-      <div class="container-val relative z-10">
+    <!-- Circular Design for the Earth and Us（本家: コンテンツをピン留めしつつ球をスクラブ） -->
+    <section data-sphere="circular" class="relative z-10 min-h-screen md:h-[240vh]">
+      <div class="container-val relative z-10 flex min-h-screen flex-col justify-center overflow-hidden py-[120px] md:sticky md:top-0 md:h-screen md:py-[180px]">
         <h2 class="font-bold leading-[0.91] tracking-tight text-val-black text-[44px] md:text-[64px] lg:text-[90px]">
           <SplitReveal text="Circular Design&#10;for the Earth&#10;and Us" />
         </h2>
@@ -107,8 +107,8 @@ const valueMind = [
     </section>
 
     <!-- 企業理念の構成（Core Value / Mission / Purpose） -->
-    <section data-sphere="rinen" class="relative z-10 flex min-h-screen flex-col justify-center py-[96px] md:py-[160px]">
-      <div class="container-val relative z-10">
+    <section data-sphere="rinen" class="relative z-10 min-h-screen md:h-[220vh]">
+      <div class="container-val relative z-10 flex min-h-screen flex-col justify-center py-[96px] md:sticky md:top-0 md:h-screen md:py-[160px]">
         <h3 class="text-center text-[14px] font-medium leading-[1.6] text-val-black">
           Valuenceグループの企業理念は、<br class="sm:hidden" />パーパス、ミッション、コアバリューの大切な３つから構成されています。
         </h3>
@@ -164,9 +164,10 @@ const valueMind = [
       </div>
     </section>
 
-    <!-- Value Design Map -->
-    <section data-sphere="vdm" class="relative z-10 flex min-h-screen flex-col justify-center overflow-hidden py-[120px] md:py-[180px]">
-      <div class="container-val relative z-10 grid gap-12 lg:grid-cols-[480px_1fr]">
+    <!-- Value Design Map（本家: コンテンツをピン留めしつつ球をスクラブ） -->
+    <section data-sphere="vdm" class="relative z-10 min-h-screen md:h-[260vh]">
+      <div class="flex min-h-screen flex-col justify-center overflow-hidden py-[120px] md:sticky md:top-0 md:h-screen md:py-[180px]">
+      <div class="container-val relative z-10 grid items-center gap-12 lg:grid-cols-[480px_1fr]">
         <div>
           <h2 class="text-[16px] font-bold text-[#3ca96c]"><SplitReveal text="Value Design Map" /></h2>
           <h3 class="mt-3 text-[20px] font-semibold leading-[1.45] tracking-[0.03em] text-val-black md:text-[22px]">
@@ -207,11 +208,12 @@ const valueMind = [
           </div>
         </div>
       </div>
+      </div>
     </section>
 
     <!-- 私たちの、行動指針（Value Mind 見出し） -->
-    <section data-sphere="valuemind" class="relative z-10 flex min-h-screen flex-col justify-center overflow-hidden py-[120px] md:py-[180px]">
-      <div class="container-val relative z-10 text-center">
+    <section data-sphere="valuemind" class="relative z-10 min-h-screen md:h-[220vh]">
+      <div class="container-val relative z-10 flex min-h-screen flex-col justify-center overflow-hidden py-[120px] text-center md:sticky md:top-0 md:h-screen md:py-[180px]">
         <h2 class="text-[44px] font-bold leading-none tracking-tight text-val-black md:text-[64px] lg:text-[80px]">
           <SplitReveal text="Value Mind" />
         </h2>
