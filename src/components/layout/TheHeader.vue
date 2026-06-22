@@ -60,7 +60,7 @@ const darkText = computed(() => solid.value)
         >
           Contact
         </router-link>
-        <div class="hidden items-center gap-1 text-[12px] font-semibold tracking-widest md:flex" :class="darkText ? 'text-val-black' : 'text-white'">
+        <div class="flex items-center gap-1 text-[12px] font-semibold tracking-widest" :class="darkText ? 'text-val-black' : 'text-white'">
           <router-link to="/" aria-label="日本語">JP</router-link>
           <span class="opacity-40">|</span>
           <a :href="EN_URL" target="_blank" rel="noopener" class="opacity-50 transition-opacity hover:opacity-100" aria-label="English">EN</a>

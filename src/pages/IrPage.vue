@@ -110,10 +110,10 @@ const topics: { date: string; title: string; href: string }[] = [
             </div>
           </div>
 
-          <!-- Stock Price Information（ライブ株価 / 東証プライム 9270） -->
+          <!-- Stock Price Information（本家: StockWeather株価チャート画像を背景に / 東証グロース 9270） -->
           <div class="relative block aspect-[1290/300] w-full overflow-hidden rounded-sm">
-            <div class="absolute inset-0 bg-cover bg-center" :style="{ backgroundImage: `url(${asset('ir-img_03.webp')})` }" />
-            <div class="absolute inset-0 bg-black/55" />
+            <div class="absolute inset-0 bg-cover bg-center blur-[2px]" :style="{ backgroundImage: `url(${asset('9270j_01.png')})` }" />
+            <div class="absolute inset-0 bg-black/65" />
             <div class="absolute inset-0 flex flex-col justify-center gap-2 px-8 md:px-12">
               <div class="flex items-baseline gap-3">
                 <p class="text-[20px] font-semibold text-white md:text-[24px]">Stock Price Information</p>
@@ -121,14 +121,15 @@ const topics: { date: string; title: string; href: string }[] = [
                   <span class="inline-block h-1.5 w-1.5 rounded-full bg-val-green" />LIVE
                 </span>
               </div>
-              <p class="text-[12px] tracking-wide text-white/70">株価情報 ｜ 東証プライム 9270</p>
-              <div class="mt-1 flex items-baseline gap-4">
+              <p class="text-[12px] tracking-wide text-white/70">株価情報（東証グロース市場：9270）</p>
+              <div class="mt-1 flex items-baseline gap-3">
+                <span class="text-[13px] text-white/70">現在値</span>
                 <span class="text-[40px] font-bold tabular-nums leading-none text-white md:text-[52px]">{{ stock.price.toLocaleString() }}<span class="ml-1 text-[16px] font-normal text-white/80">円</span></span>
                 <span class="text-[14px] font-medium tabular-nums" :class="stock.change >= 0 ? 'text-[#ff6b6b]' : 'text-[#7fd6a0]'">
-                  {{ stock.change >= 0 ? '+' : '' }}{{ stock.change }} ({{ stock.changePct >= 0 ? '+' : '' }}{{ stock.changePct }}%)
+                  前日比 {{ stock.change >= 0 ? '+' : '' }}{{ stock.change }}（{{ stock.changePct >= 0 ? '+' : '' }}{{ stock.changePct }}%）
                 </span>
               </div>
-              <span v-if="fmtTime(stock.time)" class="text-[11px] text-white/60">{{ fmtTime(stock.time) }} 現在</span>
+              <span v-if="fmtTime(stock.time)" class="text-[11px] text-white/60">{{ fmtTime(stock.time) }}（リアルタイム）</span>
             </div>
           </div>
 
