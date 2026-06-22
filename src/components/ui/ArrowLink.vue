@@ -22,7 +22,7 @@ defineProps<{ label: string; href?: string; light?: boolean }>()
   transition: opacity 0.3s;
 }
 .arrow-link .arrow {
-  transition: transform 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+  transition: transform 0.6s cubic-bezier(0.645, 0.045, 0.355, 1);
 }
 /* グローバル a:hover の translateX(3px) は打ち消し、矢印のみ動かす */
 .arrow-link:hover {

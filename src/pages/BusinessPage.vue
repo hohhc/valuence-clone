@@ -133,7 +133,7 @@ const navCategories = NAV_ORDER.map((en) => categories.find((c) => c.en === en))
     <!-- スティッキー・カテゴリタブナビ（menuSection top:100/padT:90 相当） -->
     <nav class="sticky top-[72px] z-30 border-y border-black/10 bg-white/90 backdrop-blur">
       <div class="container-bleed flex flex-wrap gap-x-7 gap-y-2 py-4 text-[13px] text-val-gray">
-        <a v-for="cat in navCategories" :key="cat.en" :href="`#${catId(cat.en)}`" class="navStyle whitespace-nowrap transition-colors hover:text-val-green">{{ cat.en }}</a>
+        <a v-for="cat in navCategories" :key="cat.en" :href="`#${catId(cat.en)}`" class="lk-underline navStyle whitespace-nowrap transition-colors hover:text-val-green">{{ cat.en }}</a>
       </div>
     </nav>
 
@@ -147,8 +147,8 @@ const navCategories = NAV_ORDER.map((en) => categories.find((c) => c.en === en))
       >
         <div class="container-bleed">
           <div class="flex flex-col gap-6 md:flex-row md:items-start md:gap-10">
-            <!-- 左: EN タイトル + JP ラベル + View More -->
-            <div class="md:w-[368px] md:shrink-0">
+            <!-- 左: EN タイトル + JP ラベル + View More（本家: スクロール中ピン留め top:150px） -->
+            <div data-cat-side class="md:w-[368px] md:shrink-0 md:self-start md:sticky md:top-[150px]">
               <h3 class="text-[36px] font-bold leading-none tracking-tight text-val-black md:text-[40px]">
                 <SplitReveal :text="cat.en" />
               </h3>

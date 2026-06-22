@@ -71,6 +71,28 @@
   .section-label {
     @apply text-sm font-medium tracking-[0.2em] text-val-green uppercase;
   }
+
+  /* 本家 navStyle_02: アンカーナビ等のリンク hover で下線が width:0→100% に伸びる(0.3s)。
+     グローバル a:hover の translateX(3px) はこの種のナビでは打ち消す。 */
+  .lk-underline {
+    @apply relative;
+  }
+  .lk-underline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    height: 1px;
+    width: 0;
+    background-color: currentColor;
+    transition: width 0.3s;
+  }
+  .lk-underline:hover {
+    transform: none;
+  }
+  .lk-underline:hover::before {
+    width: 100%;
+  }
 }
 
 /* 本家 .way スクロールリビール（実測）: opacity0/translateY(10px) → opacity1/translateY(0)、1s */
