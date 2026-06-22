@@ -48,6 +48,7 @@ const feed = computed(() => {
                 v-model="keyword"
                 type="text"
                 placeholder="Search"
+                aria-label="記事を検索"
                 class="w-full bg-transparent text-[13px] text-val-black outline-none placeholder:text-val-gray/60"
               />
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0 text-val-gray"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></svg>
@@ -86,7 +87,7 @@ const feed = computed(() => {
             <span class="text-[12px] text-val-gray tabular-nums">{{ feed.length }}件</span>
           </div>
           <p v-if="!feed.length" class="text-[14px] text-val-gray">該当する記事がありません。</p>
-          <div data-news-grid class="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          <div data-news-grid class="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-3">
             <a
               v-for="a in feed"
               :key="a.url"

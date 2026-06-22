@@ -41,12 +41,28 @@ const history: [string, string][] = [
   ['2004', '6月 ブランドリユース1号店「ナンバdeなんぼ屋」オープン'],
 ]
 
-// 本家の中央軸タイムライン用に「年 → 月別エントリ」へ分解（／区切り、先頭の「N月」を抽出）
+// 本家沿革の per-entry サムネ（年|月 → ローカル画像。scripts/gen-history-thumbs.mjs でDL）
+const HISTORY_THUMBS: Record<string, string> = {
+  '2025|9月': 'history/Automotive-TOP.jpg',
+  '2025|7月': 'history/5ff38c971cb27f1cd5cd89a88cb2a9a7.jpg',
+  '2023|1月': 'history/history-img_01.jpg',
+  '2022|6月': 'history/history-img_05.jpg',
+  '2021|10月': 'history/history-img_11.jpg',
+  '2021|5月': 'history/history-img_10.jpg',
+  '2017|2月': 'history/history-img_18.jpg',
+  '2016|10月': 'history/history-img_22.jpg',
+  '2014|12月': 'history/history-img_28.jpg',
+  '2013|4月': 'history/history-img_29.jpg',
+  '2011|12月': 'history/history-img_30.jpg',
+}
+
+// 本家の中央軸タイムライン用に「年 → 月別エントリ」へ分解（／区切り、先頭の「N月」を抽出）+ サムネ紐付け
 const historyEntries = history.map(([year, ev]) => ({
   year,
   months: ev.split('／').map((seg) => {
     const m = seg.match(/^\s*(\d{1,2}月)\s*(.*)$/)
-    return m ? { month: m[1], text: m[2] } : { month: '', text: seg.trim() }
+    const month = m ? m[1] : ''
+    return { month, text: m ? m[2] : seg.trim(), thumb: month ? HISTORY_THUMBS[`${year}|${month}`] : undefined }
   }),
 }))
 
@@ -174,6 +190,15 @@ const close = () => (selected.value = null)
                   <div v-for="(m, mi) in entry.months" :key="mi" data-history-month>
                     <dt v-if="m.month" class="text-[15px] font-bold text-val-black">{{ m.month }}</dt>
                     <dd class="mt-1 text-[13px] leading-[1.8] text-val-muted">{{ m.text }}</dd>
+                    <img
+                      v-if="m.thumb"
+                      :src="asset(m.thumb)"
+                      :alt="m.text.slice(0, 30)"
+                      loading="lazy"
+                      data-history-thumb
+                      class="mt-3 aspect-[16/10] w-full max-w-[260px] rounded-sm object-cover"
+                      :class="i % 2 === 0 ? '' : 'md:ml-auto'"
+                    />
                   </div>
                 </dl>
               </div>

@@ -171,7 +171,7 @@ const recordPhotos = ['recruit-img_05.webp', 'recruit-img_06.webp', 'recruit-img
         aria-hidden="true"
       />
       <div class="relative z-10 px-6">
-        <h2 class="font-bold leading-none tracking-tight text-[44px] md:text-[64px] lg:text-[80px]"><SplitReveal text="Company" :start="20" /></h2>
+        <h2 class="font-bold leading-none tracking-tight text-[44px] md:text-[64px] lg:text-[80px]"><SplitReveal text="Company" :start="85" /></h2>
         <p class="mt-6 text-[14px] font-medium md:text-[16px]">循環をデザインする、企業であること。</p>
         <div class="mt-8 flex justify-center">
           <ArrowLink label="Company" href="/company" light />
