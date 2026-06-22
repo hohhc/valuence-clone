@@ -25,14 +25,15 @@ const indicatorRows = computed(() => {
   return rows
 })
 
-// Sustainability News（実データ）
+// Sustainability News（実データ・実記事URL）
+const O = 'https://www.valuence.inc'
 const news = [
-  { date: '2026.04.10', title: 'バリュエンス、ブランドリセールの環境価値を可視化 「Resale Impact」の算定方法を更新、2025年度実績も開示', img: 'Resale-impact2025.jpg' },
-  { date: '2026.01.09', title: '2025年度の環境関連指標の進捗状況を公開', img: '20250227_release_thumbnail_Valuence-1080x720.jpg' },
-  { date: '2025.03.21', title: '2024年度の温室効果ガス排出量を算定', img: '20250227_release_thumbnail_Valuence-1080x720.jpg' },
-  { date: '2025.01.10', title: 'バリュエンス、2024年度の環境負荷の削減貢献量を算出！リユースによるCO₂排出削減貢献量は531万トン', img: '250109_sastena_LCA_JP-1080x720.jpg' },
-  { date: '2024.04.12', title: '2023年度の温室効果ガス排出量を算定', img: 'TOP-1.jpg' },
-  { date: '2024.01.12', title: 'バリュエンス、2023年度の環境負荷の削減貢献量を算出！リユースによるCO₂排出削減貢献量は482万トン', img: 'Resale-Impact-top-jp_2.jpg' },
+  { date: '2026.04.10', title: 'バリュエンス、ブランドリセールの環境価値を可視化 「Resale Impact」の算定方法を更新、2025年度実績も開示', img: 'Resale-impact2025.jpg', url: O + '/news/2026/04/10/resale-impact-2025/' },
+  { date: '2026.01.09', title: '2025年度の環境関連指標の進捗状況を公開', img: '20250227_release_thumbnail_Valuence-1080x720.jpg', url: O + '/news/2026/01/09/environment-related_indicators_2025/' },
+  { date: '2025.03.21', title: '2024年度の温室効果ガス排出量を算定', img: '20250227_release_thumbnail_Valuence-1080x720.jpg', url: O + '/news/2025/03/21/fy24-ghg/' },
+  { date: '2025.01.10', title: 'バリュエンス、2024年度の環境負荷の削減貢献量を算出！リユースによるCO₂排出削減貢献量は531万トン', img: '250109_sastena_LCA_JP-1080x720.jpg', url: O + '/news/2025/01/10/resale-impact-2024/' },
+  { date: '2024.04.12', title: '2023年度の温室効果ガス排出量を算定', img: 'TOP-1.jpg', url: O + '/news/2024/04/12/valuence_2023_ghg/' },
+  { date: '2024.01.12', title: 'バリュエンス、2023年度の環境負荷の削減貢献量を算出！リユースによるCO₂排出削減貢献量は482万トン', img: 'Resale-Impact-top-jp_2.jpg', url: O + '/news/2024/01/12/fy23-resale-impact/' },
 ]
 
 // 4つの重点テーマ（実データ）
@@ -107,10 +108,10 @@ const esg = [
 
 // イニシアチブ（実データ）
 const initiatives = [
-  { name: 'Japan Sustainable Fashion Alliance', img: 'planet-img_03.webp' },
-  { name: 'Ellen MacArthur Foundation', img: 'planet-img_04.webp' },
-  { name: 'The Fashion Pact', img: 'planet-img_05.webp' },
-  { name: 'GX フューチャー・コンソーシアム', img: 'planet-gx_future_consortium-20260428.webp' },
+  { name: 'Japan Sustainable Fashion Alliance', img: 'planet-img_03.webp', href: 'https://jsfa.info/' },
+  { name: 'Ellen MacArthur Foundation', img: 'planet-img_04.webp', href: 'https://www.ellenmacarthurfoundation.org/' },
+  { name: 'The Fashion Pact', img: 'planet-img_05.webp', href: 'https://www.thefashionpact.org/' },
+  { name: 'GX フューチャー・コンソーシアム', img: 'planet-gx_future_consortium-20260428.webp', href: 'https://gx-future-consortium.go.jp/' },
 ]
 // 外部評価（実データ）
 const evaluations = [
@@ -160,7 +161,7 @@ const community = [
           <ArrowLink label="View More" />
         </div>
         <div class="mt-10 flex gap-6 overflow-x-auto pb-4">
-          <a v-for="n in news" :key="n.title" href="#" class="group block w-[364px] shrink-0">
+          <a v-for="n in news" :key="n.title" :href="n.url" target="_blank" rel="noopener" data-sus-news class="group block w-[364px] shrink-0">
             <div class="reveal-img aspect-[364/243] w-full overflow-hidden bg-[#eee]" v-reveal>
               <img :src="asset(n.img)" :alt="n.title" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
             </div>
@@ -455,12 +456,12 @@ const community = [
 
         <h3 class="mt-12 text-[18px] font-medium leading-[18px] text-val-black">イニシアチブ</h3>
         <div class="mt-6 grid grid-cols-2 gap-6 md:grid-cols-4">
-          <div v-for="i in initiatives" :key="i.name" class="text-center">
-            <div class="reveal-img aspect-[219/250] w-full overflow-hidden bg-[#f7f7f5]" v-reveal>
+          <a v-for="i in initiatives" :key="i.name" :href="i.href" target="_blank" rel="noopener" data-sus-initiative class="group block text-center">
+            <div class="reveal-img aspect-[219/250] w-full overflow-hidden bg-[#f7f7f5] transition-opacity group-hover:opacity-80" v-reveal>
               <img :src="asset(i.img)" :alt="i.name" class="h-full w-full object-contain" />
             </div>
-            <h2 class="mt-2 text-[10px] leading-[12px] text-val-black">{{ i.name }}</h2>
-          </div>
+            <h2 class="mt-2 text-[10px] leading-[12px] text-val-black transition-colors group-hover:text-val-green">{{ i.name }}</h2>
+          </a>
         </div>
 
         <h3 class="mt-12 text-[18px] font-medium leading-[18px] text-val-black">外部評価</h3>

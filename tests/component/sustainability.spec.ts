@@ -49,6 +49,17 @@ describe('Sustainability — S7 完全再現（実データ）', () => {
     expect(w.text()).toContain('事業への影響度')
   })
 
+  it('Sustainability News と外部イニシアチブが実URLリンクを持つ', () => {
+    const w = mount(SustainabilityPage, opts)
+    const newsCards = w.findAll('[data-sus-news]')
+    expect(newsCards.length).toBe(6)
+    expect(newsCards.every((a) => /valuence\.inc\/news\//.test(a.attributes('href') || ''))).toBe(true)
+    const inits = w.findAll('[data-sus-initiative]')
+    expect(inits.length).toBeGreaterThanOrEqual(4)
+    expect(inits[0].attributes('href')).toMatch(/^https?:\/\//)
+    expect(inits[0].attributes('href')).not.toBe('#')
+  })
+
   it('Governance 基本方針リストが人権方針・行動規範を含む7件', () => {
     const w = mount(SustainabilityPage, opts)
     const text = w.find('#basicPolicy').text()
