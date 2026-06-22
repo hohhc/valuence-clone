@@ -74,4 +74,11 @@ describe('Company — S8 完全再現（実データ）', () => {
     const months = w.findAll('#history [data-history-month]')
     expect(months.length).toBeGreaterThan(30)
   })
+
+  it('History の該当月エントリに実サムネイルが付く', () => {
+    const w = mount(CompanyPage, opts)
+    const thumbs = w.findAll('#history [data-history-thumb]')
+    expect(thumbs.length).toBeGreaterThanOrEqual(8)
+    expect(thumbs[0].attributes('src')).toContain('/assets/v/history/')
+  })
 })
