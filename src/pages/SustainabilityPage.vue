@@ -245,14 +245,13 @@ const community = [
     <!-- MATERIALITY AND ITS PROCESS OF IDENTIFICATION -->
     <section id="materialityProcess" class="bg-white pt-[200px]">
       <div class="container-val">
-        <div class="grid items-center gap-12 lg:grid-cols-2">
-          <div class="reveal-img aspect-square w-full max-w-[531px] overflow-hidden" v-reveal>
-            <img :src="asset('img_31.webp')" alt="" class="h-full w-full object-cover" />
-          </div>
-          <div>
-            <h3 class="text-[32px] font-bold leading-[32px] text-val-black"><SplitReveal text="Materiality and its Process of Identification" /></h3>
-            <h2 class="mt-3 text-[14px] font-medium leading-[22px] text-val-black">マテリアリティ特定のプロセス</h2>
-          </div>
+        <!-- 本家: 533×533正方形画像を右寄せ → その下に全幅・左寄せ見出し（エディトリアル構成） -->
+        <div class="reveal-img ml-auto aspect-square w-full max-w-[533px] overflow-hidden" v-reveal>
+          <img :src="asset('img_31.webp')" alt="" class="h-full w-full object-cover" />
+        </div>
+        <div class="mt-8">
+          <h3 class="text-[32px] font-bold leading-[32px] text-val-black"><SplitReveal text="Materiality and its Process of Identification" /></h3>
+          <h2 class="mt-3 text-[14px] font-medium leading-[22px] text-val-black">マテリアリティ特定のプロセス</h2>
         </div>
 
         <div class="mt-12 space-y-8">
