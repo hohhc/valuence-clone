@@ -46,8 +46,20 @@ const categories: Category[] = [
   },
 ]
 
-// Valuence Records 社員写真ギャラリー（本家 recruit-img_05〜11）
-const recordPhotos = ['recruit-img_05.webp', 'recruit-img_06.webp', 'recruit-img_07.webp', 'recruit-img_08.webp', 'recruit-img_09.webp', 'recruit-img_10.webp', 'recruit-img_11.webp']
+// Valuence Records 写真コラージュ（本家 recruit-img_05〜11 を 890×498 ボックス内で実測）
+// top/left/w/h は本家計測値の % 比率。DOM 順 = z 重なり（後が上）で中央を扇状に重ねる
+const recordCollage = [
+  { img: 'recruit-img_05.webp', top: 69.08, left: 0.0, w: 25.96, h: 30.92 },
+  { img: 'recruit-img_06.webp', top: 35.94, left: 31.8, w: 45.84, h: 54.62 },
+  { img: 'recruit-img_07.webp', top: 0.0, left: 19.78, w: 30.22, h: 35.94 },
+  { img: 'recruit-img_08.webp', top: 29.92, left: 34.94, w: 45.84, h: 54.62 },
+  { img: 'recruit-img_09.webp', top: 16.06, left: 84.27, w: 22.47, h: 26.71 },
+  { img: 'recruit-img_10.webp', top: 20.08, left: 33.26, w: 45.84, h: 54.62 },
+  { img: 'recruit-img_11.webp', top: 66.27, left: 70.0, w: 30.0, h: 35.74 },
+].map((p) => ({
+  img: p.img,
+  style: `top:${p.top}%;left:${p.left}%;width:${p.w}%;height:${p.h}%`,
+}))
 </script>
 
 <template>
@@ -118,25 +130,29 @@ const recordPhotos = ['recruit-img_05.webp', 'recruit-img_06.webp', 'recruit-img
       </article>
     </section>
 
-    <!-- Valuence Records（本家: 写真コラージュ上→大見出し重ね→テキスト→ピル / 装飾球・薄WM無し） -->
-    <section class="relative overflow-hidden bg-white py-[80px] md:py-[120px]">
-      <div class="container-val relative z-10">
-        <!-- 社員写真コラージュ（テキストの上・ずらし重ね） -->
-        <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-          <div
-            v-for="(p, i) in recordPhotos"
-            :key="p"
-            data-record-photo
-            class="reveal-img aspect-[4/3] overflow-hidden bg-[#eee]"
-            :class="[i === 0 ? 'col-span-2 row-span-2' : '', i % 3 === 1 ? 'sm:mt-8' : '', i % 3 === 2 ? 'sm:mt-4' : '']"
-            v-reveal
-          >
-            <img :src="asset(p)" alt="" loading="lazy" class="h-full w-full object-cover" />
-          </div>
-        </div>
+    <!-- Valuence Records（本家: 散らし重ねコラージュ(890×498)を背面に・大見出しを重ねる / 装飾球・薄WM無し） -->
+    <section class="relative overflow-hidden bg-white pb-[80px] pt-[220px] md:pb-[120px] md:pt-[298px]">
+      <!-- 写真コラージュ（テキスト背面・絶対配置の散らし重ね・中央を扇状に） -->
+      <div
+        data-record-collage
+        aria-hidden="true"
+        class="pointer-events-none absolute left-1/2 top-[60px] aspect-[890/498] w-[890px] max-w-[92vw] -translate-x-1/2"
+      >
+        <figure
+          v-for="p in recordCollage"
+          :key="p.img"
+          data-record-photo
+          class="reveal-img absolute overflow-hidden bg-[#eee]"
+          :style="p.style"
+          v-reveal
+        >
+          <img :src="asset(p.img)" alt="" loading="lazy" class="h-full w-full object-cover" />
+        </figure>
+      </div>
 
+      <div class="container-val relative z-10">
         <!-- 大見出し（写真コラージュに重ねる） -->
-        <h2 class="relative z-10 -mt-8 font-bold leading-none tracking-tight text-val-black text-[52px] md:-mt-12 md:text-[80px] lg:text-[100px]">
+        <h2 class="font-bold leading-none tracking-tight text-val-black text-[52px] md:text-[80px] lg:text-[100px]">
           <SplitReveal text="Valuence Records" />
         </h2>
         <h3 class="mt-8 text-[18px] font-medium leading-[30px] text-val-black md:text-[22px]">
