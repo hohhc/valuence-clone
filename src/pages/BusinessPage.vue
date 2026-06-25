@@ -96,6 +96,18 @@ const catId = (en: string) => en.toLowerCase().replace(/\s+/g, '-')
 // 本家のタブナビ順は本文セクション順と異なる（Technologies が Real Estate/Cars より前）
 const NAV_ORDER = ['Purchasing', 'Retail', 'Auction', 'Technologies', 'Real Estate', 'Cars', 'Sports']
 const navCategories = NAV_ORDER.map((en) => categories.find((c) => c.en === en)).filter((c): c is Category => !!c)
+
+// View More の実リンク先（本家 /business/<slug>/。クローン未実装のため外部リンク）
+const BIZ_SLUG: Record<string, string> = {
+  Purchasing: 'purchasing',
+  Retail: 'retail',
+  Auction: 'auction',
+  'Real Estate': 'realestate',
+  Cars: 'cars',
+  Technologies: 'technologies',
+  Sports: 'sports',
+}
+const viewMoreHref = (en: string) => `https://www.valuence.inc/business/${BIZ_SLUG[en]}/`
 </script>
 
 <template>
@@ -130,9 +142,9 @@ const navCategories = NAV_ORDER.map((en) => categories.find((c) => c.en === en))
       </div>
     </section>
 
-    <!-- スティッキー・カテゴリタブナビ（menuSection top:100/padT:90 相当） -->
-    <nav class="sticky top-[72px] z-30 border-y border-black/10 bg-white/90 backdrop-blur">
-      <div class="container-bleed flex flex-wrap gap-x-7 gap-y-2 py-4 text-[13px] text-val-gray">
+    <!-- カテゴリタブナビ（本家は静的・非sticky / 12px） -->
+    <nav data-tab-nav class="border-y border-black/10 bg-white text-[12px]">
+      <div class="container-bleed flex flex-wrap gap-x-7 gap-y-2 py-4 text-val-gray">
         <a v-for="cat in navCategories" :key="cat.en" :href="`#${catId(cat.en)}`" class="lk-underline navStyle whitespace-nowrap transition-colors hover:text-val-green">{{ cat.en }}</a>
       </div>
     </nav>
@@ -153,7 +165,7 @@ const navCategories = NAV_ORDER.map((en) => categories.find((c) => c.en === en))
                 <SplitReveal :text="cat.en" />
               </h3>
               <h2 class="mt-3 text-[14px] font-medium leading-[22px] text-val-black">{{ cat.ja }}</h2>
-              <a href="#" class="group/vm mt-5 inline-block text-[12px] font-medium text-val-black">
+              <a :href="viewMoreHref(cat.en)" data-view-more target="_blank" rel="noopener" class="group/vm mt-5 inline-block text-[12px] font-medium text-val-black">
                 <span class="border-b border-val-black/70 pb-1 transition-colors group-hover/vm:border-val-green group-hover/vm:text-val-green">
                   View More
                 </span>
