@@ -58,8 +58,8 @@ const inputCls = 'w-full border border-black/15 bg-white px-4 py-3 text-sm outli
     <section class="bg-white pt-[140px] pb-[120px]">
       <div class="container-val grid gap-12 lg:grid-cols-[360px_1fr] lg:gap-20">
         <!-- 左カラム見出し -->
-        <div class="lg:sticky lg:top-[120px] lg:self-start">
-          <h1 class="font-bold leading-none tracking-tight text-val-black text-[44px] md:text-[56.25px]">Contact</h1>
+        <div class="lg:sticky lg:top-[150px] lg:self-start">
+          <h1 class="font-bold leading-none tracking-tight text-val-black text-[28px]">Contact</h1>
         </div>
 
         <!-- 右カラム -->
@@ -98,71 +98,72 @@ const inputCls = 'w-full border border-black/15 bg-white px-4 py-3 text-sm outli
 
           <!-- 入力フォーム -->
           <form v-else class="space-y-6" @submit.prevent="toConfirm">
-            <p class="mb-2 leading-[2] text-val-muted">
-              お問い合わせの際には<a href="https://www.valuence.inc/explanatory-matter/" target="_blank" rel="noopener" class="text-val-green underline">個人情報の取り扱いについて</a>をお読みいただき、予め同意の上、お問い合わせください。
-            </p>
-
             <div>
-              <label for="cf-type" class="mb-2 block text-sm font-medium text-val-black">お問い合わせの種類<span>*</span></label>
+              <label for="cf-type" class="mb-2 block text-sm font-normal text-val-black">お問い合わせの種類<span>*</span></label>
               <select id="cf-type" v-model="form.type" :class="inputCls">
                 <option value="" disabled>選択してください</option>
                 <option v-for="t in CONTACT_TYPES" :key="t" :value="t">{{ t }}</option>
               </select>
             </div>
             <div>
-              <label for="cf-company" class="mb-2 block text-sm font-medium text-val-black">お問い合わせ企業<span>*</span></label>
+              <label for="cf-company" class="mb-2 block text-sm font-normal text-val-black">お問い合わせ企業<span>*</span></label>
               <select id="cf-company" v-model="form.company" :class="inputCls">
                 <option value="" disabled>選択してください</option>
                 <option v-for="c in CONTACT_COMPANIES" :key="c" :value="c">{{ c }}</option>
               </select>
             </div>
             <div>
-              <label for="cf-name" class="mb-2 block text-sm font-medium text-val-black">お名前<span>*</span></label>
+              <label for="cf-name" class="mb-2 block text-sm font-normal text-val-black">お名前<span>*</span></label>
               <input id="cf-name" v-model="form.name" placeholder="お名前" :class="inputCls" />
             </div>
             <div>
-              <label for="cf-yourcompany" class="mb-2 block text-sm font-medium text-val-black">御社名</label>
+              <label for="cf-yourcompany" class="mb-2 block text-sm font-normal text-val-black">御社名</label>
               <input id="cf-yourcompany" v-model="form.yourCompany" placeholder="御社名" :class="inputCls" />
             </div>
             <div>
-              <label for="cf-phone" class="mb-2 block text-sm font-medium text-val-black">お電話番号</label>
+              <label for="cf-phone" class="mb-2 block text-sm font-normal text-val-black">お電話番号</label>
               <input id="cf-phone" v-model="form.phone" inputmode="tel" placeholder="ハイフンなし半角数字" :class="inputCls" />
             </div>
             <div>
-              <label for="cf-email" class="mb-2 block text-sm font-medium text-val-black">メールアドレス<span>*</span></label>
+              <label for="cf-email" class="mb-2 block text-sm font-normal text-val-black">メールアドレス<span>*</span></label>
               <input id="cf-email" v-model="form.email" type="email" placeholder="example@valuence.inc" :class="inputCls" />
             </div>
             <div>
-              <label for="cf-message" class="mb-2 block text-sm font-medium text-val-black">お問い合わせ内容<span>*</span></label>
+              <label for="cf-message" class="mb-2 block text-sm font-normal text-val-black">お問い合わせ内容<span>*</span></label>
               <textarea id="cf-message" v-model="form.message" rows="6" :maxlength="MAX_MESSAGE" placeholder="具体的にお書きください。" :class="inputCls" />
               <p class="mt-1 text-right text-xs text-val-gray">{{ charCount }}文字/{{ MAX_MESSAGE }}文字以内</p>
             </div>
+
+            <!-- 注意事項（本家: フィールドと同意欄の間） -->
+            <div data-notice class="border-t border-black/10 pt-10">
+              <h2 class="text-[18px] font-bold text-val-black">注意事項</h2>
+              <div class="mt-5 space-y-4 text-[13px] leading-[1.9] text-val-muted">
+                <p>個人的なトラブルによるもの、誹謗・中傷や嫌がらせに該当するもの、バリュエンスグループに無関係な事項、各種サービスの宣伝・勧誘、具体的根拠に乏しいものなどでの通報はご遠慮ください。</p>
+                <p>上記に該当すると判断した場合には、バリュエンスグループとして対応を行わず、ご通報いただいた内容に関する受領についてのご返信も行いませんので、その旨をご承知おきください。</p>
+                <p>特にご希望があれば匿名でのご相談・ご通報もお受けいたしますが、その場合には、十分な事実確認・調査を行うことができない可能性があるとともに、是正措置にも限界があること、更には、調査結果や再発防止策などのご回答が行えないことなどをご承知おきください。</p>
+                <p>ご通報者に関する情報やご通報内容は、バリュエンスグループの規程に則り厳正に管理し、ご通報内容の事実確認・調査および是正措置などの実施以外の用途で、ご通報者の同意を得ずに他に開示することはありません（法令などにより開示を求められる場合を除きます）。</p>
+              </div>
+            </div>
+
+            <!-- intro文（本家: 同意欄の直前） -->
+            <p class="leading-[2] text-val-muted">
+              お問い合わせの際には<a href="https://www.valuence.inc/explanatory-matter/" target="_blank" rel="noopener" class="text-val-green underline">個人情報の取り扱いについて</a>をお読みいただき、予め同意の上、お問い合わせください。
+            </p>
 
             <label class="flex items-start gap-3 text-sm text-val-black transition-opacity hover:opacity-90">
               <input v-model="form.agree" type="checkbox" class="mt-1 h-4 w-4 accent-val-green" />
               <span>個人情報の取り扱いについて同意する。<span>*</span></span>
             </label>
 
-            <!-- 送信ボタン: 薄灰ピル（本家実測 rgb(226,226,226)+1px rgb(89,87,87)） -->
+            <!-- 送信ボタン: 薄灰ピル（本家実測 rgb(226,226,226)+1px rgb(89,87,87) / 257×45） -->
             <button
               type="submit"
               :disabled="!isValid"
-              class="btn-pill h-[50px] w-[220px] border border-[rgb(89,87,87)] bg-[rgb(226,226,226)] text-val-black transition-opacity hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-40"
+              class="btn-pill h-[45px] w-[257px] border border-[rgb(89,87,87)] bg-[rgb(226,226,226)] text-val-black transition-opacity hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-40"
             >
               確認する
             </button>
           </form>
-
-          <!-- 注意事項（本家実測） -->
-          <div class="mt-20 border-t border-black/10 pt-10">
-            <h2 class="text-[20px] font-bold text-val-black">注意事項</h2>
-            <div class="mt-5 space-y-4 text-[13px] leading-[1.9] text-val-muted">
-              <p>個人的なトラブルによるもの、誹謗・中傷や嫌がらせに該当するもの、バリュエンスグループに無関係な事項、各種サービスの宣伝・勧誘、具体的根拠に乏しいものなどでの通報はご遠慮ください。</p>
-              <p>上記に該当すると判断した場合には、バリュエンスグループとして対応を行わず、ご通報いただいた内容に関する受領についてのご返信も行いませんので、その旨をご承知おきください。</p>
-              <p>特にご希望があれば匿名でのご相談・ご通報もお受けいたしますが、その場合には、十分な事実確認・調査を行うことができない可能性があるとともに、是正措置にも限界があること、更には、調査結果や再発防止策などのご回答が行えないことなどをご承知おきください。</p>
-              <p>ご通報者に関する情報やご通報内容は、バリュエンスグループの規程に則り厳正に管理し、ご通報内容の事実確認・調査および是正措置などの実施以外の用途で、ご通報者の同意を得ずに他に開示することはありません（法令などにより開示を求められる場合を除きます）。</p>
-            </div>
-          </div>
         </div>
       </div>
     </section>
