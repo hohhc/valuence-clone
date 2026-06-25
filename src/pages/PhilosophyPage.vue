@@ -61,9 +61,9 @@ const vdmLayers = ['Earth', 'Local', 'Community', 'Family', 'Human']
 // Value Mind — 行動指針（写真＋英語キャプション＋For X／日本語バリュー）
 const valueMind = [
   { en: 'Society', ja: '豊かさを、繋げよう。', caption: 'Weave the strands of prosperity\nthroughout the world.', img: 'img_54.jpg', aspect: '553 / 428' },
-  { en: 'Business', ja: 'プロの、誇りを。', caption: 'Take pride in being\na true professional.', img: 'img_53.jpg', aspect: '464 / 648' },
-  { en: 'Progress', ja: '変化を、進化に。', caption: 'Advance forward\nwith curiosity.', img: 'img_52.jpg', aspect: '359 / 385' },
-  { en: 'Team', ja: '思いやる、共に創る。', caption: 'There all is to\ndesign collectively.', img: 'img_51.jpg', aspect: '417 / 345' },
+  { en: 'Business', ja: 'プロの、誇りを。', caption: 'Be professional.', img: 'img_53.jpg', aspect: '464 / 648' },
+  { en: 'Progress', ja: '変化を、進化に。', caption: 'Advance forward with adaptability.', img: 'img_52.jpg', aspect: '359 / 385' },
+  { en: 'Team', ja: '思いやる、共に創る。', caption: 'Think of others, design coherently.', img: 'img_51.jpg', aspect: '417 / 345' },
   { en: 'Me', ja: '好きを、究めよ。', caption: 'Pursue your\ntrue purpose.', img: 'img_50.jpg', aspect: '553 / 381' },
 ]
 </script>
@@ -157,7 +157,12 @@ const valueMind = [
               <h3 class="text-[16px] font-semibold">{{ p.en }}</h3>
             </div>
             <h2 class="mt-6 text-[12px] font-medium text-[#3ca96c]">{{ p.sub }}</h2>
-            <h3 class="mt-3 whitespace-pre-line text-[24px] font-medium leading-[1.5] text-val-black md:text-[28px]">{{ p.title }}</h3>
+            <h3
+              data-pillar-title
+              :data-pillar-en="p.en"
+              class="mt-3 whitespace-pre-line text-[24px] font-medium leading-[1.5] text-val-black"
+              :class="p.en === 'Purpose' ? 'md:text-[28px]' : ''"
+            >{{ p.title }}</h3>
             <p v-if="p.body" data-pillar-body class="mt-6 max-w-[520px] whitespace-pre-line text-[14px] leading-[2] text-val-muted">{{ p.body }}</p>
           </div>
         </div>
@@ -235,10 +240,10 @@ const valueMind = [
             class="relative w-full overflow-hidden rounded-sm bg-[#231815] bg-cover bg-center"
             :style="{ aspectRatio: m.aspect, backgroundImage: `url(${asset(m.img)})` }"
           >
-            <p class="absolute inset-0 flex items-center justify-center whitespace-pre-line px-6 text-center text-[14px] font-medium leading-[1.5] text-white">{{ m.caption }}</p>
+            <p data-vm-caption class="absolute inset-0 flex items-center justify-center whitespace-pre-line px-6 text-center text-[18px] font-medium leading-[1.5] text-white">{{ m.caption }}</p>
           </div>
-          <p class="mt-4 text-[10px] font-normal text-val-green">For {{ m.en }}</p>
-          <h2 class="mt-1 text-[14px] font-bold text-val-black">{{ m.ja }}</h2>
+          <p data-vm-for class="mt-4 text-[14px] font-medium text-[#3ea169]">For {{ m.en }}</p>
+          <h2 data-vm-value class="mt-1 text-[20px] font-normal text-val-black">{{ m.ja }}</h2>
         </div>
       </div>
 
