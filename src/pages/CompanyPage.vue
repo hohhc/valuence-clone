@@ -82,8 +82,8 @@ const close = () => (selected.value = null)
       </div>
     </section>
 
-    <!-- 企業内アンカーナビ（menuSection / sticky） -->
-    <nav class="sticky top-[72px] z-30 border-y border-black/10 bg-white/90 backdrop-blur">
+    <!-- 企業内アンカーナビ（menuSection / 本家は静的・非sticky） -->
+    <nav data-anchor-nav class="border-y border-black/10 bg-white">
       <div class="container-val flex flex-wrap gap-x-7 gap-y-2 py-4 text-[12px] text-val-gray">
         <a v-for="n in COMPANY_NAV" :key="n.href" :href="n.href" class="lk-underline transition-colors hover:text-val-green">{{ n.label }}</a>
       </div>
@@ -185,7 +185,7 @@ const close = () => (selected.value = null)
               <span class="absolute left-4 top-2 z-10 h-3 w-3 -translate-x-1/2 rounded-full bg-val-green md:left-1/2" aria-hidden="true" />
               <!-- 年＋月別エントリ（偶数=右 / 奇数=左 交互） -->
               <div :class="i % 2 === 0 ? 'md:pl-12' : 'md:pr-12 md:text-right'">
-                <h2 class="text-[32px] font-bold leading-none text-val-black md:text-[48px]">{{ entry.year }}</h2>
+                <h2 data-history-year class="text-[30px] font-bold leading-none text-val-black">{{ entry.year }}</h2>
                 <dl class="mt-5 space-y-5">
                   <div v-for="(m, mi) in entry.months" :key="mi" data-history-month>
                     <dt v-if="m.month" class="text-[15px] font-bold text-val-black">{{ m.month }}</dt>
@@ -251,14 +251,14 @@ const close = () => (selected.value = null)
                 </ul>
               </div>
 
-              <!-- 拠点（Google Maps） -->
-              <div class="mt-10 grid gap-8 md:grid-cols-2">
+              <!-- 拠点（Google Maps）本家準拠: 全幅1列・縦積み・ワイド比率(704×328) -->
+              <div data-office-maps class="mt-10 space-y-[52px]">
                 <div v-for="o in g.offices" :key="o.name">
-                  <h3 class="text-[18px] font-medium text-val-black">{{ o.name }}</h3>
+                  <h3 class="text-[22px] font-medium text-val-black">{{ o.name }}</h3>
                   <p class="mt-1 text-sm leading-relaxed text-val-muted">{{ o.address }}</p>
                   <iframe
                     :src="o.map"
-                    class="mt-3 aspect-[4/3] w-full rounded-sm border-0"
+                    class="mt-3 aspect-[704/328] w-full rounded-sm border-0"
                     loading="lazy"
                     referrerpolicy="no-referrer-when-downgrade"
                     :title="`${g.name} ${o.name} 地図`"

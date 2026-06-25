@@ -49,6 +49,31 @@ describe('Company — S8 完全再現（実データ）', () => {
     expect(g1.find('a[href*="company_1"]').exists()).toBe(true)
   })
 
+  it('アンカーナビは本家準拠で非sticky', () => {
+    const w = mount(CompanyPage, opts)
+    const nav = w.find('[data-anchor-nav]')
+    expect(nav.exists()).toBe(true)
+    expect(nav.classes()).not.toContain('sticky')
+  })
+
+  it('拠点マップは本家準拠で1列縦積み・ワイド比率（2列gridにしない／4:3にしない）', () => {
+    const w = mount(CompanyPage, opts)
+    const maps = w.find('[data-office-maps]')
+    expect(maps.exists()).toBe(true)
+    expect(maps.classes().some((c) => /grid-cols-2/.test(c))).toBe(false)
+    const iframe = maps.find('iframe')
+    expect(iframe.exists()).toBe(true)
+    expect(iframe.classes().some((c) => /aspect-\[4\/3\]/.test(c))).toBe(false)
+  })
+
+  it('沿革の年号は本家準拠で30px（48pxにしない）', () => {
+    const w = mount(CompanyPage, opts)
+    const year = w.find('[data-history-year]')
+    expect(year.exists()).toBe(true)
+    expect(year.classes().some((c) => /text-\[48px\]/.test(c))).toBe(false)
+    expect(year.classes().some((c) => /text-\[30px\]/.test(c))).toBe(true)
+  })
+
   it('アンカー対象セクション #holding/#globalAction/#vin/#group_01 が存在', () => {
     const w = mount(CompanyPage, opts)
     for (const id of ['#holding', '#globalAction', '#vin', '#group_01']) {
