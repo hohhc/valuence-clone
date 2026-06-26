@@ -24,14 +24,29 @@ describe('News — 本家忠実化', () => {
     expect(w.find('header').text()).not.toContain('新着情報')
   })
 
-  it('記事は本家どおり横に3列の縦カードグリッド', () => {
+  it('既定(News ピックアップ)はカテゴリ別の横スクロールカルーセル（3列グリッドでない）', () => {
     const w = mount(NewsPage, opts)
+    // プレスリリース/お知らせ/メディア掲載 の3カテゴリ別セクション
+    const sections = w.findAll('[data-news-pickup]')
+    expect(sections.length).toBe(3)
+    // 各セクションは横スクロール行（flex + overflow-x-auto）
+    const row = sections[0].find('[data-pickup-row]')
+    expect(row.classes()).toContain('flex')
+    expect(row.classes()).toContain('overflow-x-auto')
+    // 既定では3列グリッドを描画しない
+    expect(w.find('[data-news-grid]').exists()).toBe(false)
+  })
+
+  it('カテゴリをクリックすると本家どおり横3列の縦カードグリッドに切替わる', async () => {
+    const w = mount(NewsPage, opts)
+    const btn = w.findAll('aside button').find((b) => b.text() === 'プレスリリース')
+    expect(btn).toBeTruthy()
+    await btn!.trigger('click')
     const grid = w.find('[data-news-grid]')
-    // 横に3列（lg:grid-cols-3）
+    expect(grid.exists()).toBe(true)
     expect(grid.classes()).toContain('lg:grid-cols-3')
-    // カードは縦積み（横並び flex 行ではない）
-    const card = w.find('[data-news-card]')
-    expect(card.classes()).not.toContain('flex')
+    // グリッド時はピックアップを描画しない
+    expect(w.findAll('[data-news-pickup]').length).toBe(0)
   })
 
   it('サムネは 3:2(aspect-square にしない)、タイトルは 500、件数ヘッダ無し', () => {
@@ -64,8 +79,11 @@ describe('News — 本家忠実化', () => {
     expect(w.html()).toContain('/assets/v/news/')
   })
 
-  it('ページネーション: 1ページ最大30件、Nextで次ページ', async () => {
+  it('ページネーション(グリッド時): 1ページ最大30件、Nextで次ページ', async () => {
     const w = mount(NewsPage, opts)
+    // グリッドへ切替（All）
+    const all = w.findAll('aside button').find((b) => b.text() === 'All')
+    await all!.trigger('click')
     const cards = w.findAll('[data-news-card]')
     expect(cards.length).toBeLessThanOrEqual(30)
     const next = w.find('[data-news-next]')
