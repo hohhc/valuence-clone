@@ -58,10 +58,10 @@ const excerpt = (url: string) => NEWS_EXCERPTS[url] || ''
           </div>
         </aside>
 
-        <!-- main: 本家どおり3列カードグリッド（実記事・実サムネ・実リンク・抜粋） -->
+        <!-- main: 横並び行リスト（サムネ左 + テキスト右） -->
         <div class="min-w-0">
           <p v-if="!feed.length" class="text-[14px] text-val-gray">該当する記事がありません。</p>
-          <div data-news-grid class="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-3">
+          <div data-news-grid class="flex flex-col divide-y divide-black/10 border-t border-black/10">
             <a
               v-for="a in paged"
               :key="a.url"
@@ -69,18 +69,20 @@ const excerpt = (url: string) => NEWS_EXCERPTS[url] || ''
               :href="ORIGIN + a.url"
               target="_blank"
               rel="noopener"
-              class="group block"
+              class="group flex items-start gap-5 py-6 sm:gap-7"
             >
-              <div class="reveal-img aspect-[3/2] w-full overflow-hidden rounded-sm bg-[#eee]" v-reveal>
+              <div class="reveal-img aspect-[3/2] w-[160px] shrink-0 overflow-hidden rounded-sm bg-[#eee] sm:w-[220px]" v-reveal>
                 <div class="h-full w-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105" :style="{ backgroundImage: `url(${asset(a.thumb)})` }" />
               </div>
-              <div class="mt-3 flex items-center gap-3">
-                <span class="inline-block bg-val-black px-2 py-0.5 text-[10px] tracking-wide text-white">{{ a.category }}</span>
-                <time class="text-[12px] text-val-gray tabular-nums">{{ a.date }}</time>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-3">
+                  <span class="inline-block bg-val-black px-2 py-0.5 text-[10px] tracking-wide text-white">{{ a.category }}</span>
+                  <time class="text-[12px] text-val-gray tabular-nums">{{ a.date }}</time>
+                </div>
+                <h2 class="mt-2 line-clamp-2 text-[15px] font-medium leading-[1.6] text-val-black transition-colors group-hover:text-val-green">{{ a.title }}</h2>
+                <p v-if="excerpt(a.url)" data-news-excerpt class="mt-2 line-clamp-2 text-[12px] leading-[1.7] text-val-gray">{{ excerpt(a.url) }}</p>
+                <p v-if="a.tags.length" class="mt-2 text-[12px] leading-[1.6] text-val-gray">{{ a.tags.join('　') }}</p>
               </div>
-              <h2 class="mt-2 line-clamp-3 text-[14px] font-medium leading-[1.5] text-val-black transition-colors group-hover:text-val-green">{{ a.title }}</h2>
-              <p v-if="excerpt(a.url)" data-news-excerpt class="mt-2 line-clamp-3 text-[12px] leading-[1.7] text-val-gray">{{ excerpt(a.url) }}</p>
-              <p v-if="a.tags.length" class="mt-2 text-[12px] leading-[1.6] text-val-gray">{{ a.tags.join('　') }}</p>
             </a>
           </div>
 
