@@ -2,8 +2,37 @@
 import { computed } from 'vue'
 import SplitReveal from '../components/ui/SplitReveal.vue'
 import ArrowLink from '../components/ui/ArrowLink.vue'
+import SusOverlapPair from '../components/sections/SusOverlapPair.vue'
 import { asset } from '../data/assets'
 import { SUB_NAV as subNav, INDICATOR_ROWS, STAKEHOLDER_ROWS, POLICY_GROUPS as policies } from '../data/sustainability'
+
+// 段違い2枚重ね写真コラージュの本家実測座標（container 幅 1140 基準・%）。
+const OVERLAP = {
+  intro: {
+    aspect: '1140/606',
+    back: { src: 'img_59.webp', left: '30.1%', top: '0%', width: '59.8%', ratio: '682/471' },
+    front: { src: 'img_60.webp', left: '10.1%', top: '57.1%', width: '34.2%', ratio: '390/260' },
+  },
+  materiality: {
+    aspect: '1140/531',
+    back: { src: 'img_31.webp', left: '53.4%', top: '0%', width: '46.6%', ratio: '1/1' },
+    front: { src: 'img_30.webp', left: '19.8%', top: '24.1%', width: '31.9%', ratio: '1/1' },
+  },
+  esgTop: {
+    aspect: '1140/524',
+    back: { src: 'img_61.webp', left: '40.2%', top: '29%', width: '48.9%', ratio: '558/372' },
+    front: { src: 'img_62.webp', left: '17%', top: '0%', width: '31.9%', ratio: '364/237' },
+  },
+} as const
+
+// 価値創造ストーリー: 5イラストを本家実測の五角頂点に配置（container 1140 / 高さ1103 基準の center %）。
+const VCS_ILLUST = [
+  { no: '1', label: 'Input', illust: 'vcs-illust_01.webp', cx: '53%', cy: '13.9%', w: '29.7%' },
+  { no: '2', label: 'Business activities', illust: 'vcs-illust_02.webp', cx: '89.6%', cy: '41.3%', w: '23.5%' },
+  { no: '3', label: 'Output', illust: 'vcs-illust_03.webp', cx: '76.3%', cy: '85.8%', w: '27.4%' },
+  { no: '4', label: 'Outcome', illust: 'vcs-illust_04.webp', cx: '28.5%', cy: '85.4%', w: '24.8%' },
+  { no: '5', label: 'Circular Design for the Earth and Us', illust: 'vcs-illust_05.webp', cx: '14.6%', cy: '43.4%', w: '31.8%' },
+]
 
 // 指標テーブル: 重点テーマ／マテリアリティ列を rowspan で結合（本家どおり）。
 // themeRowspan/matRowspan が 0 の行はそのセルを描画しない。
@@ -90,15 +119,6 @@ const MM_LEGEND = [
   { th: 't', label: '地球・社会にとって誠実な事業運営' },
 ]
 
-// 価値創造ストーリーの円環（5ステージを五角配置・本家band実測）
-const vcsSteps = [
-  { no: '1', label: 'Input', illust: 'vcs-illust_01.webp', top: '4%', left: '50%' },
-  { no: '2', label: 'Business activities', illust: 'vcs-illust_02.webp', top: '36%', left: '85%' },
-  { no: '3', label: 'Output', illust: 'vcs-illust_03.webp', top: '87%', left: '76%' },
-  { no: '4', label: 'Outcome', illust: 'vcs-illust_04.webp', top: '87%', left: '24%' },
-  { no: '5', label: 'Circular Design for the Earth and Us', illust: 'vcs-illust_05.webp', top: '36%', left: '15%' },
-]
-
 // E / S / G フルバナー（実データ）
 const esg = [
   { en: 'Environment', kv: 'kv_30.webp', body: 'バリュエンスグループは循環型経済への移行、気候変動の抑制、自然との共生を環境課題と認識し、環境基本方針を定めました。さらに、リユースによる環境フットプリントの削減貢献量を可視化した「Resale Impact」の開発や国内外イニシアチブへの加盟、2030年までのカーボンニュートラル実現に向けた活動など、脱炭素と環境負荷の低減に取り組んでいます。', mb: 'u-mb8' },
@@ -172,38 +192,29 @@ const community = [
       </div>
     </section>
 
-    <!-- SUSTAINABILITY AT VALUENCE -->
+    <!-- SUSTAINABILITY AT VALUENCE（本家: 段違い2枚重ね写真 → 見出し・本文） -->
     <section class="bg-white pt-[160px]">
-      <div class="container-val grid items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
-        <div class="relative">
-          <div class="reveal-img aspect-[682/471] w-full overflow-hidden" v-reveal>
-            <img :src="asset('img_59.webp')" alt="" class="h-full w-full object-cover" />
-          </div>
-        </div>
-        <div>
+      <div class="container-val">
+        <SusOverlapPair :aspect="OVERLAP.intro.aspect" :back="OVERLAP.intro.back" :front="OVERLAP.intro.front" />
+        <div class="mt-12">
           <h3 class="text-[40px] font-bold leading-[40px] text-val-black"><SplitReveal text="Sustainability at Valuence" /></h3>
           <h2 class="mt-3 text-[18px] font-medium leading-[1.57] text-val-black">バリュエンスのサステナビリティ​</h2>
-          <p class="mt-6 leading-[2] text-val-muted">
+          <p class="mt-6 max-w-[820px] leading-[2] text-val-muted">
             「リユース」は循環型社会における主要な取り組みの一つであり、当社の中核をなすリユース事業をグローバルに展開していくことが、持続可能な社会の実現につながると考えています。さらにESG課題に積極的に取り組み、すべてのステークホルダーが本当に必要なものを絞り込むことで、当社のミッションである「大切なことにフォーカスして生きる人を増やす」ことができる世界の実現を目指していきます。
           </p>
         </div>
       </div>
     </section>
 
-    <!-- MESSAGE -->
+    <!-- MESSAGE（本家=テキストのみ・画像なし） -->
     <section id="message" class="bg-white pt-[120px]">
-      <div class="container-val grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
-        <div>
-          <h3 class="text-[40px] font-bold leading-[40px] text-val-black"><SplitReveal text="Message" /></h3>
-          <p class="mt-8 leading-[2] text-val-muted">
-            私たちは、誰かの不要なモノを、誰かの必要なモノへとつないでいく、リユースをコア事業に、さまざまな社会課題の解決に挑んでいます。物質的な豊かさだけではなく、人間一人ひとりの生き方の豊かさを追求する、「大切なことにフォーカスして生きる」こと。そして、人と地球がともに豊かに、幸せになりつづける、循環型の事業活動をデザインすることが、これからの世界の幸せに繋がると考えています。
-          </p>
-          <p class="mt-10 text-[12px] leading-[1.8] text-val-gray">バリュエンスホールディングス株式会社<br />代表取締役</p>
-          <p class="mt-1 text-[20px] font-bold text-val-black">嵜本 晋輔</p>
-        </div>
-        <div class="reveal-img aspect-[390/260] w-full overflow-hidden" v-reveal>
-          <img :src="asset('img_60.webp')" alt="" class="h-full w-full object-cover" />
-        </div>
+      <div class="container-val max-w-[820px]">
+        <h3 class="text-[40px] font-bold leading-[40px] text-val-black"><SplitReveal text="Message" /></h3>
+        <p class="mt-8 leading-[2] text-val-muted">
+          私たちは、誰かの不要なモノを、誰かの必要なモノへとつないでいく、リユースをコア事業に、さまざまな社会課題の解決に挑んでいます。物質的な豊かさだけではなく、人間一人ひとりの生き方の豊かさを追求する、「大切なことにフォーカスして生きる」こと。そして、人と地球がともに豊かに、幸せになりつづける、循環型の事業活動をデザインすることが、これからの世界の幸せに繋がると考えています。
+        </p>
+        <p class="mt-10 text-[12px] leading-[1.8] text-val-gray">バリュエンスホールディングス株式会社<br />代表取締役</p>
+        <p class="mt-1 text-[20px] font-bold text-val-black">嵜本 晋輔</p>
       </div>
     </section>
 
@@ -216,19 +227,21 @@ const community = [
           バリュエンスグループは、2030年の目指す姿「Circular Design Company」の実現に向け、新中期経営計画「To the Next Stage : For 2030 Revival Vision」を策定しました。また、本計画の策定にあたりマテリアリティを見直し、新たにバリュエンスグループが取り組むべき4つの重点テーマと指標・目標を設定しました。
         </p>
 
-        <!-- ピラミッド: Purpose → Mission → 4テーマ -->
-        <div class="mx-auto mt-16 max-w-[640px] text-center">
-          <div class="rounded-[200px] border border-val-green/40 px-8 py-6">
+        <!-- ピラミッド: Purpose →(縦線+矢印)→ Mission →(縦線+矢印)→ 図（本家どおり kt-line + kt-arrow） -->
+        <div class="mx-auto mt-16 flex max-w-[640px] flex-col items-center text-center">
+          <div class="w-full rounded-[200px] border border-val-green/40 px-8 py-6">
             <p class="text-[13px] font-medium text-val-green">Purpose</p>
             <p class="mt-1 text-[20px] font-bold text-val-black">「Circular Design for the Earth and Us」の実現</p>
           </div>
-          <img :src="asset('kt-arrow_01.svg')" alt="" class="mx-auto my-4 h-12 w-12" />
-          <div class="rounded-[200px] border border-val-green/40 px-8 py-6">
+          <img :src="asset('kt-line_01.svg')" alt="" class="h-[67px] w-[14px]" />
+          <img :src="asset('kt-arrow_01.svg')" alt="" class="-mt-1 h-[57px] w-[57px]" />
+          <div class="mt-2 w-full rounded-[200px] border border-val-green/40 px-8 py-6">
             <p class="text-[13px] font-medium text-val-green">Mission</p>
             <p class="mt-1 text-[20px] font-bold text-val-black">「大切なことにフォーカスする人を増やす」の達成</p>
           </div>
-          <img :src="asset('kt-arrow_01.svg')" alt="" class="mx-auto my-4 h-12 w-12" />
-          <img :src="asset('kt-img_01.png')" alt="" class="mx-auto w-full max-w-[559px]" />
+          <img :src="asset('kt-line_01.svg')" alt="" class="h-[67px] w-[14px]" />
+          <img :src="asset('kt-arrow_01.svg')" alt="" class="-mt-1 h-[57px] w-[57px]" />
+          <img :src="asset('kt-img_01.png')" alt="" class="mt-2 w-full max-w-[559px]" />
         </div>
 
         <!-- 4テーマ詳細 -->
@@ -245,10 +258,8 @@ const community = [
     <!-- MATERIALITY AND ITS PROCESS OF IDENTIFICATION -->
     <section id="materialityProcess" class="bg-white pt-[200px]">
       <div class="container-val">
-        <!-- 本家: 533×533正方形画像を右寄せ → その下に全幅・左寄せ見出し（エディトリアル構成） -->
-        <div class="reveal-img ml-auto aspect-square w-full max-w-[533px] overflow-hidden" v-reveal>
-          <img :src="asset('img_31.webp')" alt="" class="h-full w-full object-cover" />
-        </div>
+        <!-- 本家: 段違い2枚重ね正方形写真（img_30 手前 + img_31 奥） → 全幅・左寄せ見出し -->
+        <SusOverlapPair :aspect="OVERLAP.materiality.aspect" :back="OVERLAP.materiality.back" :front="OVERLAP.materiality.front" />
         <div class="mt-8">
           <h3 class="text-[32px] font-bold leading-[32px] text-val-black"><SplitReveal text="Materiality and its Process of Identification" /></h3>
           <h2 class="mt-3 text-[14px] font-medium leading-[22px] text-val-black">マテリアリティ特定のプロセス</h2>
@@ -372,25 +383,17 @@ const community = [
       </div>
     </section>
 
-    <!-- VALUE CREATION STORY（円環フロー: Input→Business→Output→Outcome→Circular） -->
+    <!-- VALUE CREATION STORY（本家: vcs-arrow リング画像 + 五角頂点に大イラスト） -->
     <section id="vcs" class="bg-white pt-[200px]">
       <div class="container-val">
-        <div class="relative mx-auto aspect-square w-full max-w-[760px]">
-          <!-- 本家: 5イラストをソリッドな緑の方向矢印で循環連結（破線ではなく実線＋矢印頭） -->
-          <svg class="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-            <defs>
-              <marker id="vcs-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto">
-                <path d="M0,0 L10,5 L0,10 z" fill="#3ca96c" />
-              </marker>
-            </defs>
-            <g stroke="#3ca96c" stroke-width="0.9" stroke-linecap="round" marker-end="url(#vcs-arrow)">
-              <line x1="60.8" y1="20.4" x2="75.9" y2="32.2" />
-              <line x1="82.1" y1="53.2" x2="76.6" y2="71.7" />
-              <line x1="59.2" y1="84" x2="39.9" y2="84" />
-              <line x1="23.1" y1="70.8" x2="17.6" y2="52.3" />
-              <line x1="24.8" y1="31.6" x2="39.9" y2="19.8" />
-            </g>
-          </svg>
+        <div class="relative mx-auto aspect-[1140/1103] w-full max-w-[1140px]">
+          <!-- 中央のペンタゴン方向矢印リング（本家 vcs-arrow.webp） -->
+          <img
+            :src="asset('vcs-arrow.webp')"
+            alt=""
+            aria-hidden="true"
+            class="pointer-events-none absolute left-1/2 top-1/2 w-full -translate-x-1/2 -translate-y-1/2"
+          />
 
           <!-- 中心タイトル -->
           <div class="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 text-center">
@@ -398,16 +401,16 @@ const community = [
             <h2 class="mt-2 text-[16px] font-medium text-val-black md:text-[18px]">価値創造ストーリー</h2>
           </div>
 
-          <!-- 5ステージ -->
+          <!-- 5イラスト（実測五角頂点・center 配置） -->
           <div
-            v-for="v in vcsSteps"
+            v-for="v in VCS_ILLUST"
             :key="v.no"
-            class="absolute flex w-[92px] -translate-x-1/2 -translate-y-1/2 flex-col items-center text-center md:w-[160px]"
-            :style="{ top: v.top, left: v.left }"
+            class="absolute z-10 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center text-center"
+            :style="{ left: v.cx, top: v.cy, width: v.w }"
           >
-            <img :src="asset(v.illust)" :alt="v.label" loading="lazy" class="h-[78px] w-[78px] object-contain md:h-[108px] md:w-[108px]" />
-            <span class="mt-2 flex h-7 w-7 items-center justify-center rounded-full bg-val-green text-[12px] font-bold text-white">{{ v.no }}</span>
-            <span class="mt-1 text-[13px] font-medium leading-tight text-val-green">{{ v.label }}</span>
+            <img :src="asset(v.illust)" :alt="v.label" loading="lazy" class="w-full object-contain" />
+            <span class="mt-1 flex h-7 w-7 items-center justify-center rounded-full bg-val-green text-[12px] font-bold text-white">{{ v.no }}</span>
+            <span class="mt-1 max-w-[160px] text-[13px] font-medium leading-tight text-val-green">{{ v.label }}</span>
           </div>
         </div>
       </div>
@@ -421,6 +424,11 @@ const community = [
         <p class="mt-8 max-w-4xl leading-[2] text-val-muted">
           バリュエンスグループは、一人ひとりの人生の選択肢が広がる価値を創出し、物質的価値の循環とともに心の豊かさが波及していく社会の実現を目指しています。しかし、これは私たちだけで実現できるものではありません。自社の利益を追求するだけでなく、多様なステークホルダーの皆さまと協働することではじめて実現できるものだと認識しています。こうした考えのもと、皆様の声を事業活動に反映させる体制を整え、各ステークホルダーの皆さまに対し、誠実さと透明性のあるエンゲージメントを実施してまいります。
         </p>
+
+        <!-- ステークホルダー関係図（本家 stakeholder-engagement_01: Valuence 中心のハブ＆スポーク） -->
+        <div class="reveal-img mt-12 flex justify-center" v-reveal>
+          <img :src="asset('stakeholder-engagement_01.webp')" alt="ステークホルダーエンゲージメント関係図" loading="lazy" class="w-full max-w-[766px]" />
+        </div>
 
         <!-- ステークホルダー・エンゲージメント表（8ステークホルダー） -->
         <div class="mt-10 w-full overflow-x-auto">
@@ -454,8 +462,8 @@ const community = [
         </p>
 
         <h3 class="mt-12 text-[18px] font-medium leading-[18px] text-val-black">イニシアチブ</h3>
-        <div class="mt-6 grid grid-cols-2 gap-6 md:grid-cols-4">
-          <a v-for="i in initiatives" :key="i.name" :href="i.href" target="_blank" rel="noopener" data-sus-initiative class="group block text-center">
+        <div class="mt-6 flex flex-wrap gap-6">
+          <a v-for="i in initiatives" :key="i.name" :href="i.href" target="_blank" rel="noopener" data-sus-initiative class="group block w-[calc(50%-12px)] max-w-[219px] text-center sm:w-[219px]">
             <div class="reveal-img aspect-[219/250] w-full overflow-hidden bg-[#f7f7f5] transition-opacity group-hover:opacity-80" v-reveal>
               <img :src="asset(i.img)" :alt="i.name" class="h-full w-full object-contain" />
             </div>
@@ -464,8 +472,8 @@ const community = [
         </div>
 
         <h3 class="mt-12 text-[18px] font-medium leading-[18px] text-val-black">外部評価</h3>
-        <div class="mt-6 grid grid-cols-2 gap-6 md:grid-cols-3">
-          <div v-for="e in evaluations" :key="e.name" class="text-center">
+        <div class="mt-6 flex flex-wrap gap-6">
+          <div v-for="e in evaluations" :key="e.name" class="w-[calc(50%-12px)] max-w-[219px] text-center sm:w-[219px]">
             <div class="reveal-img aspect-[219/250] w-full overflow-hidden bg-[#f7f7f5]" v-reveal>
               <img :src="asset(e.img)" :alt="e.name" class="h-full w-full object-contain" />
             </div>
@@ -555,8 +563,10 @@ const community = [
     </section>
 
     <!-- ESG DATA -->
-    <section id="esgData" class="esgDataSec bg-white py-[150px]">
+    <section id="esgData" class="esgDataSec bg-white pb-[150px] pt-[120px]">
       <div class="container-val">
+        <!-- 本家: 見出し直前に段違い2枚重ね写真（img_62 手前 + img_61 奥） -->
+        <SusOverlapPair class="mb-[100px]" :aspect="OVERLAP.esgTop.aspect" :back="OVERLAP.esgTop.back" :front="OVERLAP.esgTop.front" />
         <h2 class="text-[32px] font-bold leading-none text-val-black"><SplitReveal text="ESG Data" /></h2>
         <p class="mt-6 leading-[2] text-val-muted">
           バリュエンスグループの事業活動における主な<br class="hidden md:block" />ESG（環境・社会・ガバナンス）データを一覧で開示しています。

@@ -67,3 +67,51 @@ describe('Sustainability — S7 完全再現（実データ）', () => {
     expect(text).toContain('行動規範')
   })
 })
+
+describe('Sustainability — 本家忠実化（画像レイアウト 2026-06）', () => {
+  const render = () => mount(SustainabilityPage, opts)
+
+  it('intro/materiality/esg-top に重なり2枚組(OverlapPair)が3組ある', () => {
+    const w = render()
+    expect(w.findAll('[data-overlap-pair]').length).toBe(3)
+    const html = w.html()
+    for (const n of ['img_59', 'img_60', 'img_31', 'img_30', 'img_61', 'img_62']) {
+      expect(html).toContain(n)
+    }
+  })
+
+  it('Message セクションは画像を持たない（本家=テキストのみ）', () => {
+    const msg = render().find('#message')
+    expect(msg.exists()).toBe(true)
+    expect(msg.findAll('img').length).toBe(0)
+  })
+
+  it('ステークホルダーエンゲージメントは関係図(stakeholder-engagement_01)を表の上に描画', () => {
+    const sec = render().find('#stakeholderEngagement')
+    const html = sec.html()
+    expect(html).toContain('stakeholder-engagement_01')
+    expect(html.indexOf('stakeholder-engagement_01')).toBeLessThan(html.indexOf('<table'))
+  })
+
+  it('VCS は5イラスト + 中央リング(vcs-arrow画像)を持つ', () => {
+    const html = render().find('#vcs').html()
+    expect(html).toContain('vcs-arrow.webp')
+    for (const n of ['vcs-illust_01', 'vcs-illust_02', 'vcs-illust_03', 'vcs-illust_04', 'vcs-illust_05']) {
+      expect(html).toContain(n)
+    }
+  })
+
+  it('重点テーマのピラミッドに縦コネクタ線(kt-line)を持つ', () => {
+    expect(render().find('#keyThemes').html()).toContain('kt-line_01')
+  })
+
+  it('ESG Data 見出しの直前に重なり写真(img_61/img_62)がある', () => {
+    const sec = render().find('#esgData')
+    const html = sec.html()
+    expect(html).toContain('img_61')
+    expect(html).toContain('img_62')
+    // セクション内で 写真 → 見出し(h2) の順
+    expect(html.indexOf('img_61')).toBeLessThan(html.indexOf('<h2'))
+    expect(html.indexOf('img_62')).toBeLessThan(html.indexOf('<h2'))
+  })
+})
