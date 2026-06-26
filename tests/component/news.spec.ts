@@ -24,6 +24,20 @@ describe('News — 本家忠実化', () => {
     expect(w.find('header').text()).not.toContain('新着情報')
   })
 
+  it('記事は縦カードグリッドでなく横並び行（サムネ左+テキスト右）のリスト', () => {
+    const w = mount(NewsPage, opts)
+    const grid = w.find('[data-news-grid]')
+    // 3列グリッドではない
+    expect(grid.classes()).not.toContain('lg:grid-cols-3')
+    expect(grid.classes().some((c) => /grid-cols/.test(c))).toBe(false)
+    // カードは横並び flex 行
+    const card = w.find('[data-news-card]')
+    expect(card.classes()).toContain('flex')
+    // サムネは固定幅で縮まない（左）
+    const thumb = card.find('.reveal-img')
+    expect(thumb.classes()).toContain('shrink-0')
+  })
+
   it('サムネは 3:2(aspect-square にしない)、タイトルは 500、件数ヘッダ無し', () => {
     const w = mount(NewsPage, opts)
     const thumb = w.find('[data-news-card] .reveal-img')
