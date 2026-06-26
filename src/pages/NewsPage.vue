@@ -1,15 +1,31 @@
 <script setup lang="ts">
 import { ref, computed, watch } from 'vue'
-import { asset } from '../data/assets'
 import { NEWS_ITEMS, NEWS_CATEGORIES } from '../data/newsArchive'
 import { NEWS_EXCERPTS } from '../data/newsExcerpts'
 import SplitReveal from '../components/ui/SplitReveal.vue'
+import NewsCard from '../components/sections/NewsCard.vue'
 
-const ORIGIN = 'https://www.valuence.inc'
+// 本家どおり: 既定は News ピックアップ(カテゴリ別カルーセル)。カテゴリ/年を選ぶとグリッドへ。
+const mode = ref<'pickup' | 'grid'>('pickup')
 const activeCat = ref('All')
 const activeYear = ref('All')
 
 const archives = ['All', ...Array.from(new Set(NEWS_ITEMS.map((n) => n.date.slice(0, 4))))]
+
+// ピックアップ: 本家どおり3カテゴリを各横スクロールカルーセルで（最新10件）
+const PICKUP_CATEGORIES = ['プレスリリース', 'お知らせ', 'メディア掲載']
+const pickupSections = computed(() =>
+  PICKUP_CATEGORIES.map((cat) => ({ cat, items: NEWS_ITEMS.filter((n) => n.category === cat).slice(0, 10) })).filter((s) => s.items.length),
+)
+
+const selectCategory = (c: string) => {
+  activeCat.value = c
+  mode.value = 'grid'
+}
+const selectYear = (m: string) => {
+  activeYear.value = m
+  mode.value = 'grid'
+}
 
 // 本家どおり Category/年で絞り込んだ単一フィード
 const feed = computed(() => {
@@ -44,7 +60,7 @@ const excerpt = (url: string) => NEWS_EXCERPTS[url] || ''
             <h2 class="mb-4 text-[12px] font-bold tracking-[0.2em] text-val-black">Category</h2>
             <ul class="space-y-2">
               <li v-for="c in NEWS_CATEGORIES" :key="c">
-                <button class="text-[13px] transition-colors hover:text-val-green" :class="activeCat === c ? 'font-bold text-val-green' : 'text-val-black'" @click="activeCat = c">{{ c }}</button>
+                <button class="text-[13px] transition-colors hover:text-val-green" :class="mode === 'grid' && activeCat === c ? 'font-bold text-val-green' : 'text-val-black'" @click="selectCategory(c)">{{ c }}</button>
               </li>
             </ul>
           </div>
@@ -52,44 +68,44 @@ const excerpt = (url: string) => NEWS_EXCERPTS[url] || ''
             <h2 class="mb-4 text-[12px] font-bold tracking-[0.2em] text-val-black">Archive</h2>
             <ul class="space-y-2">
               <li v-for="m in archives" :key="m">
-                <button class="text-[13px] transition-colors hover:text-val-green" :class="activeYear === m ? 'font-bold text-val-green' : 'text-val-black'" @click="activeYear = m">{{ m }}</button>
+                <button class="text-[13px] transition-colors hover:text-val-green" :class="mode === 'grid' && activeYear === m ? 'font-bold text-val-green' : 'text-val-black'" @click="selectYear(m)">{{ m }}</button>
               </li>
             </ul>
           </div>
         </aside>
 
-        <!-- main: 本家どおり横に3列の縦カードグリッド（実記事・実サムネ・実リンク・抜粋） -->
         <div class="min-w-0">
-          <p v-if="!feed.length" class="text-[14px] text-val-gray">該当する記事がありません。</p>
-          <div data-news-grid class="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-3">
-            <a
-              v-for="a in paged"
-              :key="a.url"
-              data-news-card
-              :href="ORIGIN + a.url"
-              target="_blank"
-              rel="noopener"
-              class="group block"
-            >
-              <div class="reveal-img aspect-[3/2] w-full overflow-hidden rounded-sm bg-[#eee]" v-reveal>
-                <div class="h-full w-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105" :style="{ backgroundImage: `url(${asset(a.thumb)})` }" />
+          <!-- News ピックアップ（既定）: カテゴリ別の横スクロールカルーセル -->
+          <template v-if="mode === 'pickup'">
+            <section v-for="s in pickupSections" :key="s.cat" data-news-pickup class="mb-14 last:mb-0">
+              <div class="flex items-end justify-between">
+                <h2 class="text-[18px] font-bold leading-none text-val-black">{{ s.cat }}</h2>
+                <button class="group/vm text-[12px] font-medium text-val-black" @click="selectCategory(s.cat)">
+                  <span class="border-b border-val-black/70 pb-1 transition-colors group-hover/vm:border-val-green group-hover/vm:text-val-green">View More</span>
+                </button>
               </div>
-              <div class="mt-3 flex items-center gap-3">
-                <span class="inline-block bg-val-black px-2 py-0.5 text-[10px] tracking-wide text-white">{{ a.category }}</span>
-                <time class="text-[12px] text-val-gray tabular-nums">{{ a.date }}</time>
+              <div data-pickup-row class="no-scrollbar mt-6 flex gap-6 overflow-x-auto pb-4">
+                <div v-for="a in s.items" :key="a.url" class="w-[280px] shrink-0 sm:w-[300px]">
+                  <NewsCard :article="a" :excerpt="excerpt(a.url)" />
+                </div>
               </div>
-              <h2 class="mt-2 line-clamp-3 text-[14px] font-medium leading-[1.5] text-val-black transition-colors group-hover:text-val-green">{{ a.title }}</h2>
-              <p v-if="excerpt(a.url)" data-news-excerpt class="mt-2 line-clamp-3 text-[12px] leading-[1.7] text-val-gray">{{ excerpt(a.url) }}</p>
-              <p v-if="a.tags.length" class="mt-2 text-[12px] leading-[1.6] text-val-gray">{{ a.tags.join('　') }}</p>
-            </a>
-          </div>
+            </section>
+          </template>
 
-          <!-- ページネーション（本家: Next） -->
-          <div v-if="totalPages > 1" class="mt-14 flex items-center justify-center gap-8">
-            <button v-if="page > 1" class="text-[13px] tracking-wide text-val-black transition-colors hover:text-val-green" @click="page--">Prev</button>
-            <span class="text-[12px] text-val-gray tabular-nums">{{ page }} / {{ totalPages }}</span>
-            <button v-if="page < totalPages" data-news-next class="text-[13px] tracking-wide text-val-black transition-colors hover:text-val-green" @click="page++">Next</button>
-          </div>
+          <!-- カテゴリ/年で絞り込んだ横3列グリッド -->
+          <template v-else>
+            <p v-if="!feed.length" class="text-[14px] text-val-gray">該当する記事がありません。</p>
+            <div data-news-grid class="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-3">
+              <NewsCard v-for="a in paged" :key="a.url" :article="a" :excerpt="excerpt(a.url)" />
+            </div>
+
+            <!-- ページネーション（本家: Next） -->
+            <div v-if="totalPages > 1" class="mt-14 flex items-center justify-center gap-8">
+              <button v-if="page > 1" class="text-[13px] tracking-wide text-val-black transition-colors hover:text-val-green" @click="page--">Prev</button>
+              <span class="text-[12px] text-val-gray tabular-nums">{{ page }} / {{ totalPages }}</span>
+              <button v-if="page < totalPages" data-news-next class="text-[13px] tracking-wide text-val-black transition-colors hover:text-val-green" @click="page++">Next</button>
+            </div>
+          </template>
         </div>
       </div>
     </div>
