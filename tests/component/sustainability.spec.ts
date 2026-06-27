@@ -93,9 +93,11 @@ describe('Sustainability — 本家忠実化（画像レイアウト 2026-06）'
     expect(html.indexOf('stakeholder-engagement_01')).toBeLessThan(html.indexOf('<table'))
   })
 
-  it('VCS は5イラスト + 中央リング(vcs-arrow画像)を持つ', () => {
-    const html = render().find('#vcs').html()
-    expect(html).toContain('vcs-arrow.webp')
+  it('VCS は5イラスト + 矢印リング(vcs-arrow を5枚回転配置)を持つ', () => {
+    const vcs = render().find('#vcs')
+    const html = vcs.html()
+    // 矢印は1枚絵=1セグメント。本家どおり5枚を回転配置してリングを形成
+    expect(vcs.findAll('[data-vcs-arrow]').length).toBe(5)
     for (const n of ['vcs-illust_01', 'vcs-illust_02', 'vcs-illust_03', 'vcs-illust_04', 'vcs-illust_05']) {
       expect(html).toContain(n)
     }
