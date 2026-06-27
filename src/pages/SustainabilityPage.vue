@@ -25,6 +25,16 @@ const OVERLAP = {
   },
 } as const
 
+// 矢印リング: vcs-arrow.webp は1セグメント(1本の矢印)。本家どおり5枚を
+// 回転(実測: 親34.797° + 個別5/70/138/205/285°)+スケール違いで重ね、五角の循環リングを形成。
+const VCS_ARROWS = [
+  { rot: 39.8, w: '100%' },
+  { rot: 104.8, w: '86.7%' },
+  { rot: 172.8, w: '79.6%' },
+  { rot: 239.8, w: '97%' },
+  { rot: 319.8, w: '100%' },
+]
+
 // 価値創造ストーリー: 5イラストを本家実測の五角頂点に配置（container 1140 / 高さ1103 基準の center %）。
 const VCS_ILLUST = [
   { no: '1', label: 'Input', illust: 'vcs-illust_01.webp', cx: '53%', cy: '13.9%', w: '29.7%' },
@@ -387,12 +397,16 @@ const community = [
     <section id="vcs" class="bg-white pt-[200px]">
       <div class="container-val">
         <div class="relative mx-auto aspect-[1140/1103] w-full max-w-[1140px]">
-          <!-- 中央のペンタゴン方向矢印リング（本家 vcs-arrow.webp） -->
+          <!-- 矢印リング: vcs-arrow.webp(1セグメント)を5枚、回転+スケール違いで重ねて循環リング化 -->
           <img
+            v-for="(a, i) in VCS_ARROWS"
+            :key="i"
+            data-vcs-arrow
             :src="asset('vcs-arrow.webp')"
             alt=""
             aria-hidden="true"
-            class="pointer-events-none absolute left-1/2 top-1/2 w-full -translate-x-1/2 -translate-y-1/2"
+            class="pointer-events-none absolute left-1/2 top-1/2"
+            :style="{ width: a.w, transform: `translate(-50%, -50%) rotate(${a.rot}deg)` }"
           />
 
           <!-- 中心タイトル -->
