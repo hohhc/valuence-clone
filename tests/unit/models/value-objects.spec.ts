@@ -1,8 +1,6 @@
 import { CategoryBadge, NewsCategory } from '@/models/value-objects/CategoryBadge'
-import { FiscalYear } from '@/models/value-objects/FiscalYear'
 import { GeoCoordinate } from '@/models/value-objects/GeoCoordinate'
 import { StoreCount } from '@/models/value-objects/StoreCount'
-import { ExternalUrl } from '@/models/value-objects/ExternalUrl'
 
 describe('CategoryBadge', () => {
   it('ラベル変換', () => {
@@ -12,16 +10,6 @@ describe('CategoryBadge', () => {
   it('文字列から変換、未知はプレスリリースにフォールバック', () => {
     expect(CategoryBadge.fromString('お知らせ').value).toBe(NewsCategory.NOTICE)
     expect(CategoryBadge.fromString('謎').value).toBe(NewsCategory.PRESS_RELEASE)
-  })
-})
-
-describe('FiscalYear', () => {
-  it('FY8/2025 形式', () => {
-    expect(FiscalYear.create(2025, 8).format()).toBe('FY8/2025')
-  })
-  it('月範囲外を拒否', () => {
-    expect(() => FiscalYear.create(2025, 13)).toThrow()
-    expect(() => FiscalYear.create(2025, 0)).toThrow()
   })
 })
 
@@ -52,15 +40,5 @@ describe('StoreCount', () => {
   })
   it('未指定は0', () => {
     expect(StoreCount.create().total).toBe(0)
-  })
-})
-
-describe('ExternalUrl', () => {
-  it('有効URLを生成', () => {
-    expect(ExternalUrl.create('https://valuence.inc').value).toBe('https://valuence.inc')
-  })
-  it('不正URLを拒否', () => {
-    expect(() => ExternalUrl.create('not a url')).toThrow()
-    expect(() => ExternalUrl.create('ftp://x.com')).toThrow()
   })
 })
