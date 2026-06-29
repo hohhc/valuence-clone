@@ -129,15 +129,8 @@
   animation: pinZoom 2s ease-out infinite;
 }
 
-/* 本家 VCS: 価値創造ストーリーの円環をゆっくり回転（prefers-reduced-motion で停止＝上の reduce ブロック） */
-@keyframes vcsSpin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-.vcs-ring {
-  animation: vcsSpin 60s linear infinite;
-}
+/* 本家 VCS: 価値創造ストーリーは5枚の矢印を静的に五角配置した循環リング（回転アニメーションなし）。
+   旧設計の回転リング（vcsSpin / .vcs-ring）は本家と不一致のため撤去済み。 */
 
 @media (prefers-reduced-motion: reduce) {
   .reveal-img,
