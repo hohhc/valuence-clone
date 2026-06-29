@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { useRoute } from 'vue-router'
-import { useHeaderScroll } from '../../composables/useHeaderScroll'
-import BaseLogo from '../ui/BaseLogo.vue'
-import { NAV_ITEMS } from './navItems'
+import { useHeaderScroll } from '@/composables/useHeaderScroll'
+import BaseLogo from '@/components/ui/BaseLogo.vue'
+import { NAV_ITEMS } from '@/components/layout/navItems'
 
 const { scrolled, hidden } = useHeaderScroll()
 const route = useRoute()

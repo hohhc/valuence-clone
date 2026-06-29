@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
-import { useScrollReveal } from '../../composables/useScrollReveal'
-import { COMPANY_KV } from '../../data/assets'
-import SplitReveal from '../ui/SplitReveal.vue'
-import ArrowLink from '../ui/ArrowLink.vue'
+import { useScrollReveal } from '@/composables/useScrollReveal'
+import { COMPANY_KV } from '@/data/assets'
+import SplitReveal from '@/components/ui/SplitReveal.vue'
+import ArrowLink from '@/components/ui/ArrowLink.vue'
 
 const { parallax } = useScrollReveal()
 const bgEl = ref<HTMLElement | null>(null)

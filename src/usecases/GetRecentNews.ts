@@ -1,5 +1,5 @@
-import type { ContentRepository } from '../repositories/ContentRepository'
-import type { NewsArticleDTO } from './dto'
+import type { ContentRepository } from '@/repositories/ContentRepository'
+import type { NewsArticleDTO } from '@/usecases/dto'
 
 export class GetRecentNews {
   constructor(private readonly repo: ContentRepository) {}

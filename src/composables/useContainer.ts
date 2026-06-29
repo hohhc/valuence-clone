@@ -1,5 +1,5 @@
 import { inject } from 'vue'
-import { ContainerKey, type AppContainer } from '../di/container'
+import { ContainerKey, type AppContainer } from '@/di/container'
 
 export function useContainer(): AppContainer {
   const container = inject(ContainerKey)

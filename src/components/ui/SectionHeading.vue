@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import SplitReveal from './SplitReveal.vue'
+import SplitReveal from '@/components/ui/SplitReveal.vue'
 defineProps<{ titleEn: string; subtitle?: string; light?: boolean }>()
 </script>
 

@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { useContainer } from '../../composables/useContainer'
-import SectionHeading from '../ui/SectionHeading.vue'
-import CountUpNumber from '../ui/CountUpNumber.vue'
-import DragScrollbar from '../ui/DragScrollbar.vue'
+import { useContainer } from '@/composables/useContainer'
+import SectionHeading from '@/components/ui/SectionHeading.vue'
+import CountUpNumber from '@/components/ui/CountUpNumber.vue'
+import DragScrollbar from '@/components/ui/DragScrollbar.vue'
 
 const { getCorporateStats } = useContainer()
 const stats = getCorporateStats.execute()

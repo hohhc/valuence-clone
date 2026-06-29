@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import SplitReveal from '../components/ui/SplitReveal.vue'
-import { asset } from '../data/assets'
+import SplitReveal from '@/components/ui/SplitReveal.vue'
+import { asset } from '@/data/assets'
 
 type Category = {
   en: string

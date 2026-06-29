@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { asset } from '../../data/assets'
+import { asset } from '@/data/assets'
 
 // 本家サステナビリティの「段違い2枚重ね」写真コラージュ（intro / materiality / esg-top で共通）。
 // 後ろ(大)＋手前(小)を container 幅 1140 基準の % 座標で絶対配置。aspect-ratio で完全レスポンシブ。

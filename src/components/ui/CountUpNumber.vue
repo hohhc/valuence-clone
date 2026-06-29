@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { StatValue } from '../../models/value-objects/StatValue'
+import { StatValue } from '@/models/value-objects/StatValue'
 
 const props = defineProps<{
   target: number

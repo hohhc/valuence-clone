@@ -5,7 +5,7 @@ import type {
   StatCategory,
   GroupCompany,
   HeroSlide,
-} from '../models/entities'
+} from '@/models/entities'
 
 /**
  * コンテンツ取得のリポジトリ境界（インターフェース）。

@@ -1,5 +1,5 @@
-import type { ContentRepository } from '../repositories/ContentRepository'
-import type { GroupCompanyDTO } from './dto'
+import type { ContentRepository } from '@/repositories/ContentRepository'
+import type { GroupCompanyDTO } from '@/usecases/dto'
 
 export class GetGroupCompanies {
   constructor(private readonly repo: ContentRepository) {}

@@ -1,6 +1,6 @@
-import type { ContentRepository } from '../repositories/ContentRepository'
-import type { GlobalPresenceService } from '../services/GlobalPresenceService'
-import type { GlobalPresenceDTO } from './dto'
+import type { ContentRepository } from '@/repositories/ContentRepository'
+import type { GlobalPresenceService } from '@/services/GlobalPresenceService'
+import type { GlobalPresenceDTO } from '@/usecases/dto'
 
 export class GetGlobalPresence {
   constructor(

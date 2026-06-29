@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { onMounted, onBeforeUnmount, ref } from 'vue'
 import { gsap } from 'gsap'
-import { useContainer } from '../../composables/useContainer'
-import { useDateTime } from '../../composables/useDateTime'
-import { COVER } from '../../data/assets'
-import SplitReveal from '../ui/SplitReveal.vue'
-import ArrowLink from '../ui/ArrowLink.vue'
+import { useContainer } from '@/composables/useContainer'
+import { useDateTime } from '@/composables/useDateTime'
+import { COVER } from '@/data/assets'
+import SplitReveal from '@/components/ui/SplitReveal.vue'
+import ArrowLink from '@/components/ui/ArrowLink.vue'
 
 const { getHeroSlides } = useContainer()
 const slides = getHeroSlides.execute()

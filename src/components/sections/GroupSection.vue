@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { useContainer } from '../../composables/useContainer'
-import SplitReveal from '../ui/SplitReveal.vue'
-import DragScrollbar from '../ui/DragScrollbar.vue'
+import { useContainer } from '@/composables/useContainer'
+import SplitReveal from '@/components/ui/SplitReveal.vue'
+import DragScrollbar from '@/components/ui/DragScrollbar.vue'
 
 const { getGroupCompanies } = useContainer()
 const companies = getGroupCompanies.execute()

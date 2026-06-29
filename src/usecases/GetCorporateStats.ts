@@ -1,5 +1,5 @@
-import type { ContentRepository } from '../repositories/ContentRepository'
-import type { StatCategoryDTO } from './dto'
+import type { ContentRepository } from '@/repositories/ContentRepository'
+import type { StatCategoryDTO } from '@/usecases/dto'
 
 export class GetCorporateStats {
   constructor(private readonly repo: ContentRepository) {}

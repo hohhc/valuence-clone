@@ -1,5 +1,5 @@
-import type { ContentRepository } from '../repositories/ContentRepository'
-import type { BusinessCategoryDTO } from './dto'
+import type { ContentRepository } from '@/repositories/ContentRepository'
+import type { BusinessCategoryDTO } from '@/usecases/dto'
 
 export class GetBusinessCategories {
   constructor(private readonly repo: ContentRepository) {}

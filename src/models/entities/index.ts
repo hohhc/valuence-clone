@@ -1,9 +1,9 @@
-import type { BrandName } from '../value-objects/BrandName'
-import type { ArticleDate } from '../value-objects/ArticleDate'
-import type { CategoryBadge } from '../value-objects/CategoryBadge'
-import type { StatValue } from '../value-objects/StatValue'
-import type { GeoCoordinate } from '../value-objects/GeoCoordinate'
-import type { StoreCount } from '../value-objects/StoreCount'
+import type { BrandName } from '@/models/value-objects/BrandName'
+import type { ArticleDate } from '@/models/value-objects/ArticleDate'
+import type { CategoryBadge } from '@/models/value-objects/CategoryBadge'
+import type { StatValue } from '@/models/value-objects/StatValue'
+import type { GeoCoordinate } from '@/models/value-objects/GeoCoordinate'
+import type { StoreCount } from '@/models/value-objects/StoreCount'
 
 /** ビジネスカテゴリのキー（タブ） */
 export type BusinessCategoryKey =

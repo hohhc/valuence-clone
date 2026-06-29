@@ -1,4 +1,4 @@
-import type { BusinessCategoryKey } from '../../models/entities'
+import type { BusinessCategoryKey } from '@/models/entities'
 
 export interface BusinessItemDTO {
   nameEn: string

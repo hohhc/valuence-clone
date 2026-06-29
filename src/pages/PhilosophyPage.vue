@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import SplitReveal from '../components/ui/SplitReveal.vue'
-import ArrowLink from '../components/ui/ArrowLink.vue'
-import PhilosophySphere from '../components/ui/PhilosophySphere.vue'
-import { asset } from '../data/assets'
-import { pillars, rinenPillars, vdmConcepts, vdmValues, vdmLayers, valueMind } from '../data/philosophy'
+import SplitReveal from '@/components/ui/SplitReveal.vue'
+import ArrowLink from '@/components/ui/ArrowLink.vue'
+import PhilosophySphere from '@/components/ui/PhilosophySphere.vue'
+import { asset } from '@/data/assets'
+import { pillars, rinenPillars, vdmConcepts, vdmValues, vdmLayers, valueMind } from '@/data/philosophy'
 </script>
 
 <template>

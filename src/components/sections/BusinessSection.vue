@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { useContainer } from '../../composables/useContainer'
-import type { BusinessCategoryKey } from '../../models/entities'
-import SplitReveal from '../ui/SplitReveal.vue'
+import { useContainer } from '@/composables/useContainer'
+import type { BusinessCategoryKey } from '@/models/entities'
+import SplitReveal from '@/components/ui/SplitReveal.vue'
 
 const { getBusinessCategories } = useContainer()
 const categories = getBusinessCategories.execute()

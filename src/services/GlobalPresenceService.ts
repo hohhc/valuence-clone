@@ -1,4 +1,4 @@
-import type { CountryPresence } from '../models/entities'
+import type { CountryPresence } from '@/models/entities'
 
 /**
  * 拠点プレゼンスのドメインサービス。

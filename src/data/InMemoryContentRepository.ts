@@ -1,4 +1,4 @@
-import type { ContentRepository } from '../repositories/ContentRepository'
+import type { ContentRepository } from '@/repositories/ContentRepository'
 import {
   BusinessCategory,
   CountryPresence,
@@ -7,14 +7,14 @@ import {
   type StatCategory,
   type GroupCompany,
   type HeroSlide,
-} from '../models/entities'
-import { BrandName } from '../models/value-objects/BrandName'
-import { ArticleDate } from '../models/value-objects/ArticleDate'
-import { CategoryBadge } from '../models/value-objects/CategoryBadge'
-import { StatValue } from '../models/value-objects/StatValue'
-import { GeoCoordinate } from '../models/value-objects/GeoCoordinate'
-import { StoreCount } from '../models/value-objects/StoreCount'
-import { asset, HERO_SLIDES } from './assets'
+} from '@/models/entities'
+import { BrandName } from '@/models/value-objects/BrandName'
+import { ArticleDate } from '@/models/value-objects/ArticleDate'
+import { CategoryBadge } from '@/models/value-objects/CategoryBadge'
+import { StatValue } from '@/models/value-objects/StatValue'
+import { GeoCoordinate } from '@/models/value-objects/GeoCoordinate'
+import { StoreCount } from '@/models/value-objects/StoreCount'
+import { asset, HERO_SLIDES } from '@/data/assets'
 
 const item = (
   en: string,

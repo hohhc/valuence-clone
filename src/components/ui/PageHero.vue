@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import SplitReveal from './SplitReveal.vue'
+import SplitReveal from '@/components/ui/SplitReveal.vue'
 // 本家の下層ページ共通ヒーロー: 白地・黒見出し(56.25px) → 直下にフル幅バナー画像。
 // （旧実装の「黒KV全面＋白文字72px」は本家と不一致だったため是正。例: IR は実測 56.25px・暗色）
 defineProps<{ titleEn: string; subtitle?: string; kv?: string }>()
