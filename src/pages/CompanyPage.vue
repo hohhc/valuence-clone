@@ -4,67 +4,7 @@ import SplitReveal from '../components/ui/SplitReveal.vue'
 import GlobalActionSection from '../components/sections/GlobalActionSection.vue'
 import NumbersSection from '../components/sections/NumbersSection.vue'
 import { asset } from '../data/assets'
-import { COMPANY_NAV, DIRECTORS, GROUP_COMPANIES, type Director } from '../data/company'
-
-const profile: [string, string][] = [
-  ['社名', 'バリュエンスホールディングス株式会社 ／ Valuence Holdings Inc.'],
-  ['設立', '2011年12月28日'],
-  ['代表取締役', '嵜本 晋輔'],
-  ['事業内容', 'グループ全体の経営・マネジメント強化、戦略立案・策定、企業価値の最大化'],
-  ['東京オフィス', '〒107-0062 東京都港区南青山5-6-19 MA5 ／ TEL:03-4580-9983'],
-  ['鮫洲オフィス', '〒140-0012 東京都品川区勝島1-1-1 東京SRC A棟8階'],
-  ['大阪オフィス', '〒530-0011 大阪府大阪市北区大深町4-20 グランフロント大阪 タワーA 16階 ／ TEL:06-6636-1200'],
-  ['アートギャラリー', 'VALON BY VALUENCE'],
-  ['資本金', '1,373百万円（2025年8月末）'],
-  ['従業員数', '連結：1,124名（2025年8月末）※連結、正社員のみ'],
-  ['売上高', '連結：84,841百万円（2025年8月期）'],
-  ['関連会社', '株式会社南葛SC'],
-  ['主要取引銀行', '株式会社三菱UFJ銀行／株式会社三井住友銀行／株式会社みずほ銀行／株式会社りそな銀行'],
-]
-
-const history: [string, string][] = [
-  ['2025', '11月「ALLU」で越境ECサービス「ALLU Global Online Store」開始／10月「STAR BUYERS AUCTION」で「Auction Pay」提供開始／9月 複合施設「Valuence AUTOMOTIVE YOKOHAMA」をグランドオープン'],
-  ['2024', '10月 プレオウンド・ブランドショップ「ALLU SHINJUKU」をオープン／3月「TWISTED JAPAN」をローンチ'],
-  ['2023', '12月「ALLU 心斎橋 ANNEX」オープン／7月「ALLU Fashion Market」提供開始／2月 本社を東京都港区南青山に移転／1月 公開型toCオークション「ALLU AUCTION」開始'],
-  ['2022', '11月 ALLU MEA TRADING L.L.C を設立／10月 海外の「Nanboya」を「ALLU」へ変更、修理サービスを立ち上げ／6月「D.LEAGUE」参入、「Valuence INFINITIES」結成'],
-  ['2021', '10月 三越伊勢丹「I’m green」の買取業務サポートを本格化／7月 株式会社南葛SCを持分法適用関連会社化／5月 リユース事業の環境フットプリント削減貢献量を算出・公開'],
-  ['2020', '11月 ALLU Shanghai を設立／9月 Valuence International UK を設立／6月「なんぼや不動産」開始／3月 持株会社体制へ移行し、バリュエンスホールディングス株式会社に'],
-  ['2019', '12月 ALLU SGP（シンガポール）設立／11月 バリュエンステクノロジーズ設立、システム開発事業を移管／10月 ALLU USA 設立'],
-  ['2018', '3月 東京証券取引所マザーズ市場へ株式上場／骨董品・美術品のオークション「THE EIGHT AUCTION」スタート'],
-  ['2017', '3月「STAR BUYERS AUCTION」香港大会スタート／2月 株式会社古美術八光堂を完全子会社化'],
-  ['2016', '10月 小売ブランド「ALLU」を銀座にオープン'],
-  ['2015', '9月 香港法人 STAR BUYERS LIMITED（現 ALLU Hong Kong Limited）を完全子会社化／3月 業界初「LINEで査定」を提供開始'],
-  ['2014', '12月 予約もできる買取専門店1号店「BRAND CONCIER 銀座店」スタート'],
-  ['2013', '4月 BtoBオークション「東京スターオークション（現 STAR BUYERS AUCTION）」開始'],
-  ['2012', '4月 東京オフィス開設（東京都港区南青山）'],
-  ['2011', '12月 株式会社SOU（現 バリュエンスホールディングス株式会社）を設立（資本金500万円、本社：大阪府大阪市浪速区）'],
-  ['2004', '6月 ブランドリユース1号店「ナンバdeなんぼ屋」オープン'],
-]
-
-// 本家沿革の per-entry サムネ（年|月 → ローカル画像。scripts/gen-history-thumbs.mjs でDL）
-const HISTORY_THUMBS: Record<string, string> = {
-  '2025|9月': 'history/Automotive-TOP.jpg',
-  '2025|7月': 'history/5ff38c971cb27f1cd5cd89a88cb2a9a7.jpg',
-  '2023|1月': 'history/history-img_01.jpg',
-  '2022|6月': 'history/history-img_05.jpg',
-  '2021|10月': 'history/history-img_11.jpg',
-  '2021|5月': 'history/history-img_10.jpg',
-  '2017|2月': 'history/history-img_18.jpg',
-  '2016|10月': 'history/history-img_22.jpg',
-  '2014|12月': 'history/history-img_28.jpg',
-  '2013|4月': 'history/history-img_29.jpg',
-  '2011|12月': 'history/history-img_30.jpg',
-}
-
-// 本家の中央軸タイムライン用に「年 → 月別エントリ」へ分解（／区切り、先頭の「N月」を抽出）+ サムネ紐付け
-const historyEntries = history.map(([year, ev]) => ({
-  year,
-  months: ev.split('／').map((seg) => {
-    const m = seg.match(/^\s*(\d{1,2}月)\s*(.*)$/)
-    const month = m ? m[1] : ''
-    return { month, text: m ? m[2] : seg.trim(), thumb: month ? HISTORY_THUMBS[`${year}|${month}`] : undefined }
-  }),
-}))
+import { COMPANY_NAV, DIRECTORS, GROUP_COMPANIES, profile, historyEntries, type Director } from '../data/company'
 
 const selected = ref<Director | null>(null)
 const open = (d: Director) => (selected.value = d)
