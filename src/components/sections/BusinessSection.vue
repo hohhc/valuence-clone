@@ -76,7 +76,7 @@ const vReveal = {
             class="group cursor-pointer"
             :style="{ width: LAYOUTS[cat.key].cards![idx].w + '%', marginTop: LAYOUTS[cat.key].cards![idx].mt + '%' }"
           >
-            <div v-reveal class="relative overflow-hidden rounded-sm bg-[#231815]" :style="{ aspectRatio: String(LAYOUTS[cat.key].cards![idx].a) }">
+            <div v-reveal class="relative overflow-hidden rounded-sm bg-val-black" :style="{ aspectRatio: String(LAYOUTS[cat.key].cards![idx].a) }">
               <img :src="item.image" :alt="item.nameEn" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition-transform duration-[800ms] group-hover:scale-105" />
               <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(0,0,0,0.05) 45%, rgba(0,0,0,0.5) 100%)" />
               <img v-if="item.logo" :src="item.logo" :alt="`${item.nameEn} logo`" loading="lazy" class="absolute bottom-5 left-5 max-h-[40px] max-w-[60%] object-contain object-left drop-shadow" />
@@ -89,7 +89,7 @@ const vReveal = {
 
         <!-- stacked (retail): 画像 → サマリーは画像の下 -->
         <div v-else-if="LAYOUTS[cat.key].mode === 'stacked'" class="group mt-10 cursor-pointer">
-          <div v-reveal class="relative overflow-hidden rounded-sm bg-[#231815]" :class="LAYOUTS[cat.key].imgClass" :style="{ aspectRatio: String(LAYOUTS[cat.key].a) }">
+          <div v-reveal class="relative overflow-hidden rounded-sm bg-val-black" :class="LAYOUTS[cat.key].imgClass" :style="{ aspectRatio: String(LAYOUTS[cat.key].a) }">
             <img :src="cat.items[0].image" :alt="cat.items[0].nameEn" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition-transform duration-[800ms] group-hover:scale-105" />
             <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(0,0,0,0.05) 45%, rgba(0,0,0,0.5) 100%)" />
             <img v-if="cat.items[0].logo" :src="cat.items[0].logo" :alt="`${cat.items[0].nameEn} logo`" loading="lazy" class="absolute bottom-6 left-6 max-h-[48px] max-w-[55%] object-contain object-left drop-shadow" />
@@ -109,7 +109,7 @@ const vReveal = {
             <p class="mt-5 text-[14px] leading-[1.8] text-val-muted">{{ cat.items[0].description }}</p>
           </div>
           <article class="w-full" :class="LAYOUTS[cat.key].imgClass">
-            <div v-reveal class="relative overflow-hidden rounded-sm bg-[#231815]" :style="{ aspectRatio: String(LAYOUTS[cat.key].a) }">
+            <div v-reveal class="relative overflow-hidden rounded-sm bg-val-black" :style="{ aspectRatio: String(LAYOUTS[cat.key].a) }">
               <img :src="cat.items[0].image" :alt="cat.items[0].nameEn" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition-transform duration-[800ms] group-hover:scale-105" />
               <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(0,0,0,0.05) 45%, rgba(0,0,0,0.5) 100%)" />
               <img v-if="cat.items[0].logo" :src="cat.items[0].logo" :alt="`${cat.items[0].nameEn} logo`" loading="lazy" class="absolute bottom-6 left-6 max-h-[48px] max-w-[55%] object-contain object-left drop-shadow" />

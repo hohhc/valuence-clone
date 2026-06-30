@@ -3,12 +3,6 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --val-black: #231815;
-    --val-green: #00883f;
-    --val-gray: #595757;
-  }
-
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 72px;
@@ -37,7 +31,7 @@
     transform: translateX(3px);
   }
   a:focus-visible {
-    outline: 2px solid var(--val-green);
+    outline: 2px solid theme('colors.val-green');
     outline-offset: 2px;
   }
   /* ロゴは translateX(5px) */

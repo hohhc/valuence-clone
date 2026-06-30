@@ -17,7 +17,7 @@ const ar = (r: string) => r.replace('/', ' / ')
 <template>
   <div data-overlap-pair class="relative w-full" :style="{ aspectRatio: ar(aspect) }">
     <div
-      class="reveal-img absolute overflow-hidden bg-[#eee]"
+      class="reveal-img absolute overflow-hidden bg-val-img"
       data-overlap="back"
       :style="{ left: back.left, top: back.top, width: back.width, aspectRatio: ar(back.ratio) }"
       v-reveal
@@ -25,7 +25,7 @@ const ar = (r: string) => r.replace('/', ' / ')
       <img :src="asset(back.src)" alt="" loading="lazy" class="h-full w-full object-cover" />
     </div>
     <div
-      class="reveal-img absolute z-10 overflow-hidden bg-[#eee]"
+      class="reveal-img absolute z-10 overflow-hidden bg-val-img"
       data-overlap="front"
       :style="{ left: front.left, top: front.top, width: front.width, aspectRatio: ar(front.ratio) }"
       v-reveal

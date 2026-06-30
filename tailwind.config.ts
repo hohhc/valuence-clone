@@ -10,6 +10,12 @@ export default {
         'val-green-num': '#3ca96c',
         'val-gray': '#595757',
         'val-muted': '#333333',
+        // 画像プレースホルダ／面背景（テンプレ任意値を実測値のままトークン化）
+        'val-img': '#eee',
+        'val-img-warm': '#e7e7e2',
+        'val-bg-soft': '#f7f7f5',
+        'val-cell': '#fafcfb',
+        'val-cell-accent': '#f1f8f3',
       },
       fontFamily: {
         sans: ['Inter', '"Noto Sans JP"', 'sans-serif'],

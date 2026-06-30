@@ -98,7 +98,7 @@ const recordCollage = [
           :href="cat.href"
           target="_blank"
           rel="noopener"
-          class="group block aspect-[1440/600] w-full overflow-hidden bg-[#231815]"
+          class="group block aspect-[1440/600] w-full overflow-hidden bg-val-black"
         >
           <img
             :src="asset(cat.img)"
@@ -142,7 +142,7 @@ const recordCollage = [
           v-for="p in recordCollage"
           :key="p.img"
           data-record-photo
-          class="reveal-img absolute overflow-hidden bg-[#eee]"
+          class="reveal-img absolute overflow-hidden bg-val-img"
           :style="p.style"
           v-reveal
         >
