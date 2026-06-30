@@ -3,7 +3,7 @@ import CompanyPage from '@/pages/CompanyPage.vue'
 import { reveal } from '@/directives/reveal'
 import { buildContainer } from '@/di/register'
 import { ContainerKey } from '@/di/container'
-import { DIRECTORS, GROUP_COMPANIES, COMPANY_NAV } from '@/data/company'
+import { DIRECTORS, GROUP_COMPANIES, COMPANY_NAV } from '@/content/company'
 
 const opts = {
   global: {

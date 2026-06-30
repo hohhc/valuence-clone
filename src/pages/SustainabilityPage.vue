@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import SplitReveal from '@/components/ui/SplitReveal.vue'
 import ArrowLink from '@/components/ui/ArrowLink.vue'
 import SusOverlapPair from '@/components/sections/SusOverlapPair.vue'
-import { asset } from '@/data/assets'
+import { asset } from '@/content/assets'
 import {
   SUB_NAV as subNav,
   INDICATOR_ROWS,
@@ -22,7 +22,7 @@ import {
   initiatives,
   evaluations,
   community,
-} from '@/data/sustainability'
+} from '@/content/sustainability'
 
 // 指標テーブル: 重点テーマ／マテリアリティ列を rowspan で結合（本家どおり）。
 // themeRowspan/matRowspan が 0 の行はそのセルを描画しない。

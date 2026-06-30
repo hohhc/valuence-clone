@@ -1,5 +1,5 @@
 import type { App } from 'vue'
-import { InMemoryContentRepository } from '@/data/InMemoryContentRepository'
+import { InMemoryContentRepository } from '@/repositories/InMemoryContentRepository'
 import { GlobalPresenceService } from '@/services/GlobalPresenceService'
 import { GetHeroSlides } from '@/usecases/GetHeroSlides'
 import { GetBusinessCategories } from '@/usecases/GetBusinessCategories'

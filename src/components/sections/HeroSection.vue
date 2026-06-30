@@ -3,7 +3,7 @@ import { onMounted, onBeforeUnmount, ref } from 'vue'
 import { gsap } from 'gsap'
 import { useContainer } from '@/composables/useContainer'
 import { useDateTime } from '@/composables/useDateTime'
-import { COVER } from '@/data/assets'
+import { COVER } from '@/content/assets'
 import SplitReveal from '@/components/ui/SplitReveal.vue'
 import ArrowLink from '@/components/ui/ArrowLink.vue'
 

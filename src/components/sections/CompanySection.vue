@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import { useScrollReveal } from '@/composables/useScrollReveal'
-import { COMPANY_KV } from '@/data/assets'
+import { COMPANY_KV } from '@/content/assets'
 import SplitReveal from '@/components/ui/SplitReveal.vue'
 import ArrowLink from '@/components/ui/ArrowLink.vue'
 

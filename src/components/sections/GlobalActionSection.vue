@@ -2,7 +2,7 @@
 import { onMounted, ref } from 'vue'
 import { gsap } from 'gsap'
 import { useContainer } from '@/composables/useContainer'
-import { WORLD_MAP } from '@/data/assets'
+import { WORLD_MAP } from '@/content/assets'
 import SplitReveal from '@/components/ui/SplitReveal.vue'
 
 const { getGlobalPresence } = useContainer()

@@ -14,7 +14,7 @@ import { CategoryBadge } from '@/models/value-objects/CategoryBadge'
 import { StatValue } from '@/models/value-objects/StatValue'
 import { GeoCoordinate } from '@/models/value-objects/GeoCoordinate'
 import { StoreCount } from '@/models/value-objects/StoreCount'
-import { asset, HERO_SLIDES } from '@/data/assets'
+import { asset, HERO_SLIDES } from '@/content/assets'
 
 const item = (
   en: string,

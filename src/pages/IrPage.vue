@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import PageHero from '@/components/ui/PageHero.vue'
-import { asset } from '@/data/assets'
+import { asset } from '@/content/assets'
 
 const O = 'https://www.valuence.inc'
 // 左サイドバー（本家IRナビ構成・実URL）。href は本家ページ（クローン未実装）なので外部リンク。

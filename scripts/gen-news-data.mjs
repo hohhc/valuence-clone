@@ -1,5 +1,5 @@
 // 本家スクレイプ済みの実記事メタ(audit/news-p*.json)からサムネをDLし、
-// src/data/newsArchive.ts を実データで生成する。
+// src/content/news/archive.ts を実データで生成する。
 import fs from 'node:fs'
 import path from 'node:path'
 
@@ -75,5 +75,7 @@ export const NEWS_ITEMS: NewsItem[] = ${JSON.stringify(items, null, 2)}
 
 export const NEWS_CATEGORIES = ['All', ...Array.from(new Set(NEWS_ITEMS.map((n) => n.category)))]
 `
-fs.writeFileSync(path.join(root, 'src/data/newsArchive.ts'), ts)
-console.log(`wrote src/data/newsArchive.ts (${items.length} items)`)
+const outFile = path.join(root, 'src/content/news/archive.ts')
+fs.mkdirSync(path.dirname(outFile), { recursive: true })
+fs.writeFileSync(outFile, ts)
+console.log(`wrote src/content/news/archive.ts (${items.length} items)`)

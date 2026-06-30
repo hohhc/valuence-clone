@@ -3,8 +3,8 @@ import { ref } from 'vue'
 import SplitReveal from '@/components/ui/SplitReveal.vue'
 import GlobalActionSection from '@/components/sections/GlobalActionSection.vue'
 import NumbersSection from '@/components/sections/NumbersSection.vue'
-import { asset } from '@/data/assets'
-import { COMPANY_NAV, DIRECTORS, GROUP_COMPANIES, profile, historyEntries, type Director } from '@/data/company'
+import { asset } from '@/content/assets'
+import { COMPANY_NAV, DIRECTORS, GROUP_COMPANIES, profile, historyEntries, type Director } from '@/content/company'
 
 const selected = ref<Director | null>(null)
 const open = (d: Director) => (selected.value = d)

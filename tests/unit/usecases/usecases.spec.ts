@@ -1,4 +1,4 @@
-import { InMemoryContentRepository } from '@/data/InMemoryContentRepository'
+import { InMemoryContentRepository } from '@/repositories/InMemoryContentRepository'
 import { GlobalPresenceService } from '@/services/GlobalPresenceService'
 import { GetBusinessCategories } from '@/usecases/GetBusinessCategories'
 import { GetGlobalPresence } from '@/usecases/GetGlobalPresence'
