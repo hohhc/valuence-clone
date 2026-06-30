@@ -1,12 +1,7 @@
 import { mount } from '@vue/test-utils'
 import BusinessSection from '@/components/sections/BusinessSection.vue'
-import { buildContainer } from '@/di/register'
-import { ContainerKey } from '@/di/container'
 
-const mountSection = () =>
-  mount(BusinessSection, {
-    global: { provide: { [ContainerKey as symbol]: buildContainer() } },
-  })
+const mountSection = () => mount(BusinessSection)
 
 describe('BusinessSection — 全カテゴリ縦積み（本家準拠）', () => {
   it('8カテゴリすべてのブロックが描画される', () => {
