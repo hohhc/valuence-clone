@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, onBeforeUnmount, ref } from 'vue'
-import { sphereStateAt, vminToPx, HI, MID, DEEP } from '../../composables/philosophy/sphereState'
+import { sphereStateAt, vminToPx, HI, MID, DEEP } from '@/composables/philosophy/sphereState'
 
 const DPR_CAP = 2
 const SMOOTH = 0.12 // スクロール追従のばね係数（本家の柔らかい追従感）

@@ -1,7 +1,7 @@
 import { mount } from '@vue/test-utils'
 import SustainabilityPage from '@/pages/SustainabilityPage.vue'
 import { reveal } from '@/directives/reveal'
-import { INDICATOR_ROWS, STAKEHOLDER_ROWS, SUB_NAV } from '@/data/sustainability'
+import { INDICATOR_ROWS, STAKEHOLDER_ROWS, SUB_NAV } from '@/content/sustainability'
 
 const opts = {
   global: {

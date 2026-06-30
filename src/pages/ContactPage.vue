@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { useContactForm, MAX_MESSAGE, CONTACT_TYPES, CONTACT_COMPANIES } from '../composables/useContactForm'
+import { useContactForm, MAX_MESSAGE, CONTACT_TYPES, CONTACT_COMPANIES } from '@/composables/useContactForm'
 
 // Web3Forms のアクセスキー(hayatonakashima0901@gmail.com 宛に届く)。
 const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY || 'YOUR_WEB3FORMS_ACCESS_KEY'

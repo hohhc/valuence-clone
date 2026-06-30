@@ -1,12 +1,11 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import { gsap } from 'gsap'
-import { useContainer } from '../../composables/useContainer'
-import { WORLD_MAP } from '../../data/assets'
-import SplitReveal from '../ui/SplitReveal.vue'
+import { getGlobalPresence } from '@/content/home'
+import { WORLD_MAP } from '@/content/assets'
+import SplitReveal from '@/components/ui/SplitReveal.vue'
 
-const { getGlobalPresence } = useContainer()
-const presence = getGlobalPresence.execute()
+const presence = getGlobalPresence()
 
 const hovered = ref<number | null>(null)
 const dotRefs = ref<HTMLElement[]>([])

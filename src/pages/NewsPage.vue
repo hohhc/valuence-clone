@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { ref, computed, watch } from 'vue'
-import { NEWS_ITEMS, NEWS_CATEGORIES } from '../data/newsArchive'
-import { NEWS_EXCERPTS } from '../data/newsExcerpts'
-import SplitReveal from '../components/ui/SplitReveal.vue'
-import NewsCard from '../components/sections/NewsCard.vue'
+import { NEWS_ITEMS, NEWS_CATEGORIES } from '@/content/news/archive'
+import { NEWS_EXCERPTS } from '@/content/news/excerpts'
+import SplitReveal from '@/components/ui/SplitReveal.vue'
+import NewsCard from '@/components/sections/NewsCard.vue'
 
 // 本家どおり: 既定は News ピックアップ(カテゴリ別カルーセル)。カテゴリ/年を選ぶとグリッドへ。
 const mode = ref<'pickup' | 'grid'>('pickup')

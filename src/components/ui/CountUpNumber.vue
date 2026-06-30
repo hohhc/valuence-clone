@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { StatValue } from '../../models/value-objects/StatValue'
+import { formatStatValue } from '@/domain/statValue'
 
 const props = defineProps<{
   target: number
@@ -9,7 +9,7 @@ const props = defineProps<{
 }>()
 
 // 本家準拠: 本家のカウントアップは空スタブ（数値は静的表示）。よってクローンも静的に最終値を表示する。
-const display = computed(() => StatValue.create(props.target, props.decimals, props.suffix).format())
+const display = computed(() => formatStatValue(props.target, props.decimals, props.suffix))
 </script>
 
 <template>

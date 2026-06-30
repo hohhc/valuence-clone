@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import SplitReveal from '../components/ui/SplitReveal.vue'
-import ArrowLink from '../components/ui/ArrowLink.vue'
+import SplitReveal from '@/components/ui/SplitReveal.vue'
+import ArrowLink from '@/components/ui/ArrowLink.vue'
 </script>
 
 <template>

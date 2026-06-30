@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import BaseLogo from '../ui/BaseLogo.vue'
-import { asset } from '../../data/assets'
+import BaseLogo from '@/components/ui/BaseLogo.vue'
+import { asset } from '@/content/assets'
 
 // 本家実測の4カラム構成（各カラムにブロックを縦積み）
 const columns: { title: string; links: string[] }[][] = [

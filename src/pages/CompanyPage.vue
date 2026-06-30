@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import SplitReveal from '../components/ui/SplitReveal.vue'
-import GlobalActionSection from '../components/sections/GlobalActionSection.vue'
-import NumbersSection from '../components/sections/NumbersSection.vue'
-import { asset } from '../data/assets'
-import { COMPANY_NAV, DIRECTORS, GROUP_COMPANIES, profile, historyEntries, type Director } from '../data/company'
+import SplitReveal from '@/components/ui/SplitReveal.vue'
+import GlobalActionSection from '@/components/sections/GlobalActionSection.vue'
+import NumbersSection from '@/components/sections/NumbersSection.vue'
+import { asset } from '@/content/assets'
+import { COMPANY_NAV, DIRECTORS, GROUP_COMPANIES, profile, historyEntries, type Director } from '@/content/company'
 
 const selected = ref<Director | null>(null)
 const open = (d: Director) => (selected.value = d)
@@ -44,7 +44,7 @@ const close = () => (selected.value = null)
     </section>
 
     <!-- CEO（本家: 巨大タイトルが大判写真に重なる editorial レイアウト） -->
-    <section id="ceo" class="overflow-hidden bg-[#f7f7f5] py-[88px] md:py-[140px]">
+    <section id="ceo" class="overflow-hidden bg-val-bg-soft py-[88px] md:py-[140px]">
       <div class="container-val">
         <p class="text-sm font-medium text-val-gray">CEO Message</p>
         <div class="relative mt-6">
@@ -73,7 +73,7 @@ const close = () => (selected.value = null)
       <!-- 全幅: 列間の隙間なしでグレーが連続する帯になる -->
       <div class="mt-10 grid grid-cols-2 md:grid-cols-4">
         <button v-for="d in DIRECTORS" :key="d.en" data-director type="button" class="group block text-left" @click="open(d)">
-          <div class="aspect-[360/450] overflow-hidden bg-[#e7e7e2] bg-cover bg-center transition-transform duration-500 group-hover:scale-[1.03]" :style="d.img ? { backgroundImage: `url(${asset(d.img)})` } : {}" />
+          <div class="aspect-[360/450] overflow-hidden bg-val-img-warm bg-cover bg-center transition-transform duration-500 group-hover:scale-[1.03]" :style="d.img ? { backgroundImage: `url(${asset(d.img)})` } : {}" />
           <div class="bg-white px-4 pb-2 pt-3 md:px-6">
             <p class="text-xs text-val-gray">{{ d.role }}</p>
             <h2 class="text-[13px] font-bold text-val-black">{{ d.ja }} <span class="text-val-gray">{{ d.en }}</span></h2>
@@ -88,7 +88,7 @@ const close = () => (selected.value = null)
         <div class="relative my-auto w-full max-w-[820px] bg-white p-6 md:p-12">
           <button type="button" class="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-black/20 text-val-black transition-transform hover:scale-110" aria-label="閉じる" @click="close">×</button>
           <div class="grid gap-8 md:grid-cols-[260px_1fr]">
-            <div class="aspect-[360/450] overflow-hidden rounded-sm bg-[#e7e7e2] bg-cover bg-center" :style="selected.img ? { backgroundImage: `url(${asset(selected.img)})` } : {}" />
+            <div class="aspect-[360/450] overflow-hidden rounded-sm bg-val-img-warm bg-cover bg-center" :style="selected.img ? { backgroundImage: `url(${asset(selected.img)})` } : {}" />
             <div>
               <p class="text-xs text-val-gray">{{ selected.role }}</p>
               <h2 class="mt-1 text-[24px] font-bold text-val-black">{{ selected.ja }}</h2>
@@ -106,7 +106,7 @@ const close = () => (selected.value = null)
     </Teleport>
 
     <!-- History（本家: 中央軸の縦タイムライン／年が左右交互・年ノードにドット・月別サブエントリ） -->
-    <section id="history" class="bg-[#f7f7f5] py-[88px] md:py-[140px]">
+    <section id="history" class="bg-val-bg-soft py-[88px] md:py-[140px]">
       <div class="container-val">
         <h3 class="text-[32px] font-bold leading-none tracking-tight text-val-black"><SplitReveal text="History" /></h3>
         <h2 class="mt-3 text-[14px] font-medium text-val-black">沿革</h2>

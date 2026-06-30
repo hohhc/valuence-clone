@@ -1,11 +1,10 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { useContainer } from '../../composables/useContainer'
-import SplitReveal from '../ui/SplitReveal.vue'
-import DragScrollbar from '../ui/DragScrollbar.vue'
+import { getGroupCompanies } from '@/content/home'
+import SplitReveal from '@/components/ui/SplitReveal.vue'
+import DragScrollbar from '@/components/ui/DragScrollbar.vue'
 
-const { getGroupCompanies } = useContainer()
-const companies = getGroupCompanies.execute()
+const companies = getGroupCompanies()
 const scroller = ref<HTMLElement | null>(null)
 </script>
 
@@ -21,7 +20,7 @@ const scroller = ref<HTMLElement | null>(null)
 
       <div ref="scroller" class="no-scrollbar mt-10 flex gap-6 overflow-x-auto pb-4">
         <article v-for="company in companies" :key="company.nameEn" class="group w-[300px] shrink-0 md:w-[360px]">
-          <div class="relative aspect-[16/10] overflow-hidden rounded-sm bg-[#231815]">
+          <div class="relative aspect-[16/10] overflow-hidden rounded-sm bg-val-black">
             <img
               :src="company.image"
               :alt="company.nameEn"

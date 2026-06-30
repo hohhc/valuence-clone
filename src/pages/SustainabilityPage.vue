@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import SplitReveal from '../components/ui/SplitReveal.vue'
-import ArrowLink from '../components/ui/ArrowLink.vue'
-import SusOverlapPair from '../components/sections/SusOverlapPair.vue'
-import { asset } from '../data/assets'
+import SplitReveal from '@/components/ui/SplitReveal.vue'
+import ArrowLink from '@/components/ui/ArrowLink.vue'
+import SusOverlapPair from '@/components/sections/SusOverlapPair.vue'
+import { asset } from '@/content/assets'
 import {
   SUB_NAV as subNav,
   INDICATOR_ROWS,
@@ -22,7 +22,7 @@ import {
   initiatives,
   evaluations,
   community,
-} from '../data/sustainability'
+} from '@/content/sustainability'
 
 // 指標テーブル: 重点テーマ／マテリアリティ列を rowspan で結合（本家どおり）。
 // themeRowspan/matRowspan が 0 の行はそのセルを描画しない。
@@ -76,7 +76,7 @@ const indicatorRows = computed(() => {
         </div>
         <div class="mt-10 flex gap-6 overflow-x-auto pb-4">
           <a v-for="n in news" :key="n.title" :href="n.url" target="_blank" rel="noopener" data-sus-news class="group block w-[364px] shrink-0">
-            <div class="reveal-img aspect-[364/243] w-full overflow-hidden bg-[#eee]" v-reveal>
+            <div class="reveal-img aspect-[364/243] w-full overflow-hidden bg-val-img" v-reveal>
               <img :src="asset(n.img)" :alt="n.title" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
             </div>
             <time class="mt-4 block text-[12px] text-val-gray tabular-nums">{{ n.date }}</time>
@@ -230,7 +230,7 @@ const indicatorRows = computed(() => {
         <div class="mt-12 w-full overflow-x-auto">
           <table class="w-full min-w-[1100px] border-collapse text-left text-[12px] leading-[1.6] text-val-black">
             <thead>
-              <tr class="bg-[#f1f8f3] text-[11px] font-bold">
+              <tr class="bg-val-cell-accent text-[11px] font-bold">
                 <th class="border border-black/10 p-3 align-middle">重点テーマ</th>
                 <th class="border border-black/10 p-3 align-middle">マテリアリティ</th>
                 <th class="border border-black/10 p-3 align-middle">指標</th>
@@ -242,7 +242,7 @@ const indicatorRows = computed(() => {
             </thead>
             <tbody>
               <tr v-for="(r, idx) in indicatorRows" :key="idx" class="align-top">
-                <th v-if="r.themeRowspan" :rowspan="r.themeRowspan" scope="rowgroup" class="border border-black/10 bg-[#fafcfb] p-3 text-left align-top text-[12px] font-bold">{{ r.theme }}</th>
+                <th v-if="r.themeRowspan" :rowspan="r.themeRowspan" scope="rowgroup" class="border border-black/10 bg-val-cell p-3 text-left align-top text-[12px] font-bold">{{ r.theme }}</th>
                 <th v-if="r.matRowspan" :rowspan="r.matRowspan" scope="rowgroup" class="border border-black/10 p-3 text-left align-top text-[12px] font-medium">{{ r.materiality }}</th>
                 <td class="border border-black/10 p-3">{{ r.indicator }}</td>
                 <td class="border border-black/10 p-3 text-center">{{ r.fy27 }}</td>
@@ -332,7 +332,7 @@ const indicatorRows = computed(() => {
         <div class="mt-10 w-full overflow-x-auto">
           <table class="w-full min-w-[820px] border-collapse text-left text-[12px] leading-[1.8] text-val-black">
             <thead>
-              <tr class="bg-[#f1f8f3] text-[11px] font-bold">
+              <tr class="bg-val-cell-accent text-[11px] font-bold">
                 <th class="border border-black/10 p-3 align-middle md:w-[18%]">ステークホルダー</th>
                 <th class="border border-black/10 p-3 align-middle md:w-[41%]">提供価値</th>
                 <th class="border border-black/10 p-3 align-middle md:w-[41%]">主な対話方法</th>
@@ -340,7 +340,7 @@ const indicatorRows = computed(() => {
             </thead>
             <tbody>
               <tr v-for="s in STAKEHOLDER_ROWS" :key="s.stakeholder" class="align-top">
-                <th scope="row" class="border border-black/10 bg-[#fafcfb] p-3 text-left align-top text-[12px] font-bold">{{ s.stakeholder }}</th>
+                <th scope="row" class="border border-black/10 bg-val-cell p-3 text-left align-top text-[12px] font-bold">{{ s.stakeholder }}</th>
                 <td class="border border-black/10 p-3">{{ s.value }}</td>
                 <td class="border border-black/10 p-3">{{ s.dialogue }}</td>
               </tr>
@@ -362,7 +362,7 @@ const indicatorRows = computed(() => {
         <h3 class="mt-12 text-[18px] font-medium leading-[18px] text-val-black">イニシアチブ</h3>
         <div class="mt-6 flex flex-wrap gap-6">
           <a v-for="i in initiatives" :key="i.name" :href="i.href" target="_blank" rel="noopener" data-sus-initiative class="group block w-[calc(50%-12px)] max-w-[219px] text-center sm:w-[219px]">
-            <div class="reveal-img aspect-[219/250] w-full overflow-hidden bg-[#f7f7f5] transition-opacity group-hover:opacity-80" v-reveal>
+            <div class="reveal-img aspect-[219/250] w-full overflow-hidden bg-val-bg-soft transition-opacity group-hover:opacity-80" v-reveal>
               <img :src="asset(i.img)" :alt="i.name" class="h-full w-full object-contain" />
             </div>
             <h2 class="mt-2 text-[10px] leading-[12px] text-val-black transition-colors group-hover:text-val-green">{{ i.name }}</h2>
@@ -372,7 +372,7 @@ const indicatorRows = computed(() => {
         <h3 class="mt-12 text-[18px] font-medium leading-[18px] text-val-black">外部評価</h3>
         <div class="mt-6 flex flex-wrap gap-6">
           <div v-for="e in evaluations" :key="e.name" class="w-[calc(50%-12px)] max-w-[219px] text-center sm:w-[219px]">
-            <div class="reveal-img aspect-[219/250] w-full overflow-hidden bg-[#f7f7f5]" v-reveal>
+            <div class="reveal-img aspect-[219/250] w-full overflow-hidden bg-val-bg-soft" v-reveal>
               <img :src="asset(e.img)" :alt="e.name" class="h-full w-full object-contain" />
             </div>
             <h2 class="mt-2 text-[10px] leading-[12px] text-val-black">{{ e.name }}</h2>
@@ -449,7 +449,7 @@ const indicatorRows = computed(() => {
 
         <div class="mt-12 grid gap-x-6 gap-y-12 md:grid-cols-3">
           <div v-for="c in community" :key="c.title">
-            <div class="reveal-img aspect-[389/292] w-full overflow-hidden bg-[#eee]" v-reveal>
+            <div class="reveal-img aspect-[389/292] w-full overflow-hidden bg-val-img" v-reveal>
               <img :src="asset(c.img)" :alt="c.title" class="h-full w-full object-cover" />
             </div>
             <h2 class="mt-4 text-[18px] font-medium leading-[26px] text-val-black">{{ c.title }}</h2>

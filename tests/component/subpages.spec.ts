@@ -1,6 +1,4 @@
 import { mount } from '@vue/test-utils'
-import { buildContainer } from '@/di/register'
-import { ContainerKey } from '@/di/container'
 import CompanyPage from '@/pages/CompanyPage.vue'
 import BusinessPage from '@/pages/BusinessPage.vue'
 import PhilosophyPage from '@/pages/PhilosophyPage.vue'
@@ -12,7 +10,6 @@ import ContactPage from '@/pages/ContactPage.vue'
 
 const opts = {
   global: {
-    provide: { [ContainerKey as symbol]: buildContainer() },
     stubs: {
       'router-link': { template: '<a><slot /></a>' },
       RouterLink: { template: '<a><slot /></a>' },

@@ -1,13 +1,10 @@
 import { mount } from '@vue/test-utils'
 import HomePage from '@/pages/HomePage.vue'
-import { buildContainer } from '@/di/register'
-import { ContainerKey } from '@/di/container'
 
 // ルーティング導入後、トップページのセクションは HomePage に集約された
 const mountHome = () =>
   mount(HomePage, {
     global: {
-      provide: { [ContainerKey as symbol]: buildContainer() },
       stubs: { 'router-link': { template: '<a><slot /></a>' } },
     },
   })

@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import SplitReveal from '../components/ui/SplitReveal.vue'
-import ArrowLink from '../components/ui/ArrowLink.vue'
-import PhilosophySphere from '../components/ui/PhilosophySphere.vue'
-import { asset } from '../data/assets'
-import { pillars, rinenPillars, vdmConcepts, vdmValues, vdmLayers, valueMind } from '../data/philosophy'
+import SplitReveal from '@/components/ui/SplitReveal.vue'
+import ArrowLink from '@/components/ui/ArrowLink.vue'
+import PhilosophySphere from '@/components/ui/PhilosophySphere.vue'
+import { asset } from '@/content/assets'
+import { pillars, rinenPillars, vdmConcepts, vdmValues, vdmLayers, valueMind } from '@/content/philosophy'
 </script>
 
 <template>
@@ -83,7 +83,7 @@ import { pillars, rinenPillars, vdmConcepts, vdmValues, vdmLayers, valueMind } f
           <div :class="p.layout === 'imgRight' ? 'md:order-2' : ''">
             <div
               v-reveal
-              class="mx-auto w-full max-w-[560px] overflow-hidden rounded-sm bg-[#e7e7e2] bg-cover bg-center"
+              class="mx-auto w-full max-w-[560px] overflow-hidden rounded-sm bg-val-img-warm bg-cover bg-center"
               :style="{ aspectRatio: p.aspect, backgroundImage: `url(${asset(p.img)})` }"
             />
           </div>
@@ -94,7 +94,7 @@ import { pillars, rinenPillars, vdmConcepts, vdmValues, vdmLayers, valueMind } f
             >
               <h3 class="text-[16px] font-semibold">{{ p.en }}</h3>
             </div>
-            <h2 class="mt-6 text-[12px] font-medium text-[#3ca96c]">{{ p.sub }}</h2>
+            <h2 class="mt-6 text-[12px] font-medium text-val-green-num">{{ p.sub }}</h2>
             <h3
               data-pillar-title
               :data-pillar-en="p.en"
@@ -112,7 +112,7 @@ import { pillars, rinenPillars, vdmConcepts, vdmValues, vdmLayers, valueMind } f
       <div class="flex min-h-screen flex-col justify-center overflow-hidden py-[120px] md:sticky md:top-0 md:h-screen md:py-[180px]">
       <div class="container-val relative z-10 grid items-center gap-12 lg:grid-cols-[480px_1fr]">
         <div>
-          <h2 class="text-[16px] font-bold text-[#3ca96c]"><SplitReveal text="Value Design Map" /></h2>
+          <h2 class="text-[16px] font-bold text-val-green-num"><SplitReveal text="Value Design Map" /></h2>
           <h3 class="mt-3 text-[20px] font-semibold leading-[1.45] tracking-[0.03em] text-val-black md:text-[22px]">
             人間中心のValue Design Companyから、<br />地球規模のCircular Design Companyへ
           </h3>
@@ -175,7 +175,7 @@ import { pillars, rinenPillars, vdmConcepts, vdmValues, vdmLayers, valueMind } f
         <div v-for="(m, i) in valueMind" :key="m.en" :class="i % 2 ? 'sm:mt-16' : ''">
           <div
             v-reveal
-            class="relative w-full overflow-hidden rounded-sm bg-[#231815] bg-cover bg-center"
+            class="relative w-full overflow-hidden rounded-sm bg-val-black bg-cover bg-center"
             :style="{ aspectRatio: m.aspect, backgroundImage: `url(${asset(m.img)})` }"
           >
             <p data-vm-caption class="absolute inset-0 flex items-center justify-center whitespace-pre-line px-6 text-center text-[18px] font-medium leading-[1.5] text-white">{{ m.caption }}</p>

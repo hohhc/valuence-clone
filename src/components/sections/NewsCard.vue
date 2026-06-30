@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { asset } from '../../data/assets'
-import type { NewsItem } from '../../data/newsArchive'
+import { asset } from '@/content/assets'
+import type { NewsItem } from '@/content/news/archive'
 
 // News 記事カード（ピックアップのカルーセルとカテゴリグリッドで共用）。幅は親が制御。
 const ORIGIN = 'https://www.valuence.inc'
@@ -15,7 +15,7 @@ defineProps<{ article: NewsItem; excerpt?: string }>()
     rel="noopener"
     class="group block"
   >
-    <div class="reveal-img aspect-[3/2] w-full overflow-hidden rounded-sm bg-[#eee]" v-reveal>
+    <div class="reveal-img aspect-[3/2] w-full overflow-hidden rounded-sm bg-val-img" v-reveal>
       <div class="h-full w-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105" :style="{ backgroundImage: `url(${asset(article.thumb)})` }" />
     </div>
     <div class="mt-3 flex items-center gap-3">

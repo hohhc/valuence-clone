@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { LOGO_INNER } from './logoPaths'
+import { LOGO_INNER } from '@/components/ui/logoPaths'
 defineProps<{ dark?: boolean }>()
 </script>
 

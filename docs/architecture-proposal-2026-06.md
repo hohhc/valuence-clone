@@ -227,3 +227,33 @@ After:   page/section ──── content/*.ts（型付きデータ）         
 **中断・再開:** コミット済み＝完了。中断後は `git log --oneline` で最後に完了したフェーズを確認し、**次の未完フェーズから再開**（本書 §9 を再読すれば手順は同一）。重くなったら都度 `/compact` してよい（doc が残るため手順は失われない）。
 
 **完了報告:** 全フェーズ後、各フェーズの diff 要約・テスト/ビルド結果・チャンクサイズ比較（不変の証跡）・残課題（§8）を提示。
+
+---
+
+## 10. 実施結果（2026-06-30 完了）
+
+`feature/architecture-migration`（`develop` から分岐）にて **P1〜P6 を非破壊で実施・フェーズ毎にコミット**。**P7 は意図的に skip**（理由は後述）。
+
+| Phase | commit | サイト不変の検証 |
+|---|---|---|
+| P1 死蔵VO削除 | `16a7f95` | build 全チャンクの size+hash がベースラインと完全一致＝死蔵はバンドル未収録 |
+| P2 `@/`化(145 specifier/45 files) | `dde2477` | P1ビルドと de-hash 比較。差分は Vue scoped `data-v` 再生成(CSS/属性は同値で対応)＋minifier変数名のみ＝描画不変 |
+| P3 トークン化(25クラス) | `a6e3a7f` | 生成CSSのトークン色が原値と完全一致・outline=#00883f。全ページ pixel 差分 9/10ルート 0px、home は hero ズームノイズ(10×17px)のみ |
+| P4 `data→content` | `76db6b9` | 9ファイル全て git rename(byte同一)。全ページ pixel 0px(home除く) |
+| P5 `domain/`純関数 | `ef599b6` | 加法的(未配線)・tree-shake され build チャンクが P4 と byte 同一 |
+| P6 データ層統一(選択肢A) | `a404e39`/`c13535a`/`7ad0c95` | 新selectorと旧usecaseの DTO を deepEqual 照合(全Japanese文字列含む)＋全ページ pixel 0px(home hero除く)。`index.js` -2.78kB |
+
+- **テスト**: 137→131（死蔵VO/usecase/service テストを撤去し、`domain/`・`content/home` テストで振る舞い網羅を維持）。
+- **バンドル**: `index.js` 292.96→**290.18kB**（DDD配管除去で -2.78kB）。
+- **構造**: `src/{di,repositories,services,usecases,models}` を撤去 → 全ページが `content/` 直結、HomePage は `content/home` selector、振る舞いは `domain/` 純関数。split-brain 解消。
+- **検証手法**: 全フェーズで `vitest`＋`strict tsc`＋`build`。加えて P2〜P6 は **Pₙビルド間の全ページ pixel 差分**（offline・reduced-motion・全 interval 固定）で描画同一を実証。home の僅差(<300px)は hero の GSAP Ken Burns ズームの撮影タイミングノイズ（同一ビルド2回撮影の自己ノイズ床と同質、色/構造変更なし）と判定。
+
+### P7 を skip した理由
+- 本書で P7 は「**任意・中リスク・見た目/発火タイミング不変を最優先・不安が残れば skip 可**」と規定。
+- アニメ composable 統一(`gsap.matchMedia`化)は、本移行で慎重に保護してきた timing 鋭敏なアニメ（hero ズーム・reveal 発火）そのものを書き換える**最高視覚リスク**変更。さらに検証 harness の hero アニメノイズ床により、アニメ変更が pixel 安全だと **P1〜P6 同等の厳密さで証明できない**。
+- `main.css` の `@layer` 分割は条件「肥大時」に非該当（164行）。`@layer` 化は CSS カスケード順を変え得る。
+- → ハード制約「サイトは変わらない」を最優先し skip。再開時は worktree で1アニメずつ、reduced-motion 固定下で慎重に。
+
+### 未実施（任意・将来タスク）
+- §3.2 の `app/` ディレクトリ化（`main.ts`/`App.vue`/`router` を `app/` へ集約）は未実施（現状 `src` 直下で実害なし）。
+- `content/home.ts` と `content/business.ts` 等のページ間データ重複の整理は別タスク（本移行は behavior-preserving に限定）。

@@ -1,11 +1,10 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { useContainer } from '../../composables/useContainer'
-import SplitReveal from '../ui/SplitReveal.vue'
-import DragScrollbar from '../ui/DragScrollbar.vue'
+import { getRecentNews } from '@/content/home'
+import SplitReveal from '@/components/ui/SplitReveal.vue'
+import DragScrollbar from '@/components/ui/DragScrollbar.vue'
 
-const { getRecentNews } = useContainer()
-const news = getRecentNews.execute(new Date())
+const news = getRecentNews(new Date())
 const scroller = ref<HTMLElement | null>(null)
 </script>
 

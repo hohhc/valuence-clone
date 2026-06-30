@@ -1,7 +1,7 @@
 /**
  * 本家 valuence.inc/business/ の事業カテゴリデータ。BusinessPage.vue から移設（本文・実測値は不変）。
  */
-import { asset } from './assets'
+import { asset } from '@/content/assets'
 
 export interface Logo {
   src: string

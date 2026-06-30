@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import SplitReveal from '../components/ui/SplitReveal.vue'
-import { asset } from '../data/assets'
-import { categories, navCategories, catId, viewMoreHref } from '../data/business'
+import SplitReveal from '@/components/ui/SplitReveal.vue'
+import { asset } from '@/content/assets'
+import { categories, navCategories, catId, viewMoreHref } from '@/content/business'
 </script>
 
 <template>
