@@ -11,6 +11,7 @@ specs/
 .agents/
 .playwright-mcp/
 .claude/skills/
+.claude/settings.local.json
 audit/
 page-*.json
 skills-lock.json
