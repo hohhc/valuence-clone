@@ -27,7 +27,11 @@ describe('GlobalActionSection — ScrollTrigger ライフサイクル', () => {
   it('マウント時に地図ドットの ScrollTrigger を生成する', () => {
     mount(GlobalActionSection)
     expect(fromTo).toHaveBeenCalled()
-    const vars = fromTo.mock.calls[0]?.[2] as { scrollTrigger?: { trigger?: string; start?: string } }
+    const [, , vars] = fromTo.mock.calls[0] as unknown as [
+      unknown,
+      unknown,
+      { scrollTrigger?: { trigger?: string; start?: string } },
+    ]
     expect(vars.scrollTrigger?.trigger).toBe('#global')
     expect(vars.scrollTrigger?.start).toBe('top 75%')
   })
