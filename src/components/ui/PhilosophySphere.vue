@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted, onBeforeUnmount, ref } from 'vue'
 import { sphereStateAt, vminToPx, HI, MID, DEEP } from '@/composables/philosophy/sphereState'
+import { prefersReducedMotion } from '@/composables/prefersReducedMotion'
 
 const DPR_CAP = 2
 const SMOOTH = 0.12 // スクロール追従のばね係数（本家の柔らかい追従感）
@@ -27,9 +28,6 @@ let cssW = 0
 let cssH = 0
 let anchors: { y: number; at: number }[] = []
 let reduced = false
-
-const reducedMotion = (): boolean =>
-  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 // data-sphere セクションの絶対中心Yを実測してアンカー化。
 const measureAnchors = (): void => {
@@ -131,7 +129,7 @@ onMounted(() => {
   if (!c) return
   ctx = c.getContext('2d')
   if (!ctx) return // jsdom など 2d 未対応環境では描画しない
-  reduced = reducedMotion()
+  reduced = prefersReducedMotion()
   resize()
   measureAnchors()
 

@@ -4,14 +4,14 @@ import { gsap } from 'gsap'
 import { getHeroSlides } from '@/content/home'
 import { useDateTime } from '@/composables/useDateTime'
 import { COVER } from '@/content/assets'
+import { prefersReducedMotion } from '@/composables/prefersReducedMotion'
 import SplitReveal from '@/components/ui/SplitReveal.vue'
 import ArrowLink from '@/components/ui/ArrowLink.vue'
 
 const slides = getHeroSlides()
 const { weekday, dateLong, time } = useDateTime()
 
-const reduced =
-  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const reduced = prefersReducedMotion()
 const pinned = !reduced
 
 const wrap = ref<HTMLElement | null>(null)

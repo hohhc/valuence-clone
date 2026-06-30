@@ -2,6 +2,7 @@ import { onMounted, onBeforeUnmount, type Ref } from 'vue'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { CustomEase } from 'gsap/CustomEase'
+import { prefersReducedMotion } from '@/composables/prefersReducedMotion'
 
 gsap.registerPlugin(ScrollTrigger, CustomEase)
 
@@ -12,10 +13,6 @@ CustomEase.create(WAY_EASE, 'M0,0 C0.645,0.045 0.355,1 1,1')
 // 本家 .way 実測値: translateY(10px)→0 / offset70% で発火 / 1s
 const WAY_Y = 10
 const WAY_START = 'top 70%'
-
-const prefersReducedMotion = (): boolean =>
-  typeof window !== 'undefined' &&
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /**
  * 要素のスクロール連動アニメーション（fadeInUp / stagger / parallax）。
