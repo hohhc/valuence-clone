@@ -1,10 +1,8 @@
 <script setup lang="ts">
-import { useContainer } from '@/composables/useContainer'
-import type { BusinessCategoryKey } from '@/models/entities'
+import { getBusinessCategories, type BusinessCategoryKey } from '@/content/home'
 import SplitReveal from '@/components/ui/SplitReveal.vue'
 
-const { getBusinessCategories } = useContainer()
-const categories = getBusinessCategories.execute()
+const categories = getBusinessCategories()
 
 // 本家実測の事業別レイアウト（content幅1210基準のw%/aspect(w/h)/上オフセット%）
 interface CardSpec { w: number; a: number; mt: number }

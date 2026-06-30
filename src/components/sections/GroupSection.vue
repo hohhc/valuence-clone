@@ -1,11 +1,10 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { useContainer } from '@/composables/useContainer'
+import { getGroupCompanies } from '@/content/home'
 import SplitReveal from '@/components/ui/SplitReveal.vue'
 import DragScrollbar from '@/components/ui/DragScrollbar.vue'
 
-const { getGroupCompanies } = useContainer()
-const companies = getGroupCompanies.execute()
+const companies = getGroupCompanies()
 const scroller = ref<HTMLElement | null>(null)
 </script>
 
