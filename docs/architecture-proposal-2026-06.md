@@ -254,6 +254,14 @@ After:   page/section ──── content/*.ts（型付きデータ）         
 - `main.css` の `@layer` 分割は条件「肥大時」に非該当（164行）。`@layer` 化は CSS カスケード順を変え得る。
 - → ハード制約「サイトは変わらない」を最優先し skip。再開時は worktree で1アニメずつ、reduced-motion 固定下で慎重に。
 
+### P7 安全サブセット実施（2026-07-01）
+`feature/p7-anim-consolidation`。**見た目・発火タイミング不変の範囲のみ**を実施し、高リスク部は引き続き skip。
+
+- **reduced-motion 判定の単一化**: 6 箇所で重複していた `window.matchMedia('(prefers-reduced-motion: reduce)')` を `src/composables/prefersReducedMotion.ts` に集約し、全 GSAP 利用箇所から import。判定ロジック・評価タイミングは不変（jsdom 安全な optional chaining 形に統一）。これが P7「アニメ composable 統一」の安全な核（§5.5 の集約意図）。
+- **`GlobalActionSection` の ScrollTrigger リーク修正**: 地図ドット出現アニメの ScrollTrigger が `onBeforeUnmount` で kill されず SPA ルート離脱時にリークしていた問題を、`useScrollReveal` と同じ後始末パターンで解消。P7「`ctx.revert()`/`onUnmounted` で破棄」目標が狙っていた唯一の実害。TDD（Red→Green、`tests/component/globalActionSection.spec.ts`）。
+- **引き続き skip（高リスク・低リターン）**: `gsap.matchMedia()`+`ctx.revert()` への engine 置換は据置。SplitReveal は IO 基盤で first-paint 回帰テスト（`7c69eeb`）が保護しており、`revert()` は開始状態（`opacity:0`）へ戻すため復帰バグ再発リスク。harness で pixel 安全を P1〜P6 同等に証明できない点も §10 当初判断のまま。P7-a（`@layer` 分割）も 158 行で「肥大時」非該当のため skip。
+- 検証: `vitest` 133 緑（+2）・strict tsc 緑・`build` 緑。`index.js` 290.18→**289.95kB**（重複クロージャ集約で微減＝挙動不変の傍証）。
+
 ### 未実施（任意・将来タスク）
 - §3.2 の `app/` ディレクトリ化（`main.ts`/`App.vue`/`router` を `app/` へ集約）は未実施（現状 `src` 直下で実害なし）。
 - `content/home.ts` と `content/business.ts` 等のページ間データ重複の整理は別タスク（本移行は behavior-preserving に限定）。

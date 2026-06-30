@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted, onBeforeUnmount, ref } from 'vue'
 import { gsap } from 'gsap'
+import { prefersReducedMotion } from '@/composables/prefersReducedMotion'
 
 const emit = defineEmits<{ done: [] }>()
 const overlay = ref<HTMLElement | null>(null)
@@ -23,8 +24,7 @@ onMounted(() => {
   // フォールバック: 何があっても3秒後には必ず消す
   fallback = setTimeout(finish, 3000)
 
-  const reduced =
-    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const reduced = prefersReducedMotion()
 
   if (reduced) {
     finish()

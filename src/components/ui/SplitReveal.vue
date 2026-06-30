@@ -2,6 +2,7 @@
 import { onMounted, onBeforeUnmount, ref, computed } from 'vue'
 import { gsap } from 'gsap'
 import { CustomEase } from 'gsap/CustomEase'
+import { prefersReducedMotion } from '@/composables/prefersReducedMotion'
 
 gsap.registerPlugin(CustomEase)
 
@@ -26,9 +27,6 @@ const root = ref<HTMLElement | null>(null)
 let io: IntersectionObserver | undefined
 let played = false
 
-const reduced = () =>
-  typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
-
 const chars = () => root.value?.querySelectorAll<HTMLElement>('.sr-char') ?? ([] as unknown as NodeListOf<HTMLElement>)
 
 // マウント時点で既にビューポート内（above the fold）かどうか。
@@ -46,7 +44,7 @@ const play = () => {
   played = true
   io?.disconnect()
   const c = chars()
-  if (reduced()) {
+  if (prefersReducedMotion()) {
     gsap.set(c, { opacity: 1, top: 0 })
     return
   }
@@ -59,7 +57,7 @@ const play = () => {
 defineExpose({ play })
 
 onMounted(() => {
-  if (reduced()) {
+  if (prefersReducedMotion()) {
     gsap.set(chars(), { opacity: 1, top: 0 })
     return
   }

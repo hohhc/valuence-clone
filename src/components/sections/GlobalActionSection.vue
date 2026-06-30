@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { onMounted, onBeforeUnmount, ref } from 'vue'
 import { gsap } from 'gsap'
 import { getGlobalPresence } from '@/content/home'
 import { WORLD_MAP } from '@/content/assets'
+import { prefersReducedMotion } from '@/composables/prefersReducedMotion'
 import SplitReveal from '@/components/ui/SplitReveal.vue'
 
 const presence = getGlobalPresence()
@@ -14,12 +15,11 @@ const dotRefs = ref<HTMLElement[]>([])
 const projX = (lng: number) => 0.2705 * lng + 46.78
 const projY = (lat: number) => -0.663 * lat + 65.21
 
-const reducedMotion = () =>
-  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+let dotsTween: ReturnType<typeof gsap.fromTo> | undefined
 
 onMounted(() => {
-  if (reducedMotion()) return
-  gsap.fromTo(
+  if (prefersReducedMotion()) return
+  dotsTween = gsap.fromTo(
     dotRefs.value,
     { scale: 0, opacity: 0 },
     {
@@ -32,6 +32,10 @@ onMounted(() => {
       scrollTrigger: { trigger: '#global', start: 'top 75%' },
     },
   )
+})
+
+onBeforeUnmount(() => {
+  dotsTween?.scrollTrigger?.kill()
 })
 </script>
 
